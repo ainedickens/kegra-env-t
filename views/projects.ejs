@@ -1,0 +1,257 @@
+<%- include('partials/head', {
+  title: 'Projects — Terra Verde (Placeholder)',
+  description: 'Placeholder — browse every project the client is running across forests, wetlands, drylands, and wildlife corridors.'
+}) %>
+<%- include('partials/header') %>
+
+<!-- Sprite for illustrations on this page -->
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+     style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="pine" viewBox="0 0 40 70">
+      <path d="M20 2 33 26h-6.5L38 46H2l11.5-20H7Z"/>
+      <rect x="17" y="46" width="6" height="23" rx="1"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M12 22s8-7.6 8-13a8 8 0 0 0-16 0c0 5.4 8 13 8 13Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="main">
+
+<section class="page-hero" id="top">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="current" aria-current="page">Projects</span>
+    </nav>
+    <p class="eyebrow" style="margin-top:1rem;">Projects</p>
+    <h1>Work you can trace from seed to canopy.</h1>
+    <p class="lede">
+      Placeholder introduction — a short paragraph explaining that every project is documented,
+      measured, and reported transparently. Replace with real copy.
+    </p>
+  </div>
+</section>
+
+<section class="section section--cream" id="featured">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Featured project</p>
+      <h2>The one we are watching closest.</h2>
+      <p>Placeholder — a short line explaining that each month the client highlights a flagship project.</p>
+    </div>
+
+    <% if (featured) { %>
+  <% var featureSvg = {
+    forests: '<svg viewBox="0 0 640 480" role="img" aria-label="Featured forest project"><defs><linearGradient id="fpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2f1e"/><stop offset="0.5" stop-color="#163d29"/><stop offset="1" stop-color="#2f6b4a"/></linearGradient></defs><rect width="640" height="480" fill="url(#fpSky)"/><circle cx="500" cy="130" r="48" fill="#f3c57a" opacity="0.55"/><path d="M0 290 Q160 246 320 282 T640 268 V480 H0Z" fill="#123a26"/><path d="M0 352 Q180 322 360 356 T640 348 V480 H0Z" fill="#0d2c1c"/><path d="M0 412 Q200 388 400 420 T640 412 V480 H0Z" fill="#08200f"/></svg>',
+    wetlands: '<svg viewBox="0 0 640 480" role="img" aria-label="Featured wetland project"><rect width="640" height="480" fill="#1c4d32"/><path d="M0 300 Q160 270 320 296 T640 288 V480 H0Z" fill="#2f6b4a"/><ellipse cx="320" cy="380" rx="280" ry="56" fill="#255a3d" opacity="0.7"/></svg>',
+    drylands: '<svg viewBox="0 0 640 480" role="img" aria-label="Featured dryland project"><rect width="640" height="480" fill="#8a6a3d"/><circle cx="180" cy="130" r="60" fill="#f3c57a" opacity="0.6"/><path d="M0 300 Q180 260 360 300 T640 292 V480 H0Z" fill="#a8824d"/><path d="M0 380 Q220 360 440 396 T640 388 V480 H0Z" fill="#7a5c33"/></svg>',
+    wildlife: '<svg viewBox="0 0 640 480" role="img" aria-label="Featured wildlife project"><rect width="640" height="480" fill="#14402a"/><circle cx="500" cy="150" r="50" fill="#f3c57a" opacity="0.5"/><path d="M0 300 Q180 270 360 300 T640 292 V480 H0Z" fill="#0f3221"/><path d="M0 380 Q220 358 440 388 T640 382 V480 H0Z" fill="#0d2c1c"/></svg>'
+  }; %>
+  <article class="featured-project reveal" data-delay="1">
+    <figure class="featured-art"><%- featureSvg[featured.category] || featureSvg.forests %></figure>
+    <div class="featured-body">
+      <div class="tag-row">
+        <span class="tag tag--category"><%= featured.category.charAt(0).toUpperCase() + featured.category.slice(1) %></span>
+        <span class="tag tag--<%= featured.status %>"><%= featured.status.charAt(0).toUpperCase() + featured.status.slice(1) %></span>
+      </div>
+      <h2><%= featured.title %></h2>
+      <p class="featured-location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg>
+        <%= featured.location %>
+      </p>
+      <p><%= featured.description %></p>
+      <div class="featured-progress">
+        <div class="progress-info">
+          <span><%= featured.progress_label || 'Progress' %></span>
+          <strong><%= featured.progress %>%</strong>
+        </div>
+        <div class="progress-bar"><span style="width:<%= featured.progress %>%"></span></div>
+        <div class="progress-meta"><span><%= featured.ends_label || '' %></span></div>
+      </div>
+      <div class="featured-actions">
+        <a class="btn btn-primary" href="/get-involved">Support this project</a>
+        <a class="btn btn-outline" href="#all-projects">All projects</a>
+      </div>
+    </div>
+  </article>
+<% } %>
+  </div>
+</section>
+
+<section class="section section--sand" id="all-projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">All projects</p>
+      <h2>Filter by landscape.</h2>
+      <p>Placeholder — a short line framing the filter grid.</p>
+    </div>
+
+    <div class="filter-bar reveal" role="group" aria-label="Filter projects by landscape">
+  <button class="filter-chip is-active" data-filter="all" aria-pressed="true">
+    All projects <span class="count"><%= projectCounts.all %></span>
+  </button>
+  <button class="filter-chip" data-filter="forests" aria-pressed="false">
+    Forests <span class="count"><%= projectCounts.forests %></span>
+  </button>
+  <button class="filter-chip" data-filter="wetlands" aria-pressed="false">
+    Wetlands <span class="count"><%= projectCounts.wetlands %></span>
+  </button>
+  <button class="filter-chip" data-filter="drylands" aria-pressed="false">
+    Drylands <span class="count"><%= projectCounts.drylands %></span>
+  </button>
+  <button class="filter-chip" data-filter="wildlife" aria-pressed="false">
+    Wildlife <span class="count"><%= projectCounts.wildlife %></span>
+  </button>
+</div>
+    <p class="filter-status visually-hidden" aria-live="polite" id="filterStatus"></p>
+
+    <% var categorySvg = {
+  forests: '<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#163d29"/><circle cx="300" cy="70" r="30" fill="#f3c57a" opacity="0.45"/><path d="M0 170 Q100 142 200 168 T400 162 V250 H0Z" fill="#0d2c1c"/></svg>',
+  wetlands: '<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#1c4d32"/><path d="M0 168 Q120 146 240 172 T400 166 V250 H0Z" fill="#2f6b4a"/><ellipse cx="200" cy="212" rx="150" ry="30" fill="#255a3d" opacity="0.75"/></svg>',
+  drylands: '<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#8a6a3d"/><circle cx="90" cy="70" r="32" fill="#f3c57a" opacity="0.55"/><path d="M0 172 Q110 148 220 174 T400 168 V250 H0Z" fill="#a8824d"/><path d="M0 206 Q130 190 260 210 T400 204 V250 H0Z" fill="#7a5c33"/></svg>',
+  wildlife: '<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#14402a"/><circle cx="330" cy="60" r="26" fill="#f3c57a" opacity="0.45"/><path d="M0 168 Q100 144 200 172 T400 164 V250 H0Z" fill="#0f3221"/><path d="M0 208 Q120 190 240 214 T400 206 V250 H0Z" fill="#0d2c1c"/></svg>'
+}; %>
+<% projects.forEach(function (p, i) { %>
+  <article class="project-card reveal" <%= i > 0 ? 'data-delay="' + Math.min(i, 2) + '"' : '' %> data-category="<%= p.category %>">
+    <div class="project-thumb">
+      <%- categorySvg[p.category] || categorySvg.forests %>
+      <div class="tag-row tag-row--overlay">
+        <span class="tag tag--category"><%= p.category.charAt(0).toUpperCase() + p.category.slice(1) %></span>
+        <span class="tag tag--<%= p.status %>"><%= p.status.charAt(0).toUpperCase() + p.status.slice(1) %></span>
+      </div>
+    </div>
+    <div class="project-body">
+      <h3><%= p.title %></h3>
+      <p class="project-location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg>
+        <%= p.location %>
+      </p>
+      <p><%= p.description %></p>
+      <div class="project-progress">
+        <div class="progress-info">
+          <span><%= p.progress_label || 'Progress' %></span>
+          <strong><%= p.progress %>%</strong>
+        </div>
+        <div class="progress-bar <%= p.progress === 100 ? 'progress-bar--complete' : '' %>"><span style="width:<%= p.progress %>%"></span></div>
+      </div>
+      <div class="project-meta">
+        <span><%= p.ends_label || '' %></span>
+        <a class="go" href="#featured">View
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </article>
+<% }); %>
+
+    <div class="project-empty" hidden>
+      <p>No projects match that filter yet. Try another landscape.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section impact-band" id="impact">
+  <div class="container">
+    <div class="section-head section-head--center reveal" style="position:relative;">
+      <p class="eyebrow">Across all projects</p>
+      <h2>The bigger picture.</h2>
+      <p>Placeholder — a short line explaining that these numbers are aggregated across every project.</p>
+    </div>
+
+    <div class="impact-grid">
+      <div class="impact-item reveal">
+        <span class="num" data-count="24" data-suffix="">0</span>
+        <span class="label">Placeholder — total projects</span>
+      </div>
+      <div class="impact-item reveal" data-delay="1">
+        <span class="num" data-count="6" data-suffix="">0</span>
+        <span class="label">Placeholder — regions</span>
+      </div>
+      <div class="impact-item reveal" data-delay="2">
+        <span class="num" data-count="42000" data-suffix="+">0</span>
+        <span class="label">Placeholder — trees planted</span>
+      </div>
+      <div class="impact-item reveal" data-delay="3">
+        <span class="num" data-count="18" data-suffix="">0</span>
+        <span class="label">Placeholder — partner organisations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" id="regions">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Our network</p>
+      <h2>Four regions, one connected front line.</h2>
+      <p>Placeholder — a short line framing the four regions where the client operates.</p>
+    </div>
+
+    <div class="region-grid">
+      <article class="region-item reveal">
+        <span class="region-dot">Highlands</span>
+        <h3>Rift Highlands</h3>
+        <p>Placeholder — a sentence about the forests and highland work here.</p>
+        <div class="region-meta">
+          <span><strong>3</strong> projects</span>
+          <span><strong>12,400</strong> trees</span>
+        </div>
+      </article>
+
+      <article class="region-item reveal" data-delay="1">
+        <span class="region-dot">Wetlands</span>
+        <h3>Lake Zone</h3>
+        <p>Placeholder — a sentence about wetlands, reeds, and water work here.</p>
+        <div class="region-meta">
+          <span><strong>2</strong> projects</span>
+          <span><strong>36</strong> wetlands</span>
+        </div>
+      </article>
+
+      <article class="region-item reveal" data-delay="2">
+        <span class="region-dot">Drylands</span>
+        <h3>Northern Drylands</h3>
+        <p>Placeholder — a sentence about terracing, agroforestry, and farmers here.</p>
+        <div class="region-meta">
+          <span><strong>2</strong> projects</span>
+          <span><strong>2,100</strong> farmers</span>
+        </div>
+      </article>
+
+      <article class="region-item reveal" data-delay="3">
+        <span class="region-dot">Wildlife</span>
+        <h3>Eastern Corridor</h3>
+        <p>Placeholder — a sentence about wildlife corridors and species work here.</p>
+        <div class="region-meta">
+          <span><strong>1</strong> project</span>
+          <span><strong>17</strong> species</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band" id="get-involved">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="reveal">
+        <p class="eyebrow">Get involved</p>
+        <h2>Pick a project. Help it cross the finish line.</h2>
+        <p>Placeholder — a short closing invitation.</p>
+      </div>
+      <div class="cta-actions reveal" data-delay="1">
+        <a class="btn btn-primary" href="/get-involved">Donate</a>
+        <a class="btn btn-ghost" href="/get-involved">Volunteer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<%- include('partials/footer') %>

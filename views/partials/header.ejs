@@ -1,0 +1,46 @@
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+
+    <a class="brand" href="/" aria-label="Terra Verde — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#faf7f0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21v-8"/>
+          <path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7Z"/>
+          <path d="M12 13c0-3.3-2.6-6-6-6 0 3.3 2.6 6 6 6Z"/>
+        </svg>
+      </span>
+      <span class="brand-name">Terra Verde<span class="brand-sub">Environment &amp; Nature</span></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul>
+        <li><a href="/" class="<%= isActive('/') %>">Home</a></li>
+        <li><a href="/about" class="<%= isActive('/about') %>">About</a></li>
+        <li><a href="/what-we-do" class="<%= isActive('/what-we-do') %>">What we do</a></li>
+        <li><a href="/ecosystems" class="<%= isActive('/ecosystems') %>">Ecosystems</a></li>
+        <li><a href="/projects" class="<%= isActive('/projects') %>">Projects</a></li>
+        <li><a href="/get-involved" class="<%= isActive('/get-involved') %>">Get involved</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-primary header-cta" href="/get-involved">Support us</a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation menu">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/what-we-do">What we do</a></li>
+      <li><a href="/ecosystems">Ecosystems</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/get-involved">Get involved</a></li>
+    </ul>
+    <a class="btn btn-primary" href="/get-involved">Support us</a>
+  </div>
+</header>

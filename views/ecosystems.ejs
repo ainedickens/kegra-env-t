@@ -1,0 +1,598 @@
+<%- include('partials/head', {
+  title: 'Ecosystems — Terra Verde (Placeholder)',
+  description: 'Placeholder — explore the forests, wetlands, and drylands the client protects.'
+}) %>
+<%- include('partials/header') %>
+
+<!-- Sprite for illustrations used on this page -->
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+     style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="pine" viewBox="0 0 40 70">
+      <path d="M20 2 33 26h-6.5L38 46H2l11.5-20H7Z"/>
+      <rect x="17" y="46" width="6" height="23" rx="1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="main">
+
+<section class="page-hero page-hero--eco" id="top">
+
+  <div class="hero-landscapes" aria-hidden="true">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="bandFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="rgba(10,36,23,0)" />
+          <stop offset="1" stop-color="rgba(10,36,23,0.65)" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="200" fill="url(#bandFade)"/>
+
+      <g fill="#08200f" opacity="0.9">
+        <path d="M0 200 L18 138 L36 200 Z"/>
+        <path d="M28 200 L50 118 L72 200 Z"/>
+        <path d="M64 200 L88 142 L112 200 Z"/>
+        <path d="M104 200 L128 124 L152 200 Z"/>
+        <path d="M144 200 L168 148 L192 200 Z"/>
+        <path d="M184 200 L208 132 L232 200 Z"/>
+        <path d="M224 200 L248 142 L272 200 Z"/>
+        <path d="M264 200 L288 120 L312 200 Z"/>
+        <path d="M304 200 L328 148 L352 200 Z"/>
+        <path d="M344 200 L368 134 L392 200 Z"/>
+        <path d="M384 200 L408 142 L432 200 Z"/>
+      </g>
+
+      <rect x="430" y="176" width="420" height="24" fill="#2f6b4a" opacity="0.55"/>
+      <g stroke="#b8cfae" stroke-width="2" fill="none" opacity="0.7" stroke-linecap="round">
+        <path d="M470 200 Q475 152 480 200"/>
+        <path d="M502 200 Q507 142 512 200"/>
+        <path d="M534 200 Q539 158 544 200"/>
+        <path d="M574 200 Q579 148 584 200"/>
+        <path d="M614 200 Q619 162 624 200"/>
+        <path d="M654 200 Q659 144 664 200"/>
+        <path d="M694 200 Q699 156 704 200"/>
+        <path d="M734 200 Q739 148 744 200"/>
+        <path d="M774 200 Q779 160 784 200"/>
+        <path d="M814 200 Q819 150 824 200"/>
+      </g>
+
+      <path d="M860 200 Q930 146 1000 200 Z" fill="#7a5c33" opacity="0.85"/>
+      <path d="M960 200 Q1030 150 1100 200 Z" fill="#8a6a3d" opacity="0.85"/>
+      <path d="M1060 200 Q1130 144 1200 200 Z" fill="#7a5c33" opacity="0.85"/>
+      <path d="M1160 200 Q1230 152 1300 200 Z" fill="#8a6a3d" opacity="0.85"/>
+      <path d="M1260 200 Q1330 146 1400 200 Z" fill="#7a5c33" opacity="0.85"/>
+      <rect x="860" y="192" width="580" height="8" fill="#5c4227" opacity="0.9"/>
+
+      <g stroke="#3a2a1c" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85">
+        <path d="M980 200 V164 M956 168 Q980 160 1004 168"/>
+        <path d="M1200 200 V158 M1174 162 Q1200 152 1226 162"/>
+        <path d="M1360 200 V168 M1338 172 Q1360 164 1382 172"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="current" aria-current="page">Ecosystems</span>
+    </nav>
+    <p class="eyebrow" style="margin-top:1rem;">Ecosystems</p>
+    <h1>Three landscapes. One shared water cycle.</h1>
+    <p class="lede">
+      Placeholder introduction — a short paragraph framing how forests, wetlands, and drylands
+      function as one connected system, and why protecting all three matters. Replace with real copy.
+    </p>
+  </div>
+</section>
+
+<section class="quick-jump-section">
+  <div class="container">
+    <div class="quick-jump">
+
+      <a class="jump-tile reveal" href="#eco-forests">
+        <div class="jump-art" aria-hidden="true">
+          <svg viewBox="0 0 500 340" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="jtSky1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#163d29"/>
+                <stop offset="1" stop-color="#2f6b4a"/>
+              </linearGradient>
+            </defs>
+            <rect width="500" height="340" fill="url(#jtSky1)"/>
+            <circle cx="390" cy="80" r="34" fill="#f3c57a" opacity="0.55"/>
+            <path d="M0 208 Q130 172 260 202 T500 194 V340 H0Z" fill="#123a26"/>
+            <path d="M0 262 Q150 234 300 264 T500 256 V340 H0Z" fill="#0d2c1c"/>
+            <g fill="#08200f">
+              <use href="#pine" x="40"  y="160" width="48" height="84"/>
+              <use href="#pine" x="120" y="176" width="40" height="70"/>
+              <use href="#pine" x="300" y="166" width="46" height="81"/>
+              <use href="#pine" x="392" y="180" width="36" height="63"/>
+            </g>
+            <g fill="#061a0c">
+              <use href="#pine" x="20"  y="230" width="70" height="123"/>
+              <use href="#pine" x="150" y="246" width="58" height="102"/>
+              <use href="#pine" x="330" y="236" width="64" height="112"/>
+            </g>
+          </svg>
+        </div>
+        <div class="jump-body">
+          <span class="jump-tag">01 — Forests</span>
+          <h2>Woodland restoration</h2>
+          <span class="jump-cta">Explore forests
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="jump-tile reveal" href="#eco-wetlands" data-delay="1">
+        <div class="jump-art" aria-hidden="true">
+          <svg viewBox="0 0 500 340" preserveAspectRatio="xMidYMid slice">
+            <rect width="500" height="340" fill="#1c4d32"/>
+            <circle cx="120" cy="80" r="38" fill="#f3c57a" opacity="0.4"/>
+            <path d="M0 210 Q130 184 260 208 T500 200 V340 H0Z" fill="#2f6b4a"/>
+            <path d="M0 254 Q160 232 320 258 T500 250 V340 H0Z" fill="#3f7d59" opacity="0.85"/>
+            <ellipse cx="250" cy="288" rx="200" ry="42" fill="#255a3d" opacity="0.7"/>
+            <g stroke="#b8cfae" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85">
+              <path d="M100 260v-46"/><path d="M108 260v-34"/><path d="M116 260v-52"/>
+              <path d="M370 264v-42"/><path d="M378 264v-56"/><path d="M386 264v-36"/>
+            </g>
+            <circle cx="100" cy="210" r="6" fill="#d99a4e"/>
+            <circle cx="378" cy="206" r="6" fill="#d99a4e"/>
+            <g stroke="#08200f" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75">
+              <path d="M200 130 q6 -5 12 0 q6 -5 12 0"/>
+              <path d="M260 118 q5 -4 10 0 q5 -4 10 0"/>
+            </g>
+          </svg>
+        </div>
+        <div class="jump-body">
+          <span class="jump-tag">02 — Wetlands</span>
+          <h2>Water and reeds</h2>
+          <span class="jump-cta">Explore wetlands
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="jump-tile reveal" href="#eco-drylands" data-delay="2">
+        <div class="jump-art" aria-hidden="true">
+          <svg viewBox="0 0 500 340" preserveAspectRatio="xMidYMid slice">
+            <rect width="500" height="340" fill="#8a6a3d"/>
+            <circle cx="110" cy="80" r="42" fill="#f3c57a" opacity="0.6"/>
+            <path d="M0 216 Q140 188 280 214 T500 206 V340 H0Z" fill="#a8824d"/>
+            <path d="M0 268 Q170 246 340 272 T500 264 V340 H0Z" fill="#7a5c33"/>
+            <path d="M0 306 Q200 288 400 314 T500 306 V340 H0Z" fill="#5c4227"/>
+            <g stroke="#4a382b" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M90 268v-40"/><path d="M90 244l-16-14"/><path d="M90 244l16-14"/>
+              <path d="M380 274v-46"/><path d="M380 250l-18-16"/><path d="M380 250l18-16"/>
+            </g>
+            <g fill="#2f6b4a" opacity="0.85">
+              <circle cx="90" cy="222" r="11"/><circle cx="380" cy="224" r="12"/>
+            </g>
+          </svg>
+        </div>
+        <div class="jump-body">
+          <span class="jump-tag">03 — Drylands</span>
+          <h2>Soil and resilience</h2>
+          <span class="jump-cta">Explore drylands
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" id="glance">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">At a glance</p>
+      <h2>Three systems, side by side.</h2>
+      <p>Placeholder — a short line framing this comparison as a quick reference.</p>
+    </div>
+
+    <div class="compare-table-wrap reveal">
+      <table class="compare-table">
+        <caption class="visually-hidden">Comparison of the three ecosystems</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span>Attribute</span></th>
+            <th scope="col">Forests</th>
+            <th scope="col">Wetlands</th>
+            <th scope="col">Drylands</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Region</th>
+            <td>Highland belt</td>
+            <td>Rift valley floors</td>
+            <td>Semi-arid north</td>
+          </tr>
+          <tr>
+            <th scope="row">Annual rainfall</th>
+            <td>1,200 – 1,800 mm</td>
+            <td>Variable, water-fed</td>
+            <td>400 – 700 mm</td>
+          </tr>
+          <tr>
+            <th scope="row">Key species</th>
+            <td>African cherry, wild olive</td>
+            <td>Papyrus, water lily</td>
+            <td>Acacia, baobab</td>
+          </tr>
+          <tr>
+            <th scope="row">Main threat</th>
+            <td>Illegal logging</td>
+            <td>Drainage and pollution</td>
+            <td>Overgrazing and drought</td>
+          </tr>
+          <tr>
+            <th scope="row">Our work</th>
+            <td>Nursery, planting, care</td>
+            <td>Boundary, monitoring</td>
+            <td>Terraces, agroforestry</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" id="deep-dive">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Explore each ecosystem</p>
+      <h2>What it is, who lives there, what we do.</h2>
+      <p>Placeholder — a short line introducing the deep dive.</p>
+    </div>
+
+    <div class="eco-layout">
+
+      <aside class="eco-rail" aria-label="Ecosystem navigation">
+        <p class="rail-label">Jump to</p>
+        <ul>
+          <li>
+            <a href="#eco-forests" class="rail-link is-active" data-target="eco-forests">
+              <span class="rail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21V13"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 13c0-3-2.4-6-6-6 0 3 2.4 6 6 6Z"/></svg>
+              </span>
+              <span class="rail-text">
+                <strong>Forests</strong>
+                <small>Woodland restoration</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#eco-wetlands" class="rail-link" data-target="eco-wetlands">
+              <span class="rail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3Z"/></svg>
+              </span>
+              <span class="rail-text">
+                <strong>Wetlands</strong>
+                <small>Water and reedbeds</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#eco-drylands" class="rail-link" data-target="eco-drylands">
+              <span class="rail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M3 19h18"/><path d="M6 19v-3M10 19v-5M14 19v-4M18 19v-2"/></svg>
+              </span>
+              <span class="rail-text">
+                <strong>Drylands</strong>
+                <small>Soil and resilience</small>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <div class="eco-content">
+
+        <article class="eco-block" id="eco-forests">
+          <header class="eco-header">
+            <span class="eco-numeral" aria-hidden="true">01</span>
+            <div>
+              <h2>Forests &amp; woodlands</h2>
+              <p class="eco-tagline">High-canopy habitat and the communities that depend on it.</p>
+            </div>
+          </header>
+
+          <figure class="eco-art">
+            <svg viewBox="0 0 600 340" role="img" aria-label="Placeholder illustration of a forest landscape">
+              <defs>
+                <linearGradient id="ecoForestSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#163d29"/>
+                  <stop offset="1" stop-color="#2f6b4a"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="340" fill="url(#ecoForestSky)"/>
+              <circle cx="490" cy="80" r="34" fill="#f3c57a" opacity="0.55"/>
+              <path d="M0 208 Q150 172 300 202 T600 194 V340 H0Z" fill="#123a26"/>
+              <path d="M0 262 Q170 234 340 264 T600 256 V340 H0Z" fill="#0d2c1c"/>
+              <path d="M0 304 Q200 284 400 308 T600 300 V340 H0Z" fill="#08200f"/>
+              <g fill="#061a0c">
+                <use href="#pine" x="50"  y="160" width="52" height="91"/>
+                <use href="#pine" x="130" y="176" width="42" height="74"/>
+                <use href="#pine" x="420" y="168" width="46" height="81"/>
+                <use href="#pine" x="500" y="182" width="38" height="67"/>
+              </g>
+              <g fill="#061a0c">
+                <use href="#pine" x="30"  y="230" width="72" height="126"/>
+                <use href="#pine" x="180" y="246" width="60" height="105"/>
+                <use href="#pine" x="460" y="236" width="66" height="116"/>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="eco-body">
+            <p>Placeholder — describe the forest: its elevation, species, structure, and the people who depend on it.</p>
+            <p>Placeholder — describe how the client's work in the forest connects to water, soil, and the wider landscape.</p>
+          </div>
+
+          <ul class="eco-facts">
+            <li><strong>12,400 ha</strong><span>Under restoration</span></li>
+            <li><strong>18</strong><span>Native species</span></li>
+            <li><strong>92%</strong><span>Survival rate</span></li>
+          </ul>
+
+          <div class="eco-species">
+            <h3>Species we monitor</h3>
+            <ul class="species-row">
+              <li class="species-card">
+                <span class="species-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3 0-6-2-6-6 0-6 6-12 6-12s6 6 6 12c0 4-3 6-6 6Z"/><path d="M12 21V9"/></svg>
+                </span>
+                <span class="species-meta">
+                  <strong>African cherry</strong>
+                  <small>Prunus africana</small>
+                </span>
+                <span class="species-badge species-badge--vu">Vulnerable</span>
+              </li>
+              <li class="species-card">
+                <span class="species-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3 0-6-2-6-6 0-6 6-12 6-12s6 6 6 12c0 4-3 6-6 6Z"/><path d="M12 21V9"/></svg>
+                </span>
+                <span class="species-meta">
+                  <strong>Wild olive</strong>
+                  <small>Olea europaea</small>
+                </span>
+                <span class="species-badge species-badge--lc">Least concern</span>
+              </li>
+              <li class="species-card">
+                <span class="species-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3 0-6-2-6-6 0-6 6-12 6-12s6 6 6 12c0 4-3 6-6 6Z"/><path d="M12 21V9"/></svg>
+                </span>
+                <span class="species-meta">
+                  <strong>East African cedar</strong>
+                  <small>Juniperus procera</small>
+                </span>
+                <span class="species-badge species-badge--nt">Near threatened</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="eco-block" id="eco-wetlands">
+          <header class="eco-header">
+            <span class="eco-numeral" aria-hidden="true">02</span>
+            <div>
+              <h2>Swamps &amp; wetlands</h2>
+              <p class="eco-tagline">Water filters, flood buffers, and reedbed nurseries.</p>
+            </div>
+          </header>
+
+          <figure class="eco-art">
+            <svg viewBox="0 0 600 340" role="img" aria-label="Placeholder illustration of a wetland landscape">
+              <rect width="600" height="340" fill="#1c4d32"/>
+              <circle cx="140" cy="80" r="36" fill="#f3c57a" opacity="0.4"/>
+              <path d="M0 214 Q150 186 300 214 T600 206 V340 H0Z" fill="#2f6b4a"/>
+              <path d="M0 262 Q180 238 360 264 T600 256 V340 H0Z" fill="#3f7d59" opacity="0.85"/>
+              <ellipse cx="300" cy="298" rx="240" ry="46" fill="#255a3d" opacity="0.7"/>
+              <g stroke="#b8cfae" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85">
+                <path d="M120 268v-50"/><path d="M128 268v-38"/><path d="M136 268v-58"/>
+                <path d="M440 274v-46"/><path d="M448 274v-60"/><path d="M456 274v-40"/>
+              </g>
+              <circle cx="120" cy="212" r="7" fill="#d99a4e"/>
+              <circle cx="448" cy="208" r="7" fill="#d99a4e"/>
+              <g stroke="#08200f" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.8">
+                <path d="M240 130 q6 -5 12 0 q6 -5 12 0"/>
+                <path d="M320 116 q5 -4 10 0 q5 -4 10 0"/>
+                <path d="M390 138 q6 -5 12 0 q6 -5 12 0"/>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="eco-body">
+            <p>Placeholder — describe the wetland: type, water source, wildlife, and the services it provides.</p>
+            <p>Placeholder — describe the community agreements and monitoring that make protection last.</p>
+          </div>
+
+          <ul class="eco-facts">
+            <li><strong>36</strong><span>Wetlands under care</span></li>
+            <li><strong>48</strong><span>Bird species</span></li>
+            <li><strong>7.2M</strong><span>Litres filtered daily</span></li>
+          </ul>
+
+          <div class="eco-species">
+            <h3>Species we monitor</h3>
+            <ul class="species-row">
+              <li class="species-card">
+                <span class="species-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 12 4l8 16"/><path d="M8 12h8"/></svg>
+                </span>
+                <span class="species-meta">
+                  <strong>Papyrus</strong>
+                  <small>Cyperus papyrus</small>
+                </span>
+                <span class="species-badge species-badge--lc">Least concern</span>
+              </li>
+              <li class="species-card">
+                <span class="species-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3Z"/></svg>
+                </span>
+                <span class="species-meta">
+                  <strong>Water lily</strong>
+                  <small>Nymphaea nouchali</small>
+                </span>
+                <span class="species-badge species-badge--lc">Least concern</span>
+              </li>
+              <li class="species-card">
+                <span class="species-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12q4 -3 8 0t10 0"/><path d="M3 17q4 -3 8 0t10 0"/></svg>
+                </span>
+                <span class="species-meta">
+                  <strong>Grey crowned crane</strong>
+                  <small>Balearica regulorum</small>
+                </span>
+                <span class="species-badge species-badge--en" style="background:rgba(200,70,70,.15);color:#8a2a2a;">Endangered</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="eco-block" id="eco-drylands">
+          <header class="eco-header">
+            <span class="eco-numeral" aria-hidden="true">03</span>
+            <div>
+              <h2>Drylands &amp; soil</h2>
+              <p class="eco-tagline">Where water is scarce and resilience is everything.</p>
+            </div>
+          </header>
+
+          <figure class="eco-art">
+            <svg viewBox="0 0 600 340" role="img" aria-label="Placeholder illustration of a dryland landscape">
+              <rect width="600" height="340" fill="#8a6a3d"/>
+              <circle cx="120" cy="80" r="46" fill="#f3c57a" opacity="0.6"/>
+              <path d="M0 220 Q150 190 300 216 T600 208 V340 H0Z" fill="#a8824d"/>
+              <path d="M0 272 Q180 250 360 276 T600 268 V340 H0Z" fill="#7a5c33"/>
+              <path d="M0 312 Q220 292 440 318 T600 310 V340 H0Z" fill="#5c4227"/>
+              <g stroke="#4a382b" stroke-width="5" stroke-linecap="round" fill="none">
+                <path d="M110 272v-42"/><path d="M110 248l-18-16"/><path d="M110 248l18-16"/>
+                <path d="M460 278v-48"/><path d="M460 254l-20-18"/><path d="M460 254l20-18"/>
+              </g>
+              <g fill="#2f6b4a" opacity="0.85">
+                <circle cx="110" cy="224" r="13"/><circle cx="460" cy="224" r="14"/>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="eco-body">
+            <p>Placeholder — describe the dryland area: rainfall pattern, soils, and the species that survive there.</p>
+            <p>Placeholder — describe the terraces, agroforestry, and water harvesting that keep farming viable.</p>
+          </div>
+
+          <ul class="eco-facts">
+            <li><strong>4,200 ha</strong><span>Terraced and restored</span></li>
+            <li><strong>2,100</strong><span>Partner farmers</span></li>
+            <li><strong>+38%</strong><span>Soil carbon gain</span></li>
+          </ul>
+
+          <div class="eco-species">
+            <h3>Species we monitor</h3>
+            <ul class="species-row">
+              <li class="species-card">
+                <span class="species-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="5"/><path d="M12 15v6"/><path d="M8 18h8"/></svg>
+                </span>
+                <span class="species-meta">
+                  <strong>Acacia</strong>
+                  <small>Vachellia tortilis</small>
+                </span>
+                <span class="species-badge species-badge--lc">Least concern</span>
+              </li>
+              <li class="species-card">
+                <span class="species-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="5"/><path d="M12 15v6"/><path d="M8 18h8"/></svg>
+                </span>
+                <span class="species-meta">
+                  <strong>Baobab</strong>
+                  <small>Adansonia digitata</small>
+                </span>
+                <span class="species-badge species-badge--lc">Least concern</span>
+              </li>
+              <li class="species-card">
+                <span class="species-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="5"/><path d="M12 15v6"/><path d="M8 18h8"/></svg>
+                </span>
+                <span class="species-meta">
+                  <strong>Faidherbia</strong>
+                  <small>Faidherbia albida</small>
+                </span>
+                <span class="species-badge species-badge--nt">Near threatened</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section threats-band" id="threats">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Under pressure</p>
+      <h2>What these landscapes are up against.</h2>
+      <p>Placeholder — a short line framing the threats below.</p>
+    </div>
+
+    <div class="threats-grid">
+      <article class="threat-card reveal">
+        <span class="threat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M5 8l7-6 7 6"/><path d="M4 22h16"/></svg>
+        </span>
+        <h3>Deforestation</h3>
+        <p>Placeholder — a short sentence about what's being lost and why.</p>
+      </article>
+
+      <article class="threat-card reveal" data-delay="1">
+        <span class="threat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/></svg>
+        </span>
+        <h3>Drought</h3>
+        <p>Placeholder — a short sentence about changing rainfall and its effects.</p>
+      </article>
+
+      <article class="threat-card reveal" data-delay="2">
+        <span class="threat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16"/><path d="M8 12h8"/><path d="M6 16h12"/></svg>
+        </span>
+        <h3>Encroachment</h3>
+        <p>Placeholder — a short sentence about land-use pressure and boundaries.</p>
+      </article>
+
+      <article class="threat-card reveal" data-delay="3">
+        <span class="threat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+        </span>
+        <h3>Pollution</h3>
+        <p>Placeholder — a short sentence about water and soil contamination.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band" id="get-involved">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="reveal">
+        <p class="eyebrow">Get involved</p>
+        <h2>Pick a landscape. Help it recover.</h2>
+        <p>Placeholder — a short closing invitation.</p>
+      </div>
+      <div class="cta-actions reveal" data-delay="1">
+        <a class="btn btn-primary" href="/get-involved">Donate</a>
+        <a class="btn btn-ghost" href="/get-involved">Volunteer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<%- include('partials/footer') %>

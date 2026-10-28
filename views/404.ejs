@@ -1,0 +1,89 @@
+<%- include('partials/head', { robots: 'noindex' }) %>
+<%- include('partials/header') %>
+
+<main id="main">
+
+<section class="error-hero" id="top">
+  <div class="error-hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="errSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a2417"/>
+          <stop offset="1" stop-color="#0f2f1e"/>
+        </linearGradient>
+        <radialGradient id="errMoon" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#f3c57a" stop-opacity="0.4"/>
+          <stop offset="1" stop-color="#f3c57a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="errTrail" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#d99a4e" stop-opacity="0.9"/>
+          <stop offset="0.55" stop-color="#d99a4e" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#d99a4e" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="800" fill="url(#errSky)"/>
+      <circle cx="1100" cy="180" r="220" fill="url(#errMoon)"/>
+      <path d="M720 800 Q690 700 740 600 Q800 500 730 400 Q670 320 720 240" stroke="url(#errTrail)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g fill="#d99a4e" opacity="0.35">
+        <circle cx="715" cy="760" r="4"/><circle cx="720" cy="700" r="3.5"/><circle cx="735" cy="640" r="3"/>
+        <circle cx="745" cy="580" r="2.5"/><circle cx="735" cy="510" r="2"/><circle cx="715" cy="440" r="1.5"/>
+      </g>
+      <path d="M0 640 Q300 590 600 620 T1200 615 T1440 630 V800 H0Z" fill="#0d2c1c"/>
+      <path d="M0 720 Q360 680 720 700 T1440 690 V800 H0Z" fill="#08200f"/>
+    </svg>
+  </div>
+
+  <div class="container error-hero-inner">
+    <span class="error-numeral" aria-hidden="true">404</span>
+    <p class="eyebrow">Page not found</p>
+    <h1>This page has wandered off the trail.</h1>
+    <p class="lede">
+      The address you followed may have changed, or the link may be from an older version of the site.
+      Nothing is broken — the page just isn't here anymore.
+    </p>
+    <div class="error-actions">
+      <a class="btn btn-primary" href="/">Back to home</a>
+      <a class="btn btn-ghost" href="/projects">Explore projects</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand error-recovery">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Try one of these</p>
+      <h2>You might be looking for…</h2>
+    </div>
+
+    <div class="recovery-grid">
+      <a class="recovery-card" href="/">
+        <span class="recovery-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg></span>
+        <span class="recovery-text"><h3>Home</h3><p>Start from the beginning</p></span>
+      </a>
+      <a class="recovery-card" href="/about">
+        <span class="recovery-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 12v4"/></svg></span>
+        <span class="recovery-text"><h3>About us</h3><p>Who we are and why we do this</p></span>
+      </a>
+      <a class="recovery-card" href="/projects">
+        <span class="recovery-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 3h10v11H3z"/></svg></span>
+        <span class="recovery-text"><h3>Projects</h3><p>Live projects on the ground</p></span>
+      </a>
+      <a class="recovery-card" href="/get-involved">
+        <span class="recovery-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <span class="recovery-text"><h3>Get involved</h3><p>Donate, volunteer, or partner</p></span>
+      </a>
+      <a class="recovery-card" href="/ecosystems">
+        <span class="recovery-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 13c0-3-2.4-6-6-6 0 3 2.4 6 6 6Z"/></svg></span>
+        <span class="recovery-text"><h3>Ecosystems</h3><p>Forests, wetlands, and drylands</p></span>
+      </a>
+      <a class="recovery-card" href="/contact">
+        <span class="recovery-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg></span>
+        <span class="recovery-text"><h3>Contact</h3><p>Ask us where to find something</p></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<%- include('partials/footer') %>

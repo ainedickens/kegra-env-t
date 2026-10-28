@@ -1,0 +1,404 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="hero-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a2417"/>
+          <stop offset="1" stop-color="#1c4d32"/>
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#f3c57a" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#f3c57a" stop-opacity="0"/>
+        </radialGradient>
+        <symbol id="pine" viewBox="0 0 40 70">
+          <path d="M20 2 33 26h-6.5L38 46H2l11.5-20H7Z"/>
+          <rect x="17" y="46" width="6" height="23" rx="1"/>
+        </symbol>
+      </defs>
+      <rect width="1440" height="520" fill="url(#skyGrad)"/>
+      <circle cx="1120" cy="150" r="190" fill="url(#sunGlow)"/>
+      <circle cx="1120" cy="150" r="56" fill="#f3c57a" opacity="0.5"/>
+      <path d="M0 340 Q240 252 480 318 T960 300 T1440 332 V520 H0Z" fill="#14402a" opacity="0.9"/>
+      <g fill="#123a26">
+        <use href="#pine" x="120" y="248" width="34" height="60"/>
+        <use href="#pine" x="210" y="234" width="28" height="49"/>
+        <use href="#pine" x="330" y="254" width="32" height="56"/>
+        <use href="#pine" x="640" y="268" width="30" height="53"/>
+        <use href="#pine" x="880" y="260" width="34" height="60"/>
+        <use href="#pine" x="1180" y="270" width="30" height="53"/>
+        <use href="#pine" x="1330" y="266" width="26" height="46"/>
+      </g>
+      <path d="M0 400 Q300 330 620 388 T1100 378 T1440 408 V520 H0Z" fill="#0f3221"/>
+      <g fill="#0d2c1c">
+        <use href="#pine" x="60"  y="308" width="52" height="91"/>
+        <use href="#pine" x="180" y="298" width="44" height="77"/>
+        <use href="#pine" x="520" y="326" width="48" height="84"/>
+        <use href="#pine" x="760" y="316" width="56" height="98"/>
+        <use href="#pine" x="1050" y="332" width="46" height="81"/>
+        <use href="#pine" x="1280" y="322" width="52" height="91"/>
+      </g>
+      <path d="M0 458 Q360 408 720 448 T1440 438 V520 H0Z" fill="#08200f"/>
+      <g fill="#061a0c">
+        <use href="#pine" x="-24" y="308" width="90"  height="158"/>
+        <use href="#pine" x="140" y="332" width="76"  height="133"/>
+        <use href="#pine" x="340" y="322" width="84"  height="147"/>
+        <use href="#pine" x="560" y="342" width="70"  height="123"/>
+        <use href="#pine" x="1080" y="330" width="80" height="140"/>
+        <use href="#pine" x="1260" y="314" width="92" height="161"/>
+        <use href="#pine" x="1400" y="330" width="80" height="140"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="leaf-float" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C7 6 3 10 3 15a5 5 0 0 0 9 3c0-4 2-8 6-10-2 4-3 7-3 10a5 5 0 0 0 9-3c0-5-4-9-12-13Z"/></svg></div>
+  <div class="leaf-float" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C7 6 3 10 3 15a5 5 0 0 0 9 3c0-4 2-8 6-10-2 4-3 7-3 10a5 5 0 0 0 9-3c0-5-4-9-12-13Z"/></svg></div>
+  <div class="leaf-float" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C7 6 3 10 3 15a5 5 0 0 0 9 3c0-4 2-8 6-10-2 4-3 7-3 10a5 5 0 0 0 9-3c0-5-4-9-12-13Z"/></svg></div>
+  <div class="leaf-float" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C7 6 3 10 3 15a5 5 0 0 0 9 3c0-4 2-8 6-10-2 4-3 7-3 10a5 5 0 0 0 9-3c0-5-4-9-12-13Z"/></svg></div>
+
+  <div class="container hero-inner">
+    <p class="eyebrow"><%= settings['hero.eyebrow'] %></p>
+    <h1><%- formattedHeroTitle %></h1>
+    <p class="lede"><%= settings['hero.lede'] %></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/get-involved">
+        Get involved
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#ecosystems">Explore ecosystems</a>
+    </div>
+    <ul class="hero-badges">
+      <li>Placeholder — community-led restoration</li>
+      <li>Placeholder — native species only</li>
+      <li>Placeholder — transparent reporting</li>
+    </ul>
+  </div>
+
+  <a class="scroll-cue" href="#mission" aria-label="Scroll to about section">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<section class="section section--cream" id="mission">
+  <div class="container">
+    <div class="mission-grid">
+      <div class="mission-copy reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2>Restoring the land, water and woodland that hold everything together.</h2>
+        <p>Placeholder paragraph. This is where the client explains their origin story, their mission, and the specific places they work in. Keep it concrete — name the region, the landscapes, and the communities involved.</p>
+        <p>Placeholder second paragraph. Describe the approach: how decisions are made, who is involved, and what makes their method different from other organisations.</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a class="btn btn-outline" href="/about">Learn more</a>
+        </div>
+      </div>
+
+      <figure class="mission-figure reveal" data-delay="1">
+        <svg viewBox="0 0 600 450" role="img" aria-label="Placeholder illustration of forest and wetland landscape">
+          <defs>
+            <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#163d29"/>
+              <stop offset="1" stop-color="#2f6b4a"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="450" fill="url(#mSky)"/>
+          <circle cx="470" cy="110" r="46" fill="#f3c57a" opacity="0.55"/>
+          <path d="M0 268 Q150 216 300 258 T600 246 V450 H0Z" fill="#123a26"/>
+          <path d="M0 330 Q170 292 340 330 T600 318 V450 H0Z" fill="#0d2c1c"/>
+          <path d="M0 386 Q200 358 400 388 T600 380 V450 H0Z" fill="#08200f"/>
+          <path d="M300 450 q30-40 90-40 t90 40 Z" fill="#2f6b4a" opacity="0.55"/>
+          <g fill="#061a0c">
+            <use href="#pine" x="60"  y="212" width="52" height="91"/>
+            <use href="#pine" x="140" y="228" width="42" height="74"/>
+            <use href="#pine" x="420" y="220" width="46" height="81"/>
+            <use href="#pine" x="500" y="236" width="38" height="67"/>
+          </g>
+          <g fill="#061a0c">
+            <use href="#pine" x="30"  y="300" width="72" height="126"/>
+            <use href="#pine" x="180" y="316" width="60" height="105"/>
+            <use href="#pine" x="460" y="306" width="66" height="116"/>
+          </g>
+        </svg>
+        <figcaption>Placeholder — replace with client photograph</figcaption>
+      </figure>
+    </div>
+
+    <div class="stat-strip reveal" data-delay="1">
+      <div class="stat"><span class="num" data-count="<%= String(settings['stat1.num'] || '0').replace(/[^\d]/g, '') %>" data-suffix="<%= settings['stat1.suffix'] %>">0</span><span class="label"><%= settings['stat1.label'] %></span></div>
+      <div class="stat"><span class="num" data-count="<%= String(settings['stat2.num'] || '0').replace(/[^\d]/g, '') %>" data-suffix="<%= settings['stat2.suffix'] %>">0</span><span class="label"><%= settings['stat2.label'] %></span></div>
+      <div class="stat"><span class="num" data-count="<%= String(settings['stat3.num'] || '0').replace(/[^\d]/g, '') %>" data-suffix="<%= settings['stat3.suffix'] %>">0</span><span class="label"><%= settings['stat3.label'] %></span></div>
+      <div class="stat"><span class="num" data-count="<%= String(settings['stat4.num'] || '0').replace(/[^\d]/g, '') %>" data-suffix="<%= settings['stat4.suffix'] %>">0</span><span class="label"><%= settings['stat4.label'] %></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" id="pillars">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">What we do</p>
+      <h2>Four landscapes, one connected system.</h2>
+      <p>Placeholder intro — a short sentence explaining how these four work areas fit together.</p>
+    </div>
+    <div class="pillars">
+  <% pillars.forEach(function (p, i) {
+    var icons = [
+      '<svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c0-4.4 3.2-8 8-8 0 4.4-3.2 8-8 8Z"/><path d="M12 13c0-3.3-2.4-6-6-6 0 3.3 2.4 6 6 6Z"/><path d="M4 21h16"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M3 17c3-1 5-3 6-6"/><path d="M21 17c-3-1-5-3-6-6"/><path d="M9 11h6"/><path d="M12 5v6"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M16 4c1.8 1.8 1.8 4.2 0 6l-6 6c-1.8 1.8-4.2 1.8-6 0"/><path d="M8 20c-1.8-1.8-1.8-4.2 0-6l6-6c1.8-1.8 4.2-1.8 6 0"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 13c0-3-2.4-6-6-6 0 3 2.4 6 6 6Z"/></svg>'
+    ];
+    var icon = icons[i] || icons[4];
+  %>
+    <article class="pillar reveal" <%= i > 0 ? 'data-delay="' + Math.min(i, 3) + '"' : '' %>>
+      <span class="pillar-icon" aria-hidden="true"><%- icon %></span>
+      <h3><%= p.title %></h3>
+      <p><%= p.description %></p>
+      <a class="link" href="<%= p.link || '/what-we-do' %>">Learn more
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </article>
+  <% }); %>
+  </div>
+  </div>
+</section>
+
+<section class="section impact-band">
+  <div class="container">
+    <div class="section-head section-head--center reveal" style="position:relative;">
+      <p class="eyebrow">Our impact</p>
+      <h2>Progress you can count.</h2>
+      <p>Placeholder — explain that these figures are audited and updated regularly.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-item reveal"><span class="num" data-count="<%= String(settings['impact1.num'] || '0').replace(/[^\d]/g, '') %>" data-suffix="<%= settings['impact1.suffix'] %>">0</span><span class="label"><%= settings['impact1.label'] %></span></div>
+      <div class="impact-item reveal" data-delay="1"><span class="num" data-count="<%= String(settings['impact2.num'] || '0').replace(/[^\d]/g, '') %>" data-suffix="<%= settings['impact2.suffix'] %>">0</span><span class="label"><%= settings['impact2.label'] %></span></div>
+      <div class="impact-item reveal" data-delay="2"><span class="num" data-count="<%= String(settings['impact3.num'] || '0').replace(/[^\d]/g, '') %>" data-suffix="<%= settings['impact3.suffix'] %>">0</span><span class="label"><%= settings['impact3.label'] %></span></div>
+      <div class="impact-item reveal" data-delay="3"><span class="num" data-count="<%= String(settings['impact4.num'] || '0').replace(/[^\d]/g, '') %>" data-suffix="<%= settings['impact4.suffix'] %>">0</span><span class="label"><%= settings['impact4.label'] %></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" id="ecosystems">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Explore</p>
+      <h2>Three ecosystems, three ways to help.</h2>
+      <p>Placeholder — invite the visitor to explore each ecosystem and see what the client is doing there.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Ecosystems">
+      <button class="tab" role="tab" id="tab-forests" aria-controls="panel-forests" aria-selected="true" tabindex="0">Forests</button>
+      <button class="tab" role="tab" id="tab-wetlands" aria-controls="panel-wetlands" aria-selected="false" tabindex="-1">Wetlands</button>
+      <button class="tab" role="tab" id="tab-drylands" aria-controls="panel-drylands" aria-selected="false" tabindex="-1">Drylands</button>
+    </div>
+    <div class="tabpanel is-active" id="panel-forests" role="tabpanel" aria-labelledby="tab-forests">
+      <div class="panel-art">
+        <svg viewBox="0 0 500 400" role="img" aria-label="Placeholder forest illustration">
+          <rect width="500" height="400" fill="#163d29"/>
+          <circle cx="390" cy="80" r="38" fill="#f3c57a" opacity="0.5"/>
+          <path d="M0 236 Q130 196 260 232 T500 222 V400 H0Z" fill="#123a26"/>
+          <path d="M0 300 Q150 268 300 300 T500 292 V400 H0Z" fill="#0d2c1c"/>
+          <g fill="#08200f">
+            <use href="#pine" x="40"  y="180" width="48" height="84"/>
+            <use href="#pine" x="120" y="196" width="40" height="70"/>
+            <use href="#pine" x="300" y="186" width="46" height="81"/>
+            <use href="#pine" x="392" y="200" width="36" height="63"/>
+          </g>
+          <g fill="#061a0c">
+            <use href="#pine" x="20"  y="262" width="70" height="123"/>
+            <use href="#pine" x="150" y="278" width="58" height="102"/>
+            <use href="#pine" x="330" y="268" width="64" height="112"/>
+          </g>
+        </svg>
+      </div>
+      <div class="panel-copy">
+        <h3>Forests &amp; woodlands</h3>
+        <p>Placeholder paragraph describing the client's forest work — species used, method, and outcomes.</p>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Placeholder — native nursery and seed bank</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Placeholder — community-managed woodlots</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Placeholder — three-year survival monitoring</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tabpanel" id="panel-wetlands" role="tabpanel" aria-labelledby="tab-wetlands">
+      <div class="panel-art">
+        <svg viewBox="0 0 500 400" role="img" aria-label="Placeholder wetland illustration">
+          <rect width="500" height="400" fill="#1c4d32"/>
+          <path d="M0 250 Q130 214 260 246 T500 238 V400 H0Z" fill="#2f6b4a"/>
+          <path d="M0 296 Q160 272 320 300 T500 294 V400 H0Z" fill="#3f7d59" opacity="0.8"/>
+          <ellipse cx="250" cy="330" rx="180" ry="46" fill="#255a3d" opacity="0.7"/>
+          <g stroke="#b8cfae" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85">
+            <path d="M120 300v-52"/><path d="M128 300v-38"/><path d="M136 300v-60"/>
+            <path d="M350 306v-46"/><path d="M358 306v-64"/><path d="M366 306v-40"/>
+          </g>
+          <circle cx="120" cy="248" r="7" fill="#d99a4e"/>
+          <circle cx="358" cy="242" r="7" fill="#d99a4e"/>
+        </svg>
+      </div>
+      <div class="panel-copy">
+        <h3>Swamps &amp; wetlands</h3>
+        <p>Placeholder paragraph describing wetland protection, water filtration, and community agreements.</p>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Placeholder — boundary demarcation and by-laws</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Placeholder — water quality monitoring</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Placeholder — alternative livelihood support</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tabpanel" id="panel-drylands" role="tabpanel" aria-labelledby="tab-drylands">
+      <div class="panel-art">
+        <svg viewBox="0 0 500 400" role="img" aria-label="Placeholder dryland illustration">
+          <rect width="500" height="400" fill="#8a6a3d"/>
+          <circle cx="130" cy="90" r="44" fill="#f3c57a" opacity="0.65"/>
+          <path d="M0 254 Q140 216 280 250 T500 242 V400 H0Z" fill="#a8824d"/>
+          <path d="M0 312 Q170 288 340 316 T500 308 V400 H0Z" fill="#7a5c33"/>
+          <g stroke="#4a382b" stroke-width="6" stroke-linecap="round" fill="none">
+            <path d="M90 330v-46"/><path d="M90 300l-20-18"/><path d="M90 300l20-18"/>
+            <path d="M380 336v-52"/><path d="M380 302l-22-20"/><path d="M380 302l22-20"/>
+          </g>
+          <g fill="#2f6b4a" opacity="0.85">
+            <circle cx="90" cy="278" r="12"/><circle cx="380" cy="278" r="13"/>
+          </g>
+        </svg>
+      </div>
+      <div class="panel-copy">
+        <h3>Drylands &amp; soil</h3>
+        <p>Placeholder paragraph describing dryland restoration, agroforestry, and water harvesting.</p>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Placeholder — drought-tolerant native species</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Placeholder — terraces and water harvesting</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Placeholder — farmer-led agroforestry trials</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Current work</p>
+      <h2>Projects on the ground.</h2>
+      <p>Placeholder — a short line framing these as active, ongoing projects the visitor can support.</p>
+    </div>
+    <div class="project-grid">
+      <article class="project-card reveal">
+        <div class="project-thumb">
+          <svg viewBox="0 0 400 250" aria-hidden="true">
+            <rect width="400" height="250" fill="#163d29"/>
+            <path d="M0 170 Q100 142 200 168 T400 162 V250 H0Z" fill="#0d2c1c"/>
+            <g fill="#061a0c">
+              <use href="#pine" x="40" y="100" width="52" height="91"/>
+              <use href="#pine" x="120" y="118" width="42" height="74"/>
+              <use href="#pine" x="270" y="106" width="48" height="84"/>
+            </g>
+          </svg>
+          <span class="chip">Placeholder</span>
+        </div>
+        <div class="project-body">
+          <h3>Placeholder project title</h3>
+          <p>One or two placeholder sentences describing the project, its location, and its main outcome.</p>
+          <div class="project-meta">
+            <span>Placeholder — Region</span>
+            <a class="go" href="/projects">View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="project-card reveal" data-delay="1">
+        <div class="project-thumb">
+          <svg viewBox="0 0 400 250" aria-hidden="true">
+            <rect width="400" height="250" fill="#1c4d32"/>
+            <path d="M0 168 Q120 146 240 172 T400 166 V250 H0Z" fill="#2f6b4a"/>
+            <ellipse cx="200" cy="212" rx="150" ry="30" fill="#255a3d" opacity="0.75"/>
+            <g stroke="#b8cfae" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.9">
+              <path d="M120 200v-38"/><path d="M128 200v-26"/><path d="M136 200v-44"/>
+              <path d="M270 204v-34"/><path d="M278 204v-46"/><path d="M286 204v-28"/>
+            </g>
+          </svg>
+          <span class="chip">Placeholder</span>
+        </div>
+        <div class="project-body">
+          <h3>Placeholder project title</h3>
+          <p>One or two placeholder sentences describing the project, its location, and its main outcome.</p>
+          <div class="project-meta">
+            <span>Placeholder — Region</span>
+            <a class="go" href="/projects">View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="project-card reveal" data-delay="2">
+        <div class="project-thumb">
+          <svg viewBox="0 0 400 250" aria-hidden="true">
+            <rect width="400" height="250" fill="#8a6a3d"/>
+            <path d="M0 172 Q110 148 220 174 T400 168 V250 H0Z" fill="#a8824d"/>
+            <path d="M0 206 Q130 190 260 210 T400 204 V250 H0Z" fill="#7a5c33"/>
+            <g stroke="#4a382b" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M90 206v-34"/><path d="M90 184l-16-14"/><path d="M90 184l16-14"/>
+              <path d="M310 210v-38"/><path d="M310 186l-18-16"/><path d="M310 186l18-16"/>
+            </g>
+          </svg>
+          <span class="chip">Placeholder</span>
+        </div>
+        <div class="project-body">
+          <h3>Placeholder project title</h3>
+          <p>One or two placeholder sentences describing the project, its location, and its main outcome.</p>
+          <div class="project-meta">
+            <span>Placeholder — Region</span>
+            <a class="go" href="/projects">View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="section-foot reveal">
+      <a class="btn btn-dark" href="/projects">See all projects</a>
+    </div>
+  </div>
+</section>
+
+<section class="section quote-section">
+  <div class="container">
+    <% if (testimonial) { %>
+  <figure class="quote reveal">
+    <span class="mark" aria-hidden="true">&ldquo;</span>
+    <blockquote><%= testimonial.quote %></blockquote>
+    <figcaption>
+      <span class="avatar" aria-hidden="true"><%= testimonial.author_initials || 'PN' %></span>
+      <span>
+        <%= testimonial.author_name %>
+        <% if (testimonial.author_role) { %><span class="role"><%= testimonial.author_role %></span><% } %>
+      </span>
+    </figcaption>
+  </figure>
+<% } %>
+  </div>
+</section>
+
+<section class="section cta-band" id="get-involved">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="reveal">
+        <p class="eyebrow">Get involved</p>
+        <h2>Every tree starts with someone deciding to plant it.</h2>
+        <p>Placeholder — a short closing invitation to volunteer, donate, or partner with the client.</p>
+      </div>
+      <div class="cta-actions reveal" data-delay="1">
+        <a class="btn btn-primary" href="/get-involved">Donate</a>
+        <a class="btn btn-ghost" href="/get-involved">Volunteer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<%- include('partials/footer') %>

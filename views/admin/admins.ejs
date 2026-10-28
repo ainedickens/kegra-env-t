@@ -1,0 +1,42 @@
+<%- include('partials/shell-top', { pageHeading: 'Admin users' }) %>
+
+<div class="admin-toolbar">
+  <span class="admin-toolbar-count"><%= admins.length %> admin<%= admins.length === 1 ? '' : 's' %></span>
+  <a href="/admin/admins/new" class="admin-btn admin-btn--primary admin-btn--sm">+ New admin</a>
+</div>
+
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Display name</th>
+        <th>Created</th>
+        <th>Last login</th>
+        <th class="admin-col-actions"><span class="visually-hidden">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% admins.forEach(function (a) { %>
+        <tr>
+          <td>
+            <strong><%= a.username %></strong>
+            <% if (admin && admin.id === a.id) { %><span class="admin-status admin-status--you">you</span><% } %>
+          </td>
+          <td><%= a.display_name || '—' %></td>
+          <td class="admin-col-date"><%= a.created_at %></td>
+          <td class="admin-col-date"><%= a.last_login_at || 'never' %></td>
+          <td class="admin-col-actions">
+            <% if (admin && admin.id !== a.id && admins.length > 1) { %>
+              <form method="post" action="/admin/admins/<%= a.id %>/delete" onsubmit="return confirm('Delete admin <%= a.username %>?');" class="admin-inline-form">
+                <button type="submit" class="admin-btn admin-btn--danger admin-btn--sm">Delete</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/shell-bottom') %>

@@ -1,0 +1,223 @@
+<%- include('partials/shell-top', { pageHeading: 'Site settings' }) %>
+
+<form method="post" action="/admin/settings" class="admin-settings">
+
+  <section class="admin-settings-section">
+    <header class="admin-settings-head">
+      <h2>Branding</h2>
+      <p>Site name and tagline shown in the header and footer.</p>
+    </header>
+    <div class="admin-settings-grid">
+      <label class="admin-field">
+        <span>Site name</span>
+        <input type="text" name="brand__name" value="<%= settings['brand.name'] %>" maxlength="60" required>
+      </label>
+      <label class="admin-field">
+        <span>Tagline</span>
+        <input type="text" name="brand__tagline" value="<%= settings['brand.tagline'] %>" maxlength="60">
+      </label>
+    </div>
+  </section>
+
+  <section class="admin-settings-section">
+    <header class="admin-settings-head">
+      <h2>Homepage hero</h2>
+      <p>The first thing visitors read. Keep the title under 8 words.</p>
+    </header>
+    <div class="admin-settings-grid admin-settings-grid--full">
+      <label class="admin-field">
+        <span>Eyebrow (small line above the title)</span>
+        <input type="text" name="hero__eyebrow" value="<%= settings['hero.eyebrow'] %>" maxlength="100">
+      </label>
+      <label class="admin-field">
+        <span>Title</span>
+        <input type="text" name="hero__title" value="<%= settings['hero.title'] %>" maxlength="120" required>
+      </label>
+      <label class="admin-field">
+        <span>Emphasised word</span>
+        <input type="text" name="hero__emphasis" value="<%= settings['hero.emphasis'] %>" maxlength="30">
+        <small>One word from the title above — it will appear in italic gold. Must match exactly.</small>
+      </label>
+      <label class="admin-field">
+        <span>Lede paragraph</span>
+        <textarea name="hero__lede" rows="3" maxlength="400"><%= settings['hero.lede'] %></textarea>
+      </label>
+    </div>
+  </section>
+
+  <section class="admin-settings-section">
+    <header class="admin-settings-head">
+      <h2>Homepage stats</h2>
+      <p>The four animated counters in the mission section.</p>
+    </header>
+    <div class="admin-stats-form">
+      <% [1,2,3,4].forEach(function (i) { %>
+        <div class="admin-stat-input-row">
+          <label class="admin-field">
+            <span>Number</span>
+            <input type="text" name="stat<%= i %>__num" value="<%= settings['stat' + i + '.num'] %>" maxlength="12" inputmode="numeric">
+          </label>
+          <label class="admin-field admin-field--suffix">
+            <span>Suffix</span>
+            <input type="text" name="stat<%= i %>__suffix" value="<%= settings['stat' + i + '.suffix'] %>" maxlength="4" placeholder="+">
+          </label>
+          <label class="admin-field admin-field--wide">
+            <span>Label</span>
+            <input type="text" name="stat<%= i %>__label" value="<%= settings['stat' + i + '.label'] %>" maxlength="80">
+          </label>
+        </div>
+      <% }); %>
+      <small class="admin-help">Numbers only, no commas. Suffix appears after the number (e.g. <code>+</code> or <code>t</code>).</small>
+    </div>
+  </section>
+
+  <section class="admin-settings-section">
+    <header class="admin-settings-head">
+      <h2>Impact band</h2>
+      <p>The four numbers shown on the dark impact section.</p>
+    </header>
+    <div class="admin-stats-form">
+      <% [1,2,3,4].forEach(function (i) { %>
+        <div class="admin-stat-input-row">
+          <label class="admin-field">
+            <span>Number</span>
+            <input type="text" name="impact<%= i %>__num" value="<%= settings['impact' + i + '.num'] %>" maxlength="12" inputmode="numeric">
+          </label>
+          <label class="admin-field admin-field--suffix">
+            <span>Suffix</span>
+            <input type="text" name="impact<%= i %>__suffix" value="<%= settings['impact' + i + '.suffix'] %>" maxlength="4" placeholder="%">
+          </label>
+          <label class="admin-field admin-field--wide">
+            <span>Label</span>
+            <input type="text" name="impact<%= i %>__label" value="<%= settings['impact' + i + '.label'] %>" maxlength="80">
+          </label>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="admin-settings-section">
+    <header class="admin-settings-head">
+      <h2>Contact details</h2>
+      <p>Shown on the contact page and the footer.</p>
+    </header>
+    <div class="admin-settings-grid">
+      <label class="admin-field">
+        <span>Email</span>
+        <input type="email" name="contact__email" value="<%= settings['contact.email'] %>" maxlength="120" required>
+      </label>
+      <label class="admin-field">
+        <span>Phone</span>
+        <input type="text" name="contact__phone" value="<%= settings['contact.phone'] %>" maxlength="40">
+      </label>
+      <label class="admin-field">
+        <span>Address line 1</span>
+        <input type="text" name="contact__address1" value="<%= settings['contact.address1'] %>" maxlength="100">
+      </label>
+      <label class="admin-field">
+        <span>Address line 2</span>
+        <input type="text" name="contact__address2" value="<%= settings['contact.address2'] %>" maxlength="100">
+      </label>
+      <label class="admin-field">
+        <span>Address line 3</span>
+        <input type="text" name="contact__address3" value="<%= settings['contact.address3'] %>" maxlength="100">
+      </label>
+      <label class="admin-field">
+        <span>Office hours</span>
+        <input type="text" name="contact__hours" value="<%= settings['contact.hours'] %>" maxlength="60">
+      </label>
+    </div>
+  </section>
+
+  <section class="admin-settings-section">
+    <header class="admin-settings-head">
+      <h2>Social links</h2>
+      <p>Full URLs. Use <code>#</code> to hide an icon.</p>
+    </header>
+    <div class="admin-settings-grid">
+      <label class="admin-field">
+        <span>Facebook</span>
+        <input type="text" name="social__facebook" value="<%= settings['social.facebook'] %>" maxlength="200">
+      </label>
+      <label class="admin-field">
+        <span>X / Twitter</span>
+        <input type="text" name="social__twitter" value="<%= settings['social.twitter'] %>" maxlength="200">
+      </label>
+      <label class="admin-field">
+        <span>Instagram</span>
+        <input type="text" name="social__instagram" value="<%= settings['social.instagram'] %>" maxlength="200">
+      </label>
+      <label class="admin-field">
+        <span>LinkedIn</span>
+        <input type="text" name="social__linkedin" value="<%= settings['social.linkedin'] %>" maxlength="200">
+      </label>
+    </div>
+  </section>
+
+  <section class="admin-settings-section">
+    <header class="admin-settings-head">
+      <h2>Footer</h2>
+    </header>
+    <div class="admin-settings-grid admin-settings-grid--full">
+      <label class="admin-field">
+        <span>Footer description</span>
+        <textarea name="footer__description" rows="2" maxlength="300"><%= settings['footer.description'] %></textarea>
+      </label>
+    </div>
+  </section>
+
+    <section class="admin-settings-section">
+    <header class="admin-settings-head">
+      <h2>Email notifications</h2>
+      <p>
+        <% if (emailStatus && emailStatus.mode === 'smtp') { %>
+          <span class="admin-status admin-status--done">Live via SMTP</span>
+        <% } else if (emailStatus && emailStatus.mode === 'ethereal') { %>
+          <span class="admin-status admin-status--new">Test mode (Ethereal)</span>
+          &nbsp; Emails are captured at <a href="https://ethereal.email/messages" target="_blank" rel="noopener">ethereal.email/messages</a> — not actually sent.
+        <% } else { %>
+          <span class="admin-status admin-status--new">Disabled</span>
+          &nbsp; Configure <code>SMTP_HOST</code> in <code>.env</code> to enable sending.
+        <% } %>
+      </p>
+    </header>
+    <div class="admin-settings-grid">
+      <label class="admin-field">
+        <span>Notification email</span>
+        <input type="email" name="notifications__email" value="<%= settings['notifications.email'] %>" maxlength="180">
+        <small>Where new messages, applications, and subscribers are announced. Blank = use the public contact email.</small>
+      </label>
+      <label class="admin-field">
+        <span>Sender name</span>
+        <input type="text" name="notifications__fromName" value="<%= settings['notifications.fromName'] %>" maxlength="60">
+      </label>
+      <label class="admin-field">
+        <span>Sender email</span>
+        <input type="email" name="notifications__fromEmail" value="<%= settings['notifications.fromEmail'] %>" maxlength="180">
+        <small>Must be a verified sender domain on your SMTP service.</small>
+      </label>
+    </div>
+    <div class="admin-settings-grid admin-settings-grid--full">
+      <label class="admin-checkbox-field">
+        <input type="checkbox" name="notifications__contactConfirm" value="1" <%= settings['notifications.contactConfirm'] === '1' ? 'checked' : '' %>>
+        <span>Send a confirmation email to people who submit the contact form</span>
+      </label>
+      <label class="admin-checkbox-field">
+        <input type="checkbox" name="notifications__volunteerConfirm" value="1" <%= settings['notifications.volunteerConfirm'] === '1' ? 'checked' : '' %>>
+        <span>Send a confirmation email to volunteer applicants</span>
+      </label>
+      <label class="admin-checkbox-field">
+        <input type="checkbox" name="notifications__subscriberWelcome" value="1" <%= settings['notifications.subscriberWelcome'] === '1' ? 'checked' : '' %>>
+        <span>Send a welcome email to newsletter subscribers</span>
+      </label>
+    </div>
+  </section>
+
+  <div class="admin-settings-actions">
+    <button type="submit" class="admin-btn admin-btn--primary">Save settings</button>
+    <a href="/" target="_blank" rel="noopener" class="admin-btn admin-btn--ghost">Preview public site ↗</a>
+  </div>
+
+</form>
+
+<%- include('partials/shell-bottom') %>

@@ -1,0 +1,41 @@
+<%- include('partials/shell-top', { pageHeading: 'Message' }) %>
+
+<div class="admin-detail">
+
+  <div class="admin-detail-actions">
+    <a href="/admin/messages" class="admin-btn admin-btn--ghost admin-btn--sm">← Back to messages</a>
+    <div class="admin-detail-actions-right">
+      <a href="mailto:<%= msg.email %>?subject=Re: <%= encodeURIComponent(msg.subject) %>" class="admin-btn admin-btn--primary admin-btn--sm">Reply by email</a>
+      <form method="post" action="/admin/messages/<%= msg.id %>/delete" onsubmit="return confirm('Delete this message?');" class="admin-inline-form">
+        <input type="hidden" name="back" value="/admin/messages">
+        <button type="submit" class="admin-btn admin-btn--danger admin-btn--sm">Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <article class="admin-detail-card">
+    <header class="admin-detail-head">
+      <h2><%= msg.subject %></h2>
+      <div class="admin-detail-meta">
+        <span><strong><%= msg.name %></strong></span>
+        <span><a href="mailto:<%= msg.email %>"><%= msg.email %></a></span>
+        <span><time><%= msg.created_at %></time></span>
+      </div>
+    </header>
+
+    <div class="admin-detail-body">
+      <%= msg.message.replace(/\n/g, '<br>') %>
+    </div>
+
+    <footer class="admin-detail-foot">
+      <dl class="admin-detail-meta-list">
+        <div><dt>IP</dt><dd><%= msg.ip || '—' %></dd></div>
+        <div><dt>User agent</dt><dd class="admin-detail-ua"><%= msg.user_agent || '—' %></dd></div>
+        <div><dt>Status</dt><dd><%= msg.read_at ? 'Read ' + msg.read_at : 'Unread' %></dd></div>
+      </dl>
+    </footer>
+  </article>
+
+</div>
+
+<%- include('partials/shell-bottom') %>

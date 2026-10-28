@@ -1,0 +1,55 @@
+<%- include('partials/shell-top', { pageHeading: 'New admin' }) %>
+
+<div class="admin-detail">
+  <div class="admin-detail-actions">
+    <a href="/admin/admins" class="admin-btn admin-btn--ghost admin-btn--sm">← Back to admins</a>
+  </div>
+
+  <article class="admin-detail-card">
+    <header class="admin-detail-head">
+      <h2>Create admin user</h2>
+      <p class="admin-detail-sub">New admins have the same access as you. Share credentials securely.</p>
+    </header>
+
+    <% if (error) { %>
+      <div class="admin-flash admin-flash--error" role="alert">
+        <span class="admin-flash-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 12v5"/></svg>
+        </span>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <form method="post" action="/admin/admins/new" class="admin-form">
+      <label class="admin-field">
+        <span>Username</span>
+        <input type="text" name="username" required value="<%= form.username %>" autocomplete="off" pattern="[a-z0-9_.-]{3,}" />
+        <small>3+ characters. Letters, numbers, dot, dash, underscore.</small>
+      </label>
+
+      <label class="admin-field">
+        <span>Display name</span>
+        <input type="text" name="displayName" value="<%= form.displayName %>" autocomplete="off" />
+        <small>Shown in the top bar. Optional — defaults to the username.</small>
+      </label>
+
+      <label class="admin-field">
+        <span>Password</span>
+        <input type="password" name="password" required minlength="8" autocomplete="new-password" />
+        <small>At least 8 characters.</small>
+      </label>
+
+      <label class="admin-field">
+        <span>Confirm password</span>
+        <input type="password" name="confirm" required minlength="8" autocomplete="new-password" />
+      </label>
+
+      <div class="admin-form-actions">
+        <button type="submit" class="admin-btn admin-btn--primary">Create admin</button>
+        <a href="/admin/admins" class="admin-btn admin-btn--ghost">Cancel</a>
+      </div>
+    </form>
+  </article>
+</div>
+
+<%- include('partials/shell-bottom') %>

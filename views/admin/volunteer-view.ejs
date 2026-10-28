@@ -1,0 +1,67 @@
+<%- include('partials/shell-top', { pageHeading: 'Volunteer application' }) %>
+
+<div class="admin-detail">
+
+  <div class="admin-detail-actions">
+    <a href="/admin/volunteers" class="admin-btn admin-btn--ghost admin-btn--sm">← Back to volunteers</a>
+    <div class="admin-detail-actions-right">
+      <a href="mailto:<%= v.email %>?subject=Your volunteer application" class="admin-btn admin-btn--primary admin-btn--sm">Reply by email</a>
+      <form method="post" action="/admin/volunteers/<%= v.id %>/delete" onsubmit="return confirm('Delete this application?');" class="admin-inline-form">
+        <input type="hidden" name="back" value="/admin/volunteers">
+        <button type="submit" class="admin-btn admin-btn--danger admin-btn--sm">Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <article class="admin-detail-card">
+    <header class="admin-detail-head">
+      <h2><%= v.name %></h2>
+      <div class="admin-detail-meta">
+        <span><a href="mailto:<%= v.email %>"><%= v.email %></a></span>
+        <% if (v.phone) { %><span><%= v.phone %></span><% } %>
+        <span><time><%= v.created_at %></time></span>
+      </div>
+    </header>
+
+    <div class="admin-detail-grid">
+      <div>
+        <h3 class="admin-detail-label">Availability</h3>
+        <p><%= v.availability %></p>
+      </div>
+      <div>
+        <h3 class="admin-detail-label">Skills</h3>
+        <% if (v.skillsArray.length === 0) { %>
+          <p class="admin-empty">None specified</p>
+        <% } else { %>
+          <ul class="admin-chips">
+            <% v.skillsArray.forEach(function (s) { %>
+              <li class="admin-chip"><%= s %></li>
+            <% }); %>
+          </ul>
+        <% } %>
+      </div>
+    </div>
+
+    <% if (v.message) { %>
+      <div class="admin-detail-body">
+        <h3 class="admin-detail-label">Message</h3>
+        <p><%= v.message.replace(/\n/g, '<br>') %></p>
+      </div>
+    <% } %>
+
+    <footer class="admin-detail-foot">
+      <form method="post" action="/admin/volunteers/<%= v.id %>/status" class="admin-status-form">
+        <label for="status-select" class="admin-detail-label">Change status</label>
+        <select id="status-select" name="status" class="admin-select">
+          <% validStatuses.forEach(function (s) { %>
+            <option value="<%= s %>" <%= v.status === s ? 'selected' : '' %>><%= s %></option>
+          <% }); %>
+        </select>
+        <button type="submit" class="admin-btn admin-btn--primary admin-btn--sm">Update status</button>
+      </form>
+    </footer>
+  </article>
+
+</div>
+
+<%- include('partials/shell-bottom') %>

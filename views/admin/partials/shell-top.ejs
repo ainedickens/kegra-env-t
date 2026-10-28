@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title><%= title || 'Admin' %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/admin.css" />
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+
+  <aside class="admin-sidebar">
+    <a href="/admin" class="admin-sidebar-brand">
+      <span class="admin-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#faf7f0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21v-8"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 13c0-3.3-2.6-6-6-6 0 3.3 2.6 6 6 6Z"/>
+        </svg>
+      </span>
+      <span class="admin-sidebar-brand-name">
+        <%= (settings && settings['brand.name']) || 'Terra Verde' %>
+        <small>Admin</small>
+      </span>
+    </a>
+
+    <nav class="admin-sidebar-nav" aria-label="Admin sections">
+      <a href="/admin" class="<%= adminSection === 'dashboard' ? 'is-active' : '' %>">
+        <span>Dashboard</span>
+      </a>
+      <a href="/admin/messages" class="<%= adminSection === 'messages' ? 'is-active' : '' %>">
+        <span>Messages</span>
+        <% if (unreadMessages > 0) { %><span class="admin-badge"><%= unreadMessages %></span><% } %>
+      </a>
+      <a href="/admin/volunteers" class="<%= adminSection === 'volunteers' ? 'is-active' : '' %>">
+        <span>Volunteers</span>
+        <% if (newVolunteers > 0) { %><span class="admin-badge"><%= newVolunteers %></span><% } %>
+      </a>
+      <a href="/admin/subscribers" class="<%= adminSection === 'subscribers' ? 'is-active' : '' %>">
+        <span>Subscribers</span>
+      </a>
+
+      <div class="admin-sidebar-divider" aria-hidden="true"></div>
+      <p class="admin-sidebar-heading">Content</p>
+
+      <a href="/admin/content/projects" class="<%= adminSection === 'content-projects' ? 'is-active' : '' %>">
+        <span>Projects</span>
+      </a>
+      <a href="/admin/content/team" class="<%= adminSection === 'content-team' ? 'is-active' : '' %>">
+        <span>Team</span>
+      </a>
+      <a href="/admin/content/testimonials" class="<%= adminSection === 'content-testimonials' ? 'is-active' : '' %>">
+        <span>Testimonials</span>
+      </a>
+      <a href="/admin/content/partners" class="<%= adminSection === 'content-partners' ? 'is-active' : '' %>">
+        <span>Partners</span>
+      </a>
+      <a href="/admin/content/faqs" class="<%= adminSection === 'content-faqs' ? 'is-active' : '' %>">
+        <span>FAQs</span>
+      </a>
+      <a href="/admin/content/pillars" class="<%= adminSection === 'content-pillars' ? 'is-active' : '' %>">
+        <span>Pillars</span>
+      </a>
+
+      <div class="admin-sidebar-divider" aria-hidden="true"></div>
+
+      <a href="/admin/settings" class="<%= adminSection === 'settings' ? 'is-active' : '' %>">
+        <span>Site settings</span>
+      </a>
+      <a href="/admin/admins" class="<%= adminSection === 'admins' ? 'is-active' : '' %>">
+        <span>Admins</span>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <a href="/" target="_blank" rel="noopener">View public site ↗</a>
+    </div>
+  </aside>
+
+  <div class="admin-main-area">
+
+    <header class="admin-topbar">
+      <div class="admin-topbar-left">
+        <h1><%= pageHeading || title %></h1>
+      </div>
+      <div class="admin-topbar-right">
+        <span class="admin-user">Signed in as <strong><%= admin ? admin.displayName : '' %></strong></span>
+        <form action="/admin/logout" method="post" class="admin-logout">
+          <button type="submit">Sign out</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-container">
+        <%- include('flash') %>

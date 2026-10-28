@@ -1,0 +1,60 @@
+<%- include('partials/shell-top', { pageHeading: 'Subscribers' }) %>
+
+<div class="admin-toolbar">
+  <form method="get" action="/admin/subscribers" class="admin-search">
+    <span class="admin-search-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+    </span>
+    <input type="search" name="q" value="<%= q %>" placeholder="Search by email…" />
+  </form>
+  <div class="admin-toolbar-right">
+    <span class="admin-toolbar-count">
+      <%= pagination.total %> subscriber<%= pagination.total === 1 ? '' : 's' %>
+    </span>
+    <a href="/admin/subscribers.csv" class="admin-btn admin-btn--primary admin-btn--sm">Export CSV</a>
+  </div>
+</div>
+
+<% if (subscribers.length === 0) { %>
+  <div class="admin-empty-state">
+    <p>No subscribers<%= q ? ' match "' + q + '"' : ' yet' %>.</p>
+  </div>
+<% } else { %>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Subscribed</th>
+          <th>Confirmed</th>
+          <th class="admin-col-actions"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% subscribers.forEach(function (s) { %>
+          <tr>
+            <td><strong><%= s.email %></strong></td>
+            <td class="admin-col-date"><%= s.created_at %></td>
+            <td>
+              <% if (s.confirmed) { %>
+                <span class="admin-status admin-status--done">yes</span>
+              <% } else { %>
+                <span class="admin-status admin-status--new">pending</span>
+              <% } %>
+            </td>
+            <td class="admin-col-actions">
+              <form method="post" action="/admin/subscribers/<%= s.id %>/delete" onsubmit="return confirm('Remove this subscriber?');" class="admin-inline-form">
+                <input type="hidden" name="back" value="/admin/subscribers?page=<%= pagination.page %>&q=<%= encodeURIComponent(q) %>">
+                <button type="submit" class="admin-btn admin-btn--danger admin-btn--sm">Remove</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('partials/pagination', { basePath: '/admin/subscribers', q: q }) %>
+<% } %>
+
+<%- include('partials/shell-bottom') %>

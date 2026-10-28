@@ -1,0 +1,446 @@
+'use strict';
+
+const path = require('path');
+const fs = require('fs');
+const Database = require('better-sqlite3');
+
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
+const DB_FILE = process.env.DB_FILE || path.join(DATA_DIR, 'terra-verde.sqlite');
+
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+
+const db = new Database(DB_FILE);
+db.pragma('journal_mode = WAL');
+db.pragma('foreign_keys = ON');
+
+/* ---------- Schema ---------- */
+db.exec(`
+  CREATE TABLE IF NOT EXISTS contact_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    message TEXT NOT NULL,
+    ip TEXT,
+    user_agent TEXT,
+    read_at TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_contact_created_at ON contact_submissions(created_at DESC);
+
+  CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE,
+    confirmed INTEGER NOT NULL DEFAULT 0,
+    ip TEXT,
+    user_agent TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_newsletter_created_at ON newsletter_subscribers(created_at DESC);
+
+  CREATE TABLE IF NOT EXISTS volunteer_applications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT,
+    skills TEXT,
+    availability TEXT,
+    message TEXT,
+    status TEXT NOT NULL DEFAULT 'new',
+    notes TEXT,
+    ip TEXT,
+    user_agent TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_volunteer_created_at ON volunteer_applications(created_at DESC);
+
+  CREATE TABLE IF NOT EXISTS admin_users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    display_name TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    last_login_at TEXT
+  );
+
+  CREATE TABLE IF NOT EXISTS admin_sessions (
+    sid TEXT PRIMARY KEY,
+    session TEXT NOT NULL,
+    expires_at INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_sessions_expires ON admin_sessions(expires_at);
+
+  CREATE TABLE IF NOT EXISTS site_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS projects (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT 'forests',
+    status TEXT NOT NULL DEFAULT 'active',
+    location TEXT,
+    description TEXT,
+    progress INTEGER NOT NULL DEFAULT 0,
+    progress_label TEXT DEFAULT 'Progress',
+    ends_label TEXT DEFAULT '',
+    ordering INTEGER NOT NULL DEFAULT 0,
+    published INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS team_members (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    role TEXT,
+    bio TEXT,
+    avatar_initials TEXT,
+    ordering INTEGER NOT NULL DEFAULT 0,
+    published INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS testimonials (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    quote TEXT NOT NULL,
+    author_name TEXT NOT NULL,
+    author_role TEXT,
+    author_initials TEXT,
+    ordering INTEGER NOT NULL DEFAULT 0,
+    published INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS partners (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    logo_url TEXT,
+    ordering INTEGER NOT NULL DEFAULT 0,
+    published INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS faqs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    ordering INTEGER NOT NULL DEFAULT 0,
+    published INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS pillars (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    description TEXT,
+    link TEXT DEFAULT '/what-we-do',
+    ordering INTEGER NOT NULL DEFAULT 0,
+    published INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+`);
+
+/* ---------- Migrations ---------- */
+try { db.exec('ALTER TABLE contact_submissions ADD COLUMN read_at TEXT'); } catch (_) {}
+try { db.exec('ALTER TABLE volunteer_applications ADD COLUMN notes TEXT'); } catch (_) {}
+
+/* ---------- Helpers ---------- */
+function seedIfEmpty(table, rows) {
+  const n = db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n;
+  if (n > 0) return;
+  const tx = db.transaction(() => {
+    rows.forEach((row, i) => {
+      const r = Object.assign({ ordering: i + 1 }, row);
+      const cols = Object.keys(r);
+      const placeholders = cols.map(c => '@' + c);
+      db.prepare(`INSERT INTO ${table} (${cols.join(', ')}) VALUES (${placeholders.join(', ')})`).run(r);
+    });
+  });
+  tx();
+}
+
+/* ---------- Seeds ---------- */
+seedIfEmpty('pillars', [
+  { title: 'Forests & trees', description: 'Placeholder — native tree nurseries, reforestation, and long-term care for young woodlands.', link: '/what-we-do' },
+  { title: 'Swamps & wetlands', description: 'Placeholder — protecting peatlands, marsh corridors, and the water systems they sustain.', link: '/what-we-do' },
+  { title: 'Land & soil', description: 'Placeholder — restoring degraded ground, erosion control, and soil health for food security.', link: '/what-we-do' },
+  { title: 'Wildlife & habitat', description: 'Placeholder — habitat corridors, species monitoring, and coexistence with local farmers.', link: '/what-we-do' }
+]);
+
+seedIfEmpty('team_members', [
+  { name: 'Placeholder Name', role: 'Executive Director', bio: 'Placeholder — one sentence on their background and role.', avatar_initials: 'PN' },
+  { name: 'Placeholder Name', role: 'Field Ecologist', bio: 'Placeholder — one sentence on their background and role.', avatar_initials: 'PN' },
+  { name: 'Placeholder Name', role: 'Community Coordinator', bio: 'Placeholder — one sentence on their background and role.', avatar_initials: 'PN' },
+  { name: 'Placeholder Name', role: 'Communications Lead', bio: 'Placeholder — one sentence on their background and role.', avatar_initials: 'PN' }
+]);
+
+seedIfEmpty('testimonials', [
+  { quote: 'Placeholder testimonial. Replace with a quote from a community member, partner, or volunteer describing the impact in their own words.', author_name: 'Placeholder Name', author_role: 'Community partner', author_initials: 'PN' }
+]);
+
+seedIfEmpty('partners', [
+  { name: 'Partner logo' }, { name: 'Partner logo' }, { name: 'Partner logo' }, { name: 'Partner logo' }, { name: 'Partner logo' }
+]);
+
+seedIfEmpty('faqs', [
+  { question: 'Is my donation tax-deductible?', answer: 'Placeholder answer — describe the registration status, jurisdiction, and how a receipt is issued.' },
+  { question: 'Where does my money actually go?', answer: 'Placeholder answer — break down spending across field work, nurseries, monitoring, and operations, with percentages.' },
+  { question: 'Can I visit the projects I support?', answer: 'Placeholder answer — describe visiting opportunities, what\'s involved, and any restrictions.' },
+  { question: 'Do I need experience to volunteer?', answer: 'Placeholder answer — explain that no experience is required for most tasks and that training is provided.' },
+  { question: 'Can my company match my donation?', answer: 'Placeholder answer — describe the matching-gift process and how to claim it.' },
+  { question: 'How do I cancel or change a monthly gift?', answer: 'Placeholder answer — describe the self-serve portal and the support email if they need help.' }
+]);
+
+seedIfEmpty('projects', [
+  { title: 'Northern Forest Corridor', category: 'forests', status: 'active', location: 'Northern Highlands', description: 'Placeholder — brief description of what the project does and who it involves.', progress: 62, progress_label: 'Trees planted', ends_label: 'Ends Dec 2026' },
+  { title: 'Papyrus Wetland Recovery', category: 'wetlands', status: 'active', location: 'Lake Zone', description: 'Placeholder — brief description of the wetland recovery and community involvement.', progress: 45, progress_label: 'Area restored', ends_label: 'Ends Jun 2026' },
+  { title: 'Terraced Drylands Initiative', category: 'drylands', status: 'ongoing', location: 'Northern Drylands', description: 'Placeholder — brief description of terracing, water harvesting, and farmer partners.', progress: 88, progress_label: 'Hectares restored', ends_label: 'Ends Mar 2026' },
+  { title: 'Eastern Wildlife Corridor', category: 'wildlife', status: 'ongoing', location: 'Eastern Corridor', description: 'Placeholder — brief description of corridor mapping and species monitoring.', progress: 25, progress_label: 'Corridor mapped', ends_label: 'Ends Aug 2027' },
+  { title: 'Old Growth Protection', category: 'forests', status: 'completed', location: 'Southern Highlands', description: 'Placeholder — brief description of the completed protection agreement.', progress: 100, progress_label: 'Hectares protected', ends_label: 'Completed 2024' },
+  { title: 'Water Quality Network', category: 'wetlands', status: 'active', location: 'Lake Zone', description: 'Placeholder — brief description of the water-quality monitoring program.', progress: 30, progress_label: 'Sites monitored', ends_label: 'Ongoing' },
+  { title: 'Farmer Agroforestry Program', category: 'drylands', status: 'ongoing', location: 'Northern Drylands', description: 'Placeholder — brief description of farmer-led agroforestry and training.', progress: 55, progress_label: 'Farmers enrolled', ends_label: 'Ends Nov 2026' },
+  { title: 'Community Nursery Expansion', category: 'forests', status: 'completed', location: 'Central Highlands', description: 'Placeholder — brief description of the completed nursery build-out.', progress: 100, progress_label: 'Capacity added', ends_label: 'Completed 2024' }
+]);
+
+/* ---------- Site Settings ---------- */
+const DEFAULT_SETTINGS = {
+  'brand.name': 'Terra Verde',
+  'brand.tagline': 'Environment & Nature',
+  'hero.eyebrow': 'Placeholder tagline — protecting what keeps us alive',
+  'hero.title': 'Where forests breathe, life takes root.',
+  'hero.emphasis': 'life',
+  'hero.lede': "Placeholder introduction. Replace with the client's real opening statement — two or three sentences describing who they are, the landscapes they protect, and why it matters to the people who live near them.",
+  'stat1.num': '128000', 'stat1.suffix': '+', 'stat1.label': 'Placeholder — trees planted',
+  'stat2.num': '4200',   'stat2.suffix': '',  'stat2.label': 'Placeholder — hectares restored',
+  'stat3.num': '36',     'stat3.suffix': '',  'stat3.label': 'Placeholder — wetlands protected',
+  'stat4.num': '12500',  'stat4.suffix': '+', 'stat4.label': 'Placeholder — volunteers engaged',
+  'impact1.num': '92',   'impact1.suffix': '%', 'impact1.label': 'Placeholder — seedling survival',
+  'impact2.num': '48',   'impact2.suffix': '',  'impact2.label': 'Placeholder — partner communities',
+  'impact3.num': '17',   'impact3.suffix': '',  'impact3.label': 'Placeholder — native species',
+  'impact4.num': '6100', 'impact4.suffix': 't', 'impact4.label': 'Placeholder — carbon stored',
+  'contact.email': 'hello@example.org',
+  'contact.phone': '+256 000 000 000',
+  'contact.address1': '14 Forest Road',
+  'contact.address2': 'Placeholder District, Placeholder City',
+  'contact.address3': 'Placeholder Country',
+  'contact.hours': 'Mon – Fri, 9:00 – 17:00',
+  'social.facebook': '#',
+  'social.twitter': '#',
+  'social.instagram': '#',
+  'social.linkedin': '#',
+  'footer.description': 'Placeholder — a short description of the organisation, its location, and its registration details if required.',
+  'notifications.email': 'hello@example.org',
+  'notifications.fromName': 'Terra Verde',
+  'notifications.fromEmail': 'no-reply@terraverde.local',
+  'notifications.contactConfirm': '1',
+  'notifications.volunteerConfirm': '1',
+  'notifications.subscriberWelcome': '1'
+};
+
+const getSettingStmt = db.prepare('SELECT value FROM site_settings WHERE key = ?');
+const upsertSettingStmt = db.prepare(`
+  INSERT INTO site_settings (key, value) VALUES (?, ?)
+  ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')
+`);
+const seedSettings = db.transaction(() => {
+  for (const key of Object.keys(DEFAULT_SETTINGS)) {
+    if (!getSettingStmt.get(key)) upsertSettingStmt.run(key, DEFAULT_SETTINGS[key]);
+  }
+});
+seedSettings();
+
+function getSetting(key) {
+  const row = getSettingStmt.get(key);
+  return row ? row.value : (DEFAULT_SETTINGS[key] || null);
+}
+function getAllSettings() {
+  const rows = db.prepare('SELECT key, value FROM site_settings').all();
+  const out = Object.assign({}, DEFAULT_SETTINGS);
+  rows.forEach(r => { out[r.key] = r.value; });
+  return out;
+}
+function setSettings(obj) {
+  const tx = db.transaction(() => {
+    for (const [key, value] of Object.entries(obj)) {
+      if (Object.prototype.hasOwnProperty.call(DEFAULT_SETTINGS, key)) {
+        upsertSettingStmt.run(key, String(value == null ? '' : value));
+      }
+    }
+  });
+  tx();
+}
+
+/* ---------- Contact ---------- */
+const insertContact = db.prepare(`
+  INSERT INTO contact_submissions (name, email, subject, message, ip, user_agent)
+  VALUES (@name, @email, @subject, @message, @ip, @userAgent)
+`);
+function saveContactSubmission({ name, email, subject, message, ip, userAgent }) {
+  return insertContact.run({ name, email, subject, message, ip, userAgent }).lastInsertRowid;
+}
+function countMessages() { return db.prepare('SELECT COUNT(*) AS n FROM contact_submissions').get().n; }
+function countUnreadMessages() { return db.prepare('SELECT COUNT(*) AS n FROM contact_submissions WHERE read_at IS NULL').get().n; }
+function listMessages({ q, page, perPage }) {
+  const search = (q || '').trim().slice(0, 100);
+  const offset = (page - 1) * perPage;
+  if (search) {
+    const like = '%' + search + '%';
+    return db.prepare(`
+      SELECT id, name, email, subject, substr(message, 1, 120) AS snippet, read_at, created_at
+      FROM contact_submissions WHERE name LIKE ? OR email LIKE ? OR subject LIKE ? OR message LIKE ?
+      ORDER BY created_at DESC LIMIT ? OFFSET ?
+    `).all(like, like, like, like, perPage, offset);
+  }
+  return db.prepare(`
+    SELECT id, name, email, subject, substr(message, 1, 120) AS snippet, read_at, created_at
+    FROM contact_submissions ORDER BY created_at DESC LIMIT ? OFFSET ?
+  `).all(perPage, offset);
+}
+function countMessagesFiltered({ q }) {
+  const search = (q || '').trim().slice(0, 100);
+  if (!search) return countMessages();
+  const like = '%' + search + '%';
+  return db.prepare(`SELECT COUNT(*) AS n FROM contact_submissions WHERE name LIKE ? OR email LIKE ? OR subject LIKE ? OR message LIKE ?`).get(like, like, like, like).n;
+}
+function getMessage(id) { return db.prepare('SELECT * FROM contact_submissions WHERE id = ?').get(id); }
+function markMessageRead(id) { return db.prepare("UPDATE contact_submissions SET read_at = datetime('now') WHERE id = ? AND read_at IS NULL").run(id); }
+function deleteMessage(id) { return db.prepare('DELETE FROM contact_submissions WHERE id = ?').run(id); }
+
+/* ---------- Newsletter ---------- */
+const insertNewsletter = db.prepare(`INSERT INTO newsletter_subscribers (email, ip, user_agent) VALUES (@email, @ip, @userAgent)`);
+function saveNewsletterSubscriber({ email, ip, userAgent }) {
+  return insertNewsletter.run({ email, ip, userAgent }).lastInsertRowid;
+}
+function countSubscribers() { return db.prepare('SELECT COUNT(*) AS n FROM newsletter_subscribers').get().n; }
+function countSubscribersFiltered({ q }) {
+  const search = (q || '').trim().slice(0, 100);
+  if (!search) return countSubscribers();
+  return db.prepare('SELECT COUNT(*) AS n FROM newsletter_subscribers WHERE email LIKE ?').get('%' + search + '%').n;
+}
+function listSubscribers({ q, page, perPage }) {
+  const search = (q || '').trim().slice(0, 100);
+  const offset = (page - 1) * perPage;
+  if (search) {
+    return db.prepare(`SELECT id, email, confirmed, created_at FROM newsletter_subscribers WHERE email LIKE ? ORDER BY created_at DESC LIMIT ? OFFSET ?`).all('%' + search + '%', perPage, offset);
+  }
+  return db.prepare(`SELECT id, email, confirmed, created_at FROM newsletter_subscribers ORDER BY created_at DESC LIMIT ? OFFSET ?`).all(perPage, offset);
+}
+function allSubscribers() { return db.prepare('SELECT id, email, confirmed, created_at FROM newsletter_subscribers ORDER BY created_at DESC').all(); }
+function deleteSubscriber(id) { return db.prepare('DELETE FROM newsletter_subscribers WHERE id = ?').run(id); }
+
+/* ---------- Volunteer ---------- */
+const insertVolunteer = db.prepare(`
+  INSERT INTO volunteer_applications (name, email, phone, skills, availability, message, ip, user_agent)
+  VALUES (@name, @email, @phone, @skills, @availability, @message, @ip, @userAgent)
+`);
+function saveVolunteerApplication({ name, email, phone, skills, availability, message, ip, userAgent }) {
+  return insertVolunteer.run({ name, email, phone, skills, availability, message, ip, userAgent }).lastInsertRowid;
+}
+function countVolunteers() { return db.prepare('SELECT COUNT(*) AS n FROM volunteer_applications').get().n; }
+function countNewVolunteers() { return db.prepare("SELECT COUNT(*) AS n FROM volunteer_applications WHERE status = 'new'").get().n; }
+const VALID_STATUSES = ['new', 'contacted', 'scheduled', 'done'];
+function listVolunteers({ q, status, page, perPage }) {
+  const search = (q || '').trim().slice(0, 100);
+  const statusFilter = VALID_STATUSES.includes(status) ? status : null;
+  const offset = (page - 1) * perPage;
+  const clauses = []; const params = [];
+  if (search) { clauses.push('(name LIKE ? OR email LIKE ? OR message LIKE ?)'); const like = '%' + search + '%'; params.push(like, like, like); }
+  if (statusFilter) { clauses.push('status = ?'); params.push(statusFilter); }
+  const where = clauses.length ? 'WHERE ' + clauses.join(' AND ') : '';
+  params.push(perPage, offset);
+  return db.prepare(`SELECT id, name, email, availability, status, created_at FROM volunteer_applications ${where} ORDER BY created_at DESC LIMIT ? OFFSET ?`).all(...params);
+}
+function countVolunteersFiltered({ q, status }) {
+  const search = (q || '').trim().slice(0, 100);
+  const statusFilter = VALID_STATUSES.includes(status) ? status : null;
+  const clauses = []; const params = [];
+  if (search) { clauses.push('(name LIKE ? OR email LIKE ? OR message LIKE ?)'); const like = '%' + search + '%'; params.push(like, like, like); }
+  if (statusFilter) { clauses.push('status = ?'); params.push(statusFilter); }
+  const where = clauses.length ? 'WHERE ' + clauses.join(' AND ') : '';
+  return db.prepare(`SELECT COUNT(*) AS n FROM volunteer_applications ${where}`).get(...params).n;
+}
+function getVolunteer(id) { return db.prepare('SELECT * FROM volunteer_applications WHERE id = ?').get(id); }
+function deleteVolunteer(id) { return db.prepare('DELETE FROM volunteer_applications WHERE id = ?').run(id); }
+function updateVolunteerStatus(id, status) {
+  if (!VALID_STATUSES.includes(status)) return { changes: 0 };
+  return db.prepare('UPDATE volunteer_applications SET status = ? WHERE id = ?').run(status, id);
+}
+
+/* ---------- Admin ---------- */
+const insertAdmin = db.prepare(`INSERT INTO admin_users (username, password_hash, display_name) VALUES (@username, @passwordHash, @displayName)`);
+function createAdmin({ username, passwordHash, displayName }) {
+  return insertAdmin.run({ username, passwordHash, displayName: displayName || username }).lastInsertRowid;
+}
+function getAdminByUsername(u) { return db.prepare('SELECT * FROM admin_users WHERE username = ?').get(u); }
+function getAdminById(id) { return db.prepare('SELECT id, username, display_name, created_at, last_login_at FROM admin_users WHERE id = ?').get(id); }
+function listAdmins() { return db.prepare('SELECT id, username, display_name, created_at, last_login_at FROM admin_users ORDER BY created_at ASC').all(); }
+function countAdmins() { return db.prepare('SELECT COUNT(*) AS n FROM admin_users').get().n; }
+function deleteAdmin(id) { return db.prepare('DELETE FROM admin_users WHERE id = ?').run(id); }
+function updateAdminLastLogin(id) { return db.prepare("UPDATE admin_users SET last_login_at = datetime('now') WHERE id = ?").run(id); }
+
+/* ---------- Dashboard charts ---------- */
+function submissionsByDay(days) {
+  days = Math.min(Math.max(days | 0, 1), 90);
+  const result = [];
+  const now = new Date();
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - i);
+    result.push({ date: d.toISOString().slice(0, 10), label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), messages: 0, volunteers: 0, subscribers: 0 });
+  }
+  const startDate = result[0].date;
+  const map = {};
+  result.forEach(r => { map[r.date] = r; });
+  db.prepare(`SELECT date(created_at) AS d, COUNT(*) AS n FROM contact_submissions WHERE date(created_at) >= ? GROUP BY d`).all(startDate).forEach(row => { if (map[row.d]) map[row.d].messages = row.n; });
+  db.prepare(`SELECT date(created_at) AS d, COUNT(*) AS n FROM volunteer_applications WHERE date(created_at) >= ? GROUP BY d`).all(startDate).forEach(row => { if (map[row.d]) map[row.d].volunteers = row.n; });
+  db.prepare(`SELECT date(created_at) AS d, COUNT(*) AS n FROM newsletter_subscribers WHERE date(created_at) >= ? GROUP BY d`).all(startDate).forEach(row => { if (map[row.d]) map[row.d].subscribers = row.n; });
+  return result;
+}
+function subjectBreakdown() { return db.prepare(`SELECT subject, COUNT(*) AS n FROM contact_submissions GROUP BY subject ORDER BY n DESC`).all(); }
+function weeklyPattern() {
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const result = days.map(d => ({ day: d, count: 0 }));
+  db.prepare(`SELECT strftime('%w', created_at) AS dow, COUNT(*) AS n FROM contact_submissions GROUP BY dow`).all().forEach(row => {
+    const idx = parseInt(row.dow, 10);
+    if (result[idx]) result[idx].count = row.n;
+  });
+  return result;
+}
+function weeklyTrend() {
+  const lastWeek = db.prepare(`
+    SELECT COUNT(*) AS n FROM (
+      SELECT created_at FROM contact_submissions WHERE created_at >= datetime('now', '-7 days')
+      UNION ALL SELECT created_at FROM volunteer_applications WHERE created_at >= datetime('now', '-7 days')
+      UNION ALL SELECT created_at FROM newsletter_subscribers WHERE created_at >= datetime('now', '-7 days')
+    )
+  `).get().n;
+  const prevWeek = db.prepare(`
+    SELECT COUNT(*) AS n FROM (
+      SELECT created_at FROM contact_submissions WHERE created_at >= datetime('now', '-14 days') AND created_at < datetime('now', '-7 days')
+      UNION ALL SELECT created_at FROM volunteer_applications WHERE created_at >= datetime('now', '-14 days') AND created_at < datetime('now', '-7 days')
+      UNION ALL SELECT created_at FROM newsletter_subscribers WHERE created_at >= datetime('now', '-14 days') AND created_at < datetime('now', '-7 days')
+    )
+  `).get().n;
+  const delta = prevWeek > 0 ? Math.round(((lastWeek - prevWeek) / prevWeek) * 100) : (lastWeek > 0 ? 100 : 0);
+  return { lastWeek, prevWeek, delta };
+}
+function recentMessages(limit) { return db.prepare(`SELECT id, name, email, subject, read_at, created_at FROM contact_submissions ORDER BY created_at DESC LIMIT ?`).all(limit || 5); }
+function recentVolunteers(limit) { return db.prepare(`SELECT id, name, email, status, created_at FROM volunteer_applications ORDER BY created_at DESC LIMIT ?`).all(limit || 5); }
+
+module.exports = {
+  db,
+  getSetting, getAllSettings, setSettings,
+  saveContactSubmission, countMessages, countUnreadMessages, countMessagesFiltered, listMessages, getMessage, markMessageRead, deleteMessage,
+  saveNewsletterSubscriber, countSubscribers, countSubscribersFiltered, listSubscribers, allSubscribers, deleteSubscriber,
+  saveVolunteerApplication, countVolunteers, countNewVolunteers, countVolunteersFiltered, listVolunteers, getVolunteer, updateVolunteerStatus, deleteVolunteer, VALID_STATUSES,
+  createAdmin, getAdminByUsername, getAdminById, listAdmins, countAdmins, deleteAdmin, updateAdminLastLogin,
+  submissionsByDay, subjectBreakdown, weeklyPattern, weeklyTrend, recentMessages, recentVolunteers
+};

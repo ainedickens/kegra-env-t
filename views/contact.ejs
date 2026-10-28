@@ -1,0 +1,163 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+
+<section class="page-hero" id="top">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="current" aria-current="page">Contact</span>
+    </nav>
+    <p class="eyebrow" style="margin-top:1rem;">Contact</p>
+    <h1>Tell us what you need. We answer within two days.</h1>
+    <p class="lede">
+      Placeholder introduction — a short line inviting visitors to reach out for any reason,
+      and reassuring them of a real human response. Replace with real copy.
+    </p>
+  </div>
+</section>
+
+<section class="section section--cream" id="contact-form">
+  <div class="container">
+    <div class="contact-grid">
+
+      <form class="contact-form" id="contactForm" action="/contact" method="post" novalidate>
+
+        <% if (sent) { %>
+          <div class="form-banner form-banner--success" role="status">
+            <span class="form-banner-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>
+            </span>
+            <div><strong>Message received.</strong> Thank you — we'll reply to your email within two working days.</div>
+          </div>
+        <% } %>
+
+        <% if (error) { %>
+          <div class="form-banner form-banner--error" role="alert">
+            <span class="form-banner-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 12v5"/></svg>
+            </span>
+            <div><strong>Please check the form.</strong> <%= error %></div>
+          </div>
+        <% } %>
+
+        <div class="contact-form-head">
+          <p class="eyebrow">Send a message</p>
+          <h2>We read every one.</h2>
+          <p>Fill in as much as you can — we'll follow up if we need more.</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group <%= errors.includes('name') ? 'has-error' : '' %>">
+            <label for="cf-name">Your name</label>
+            <input type="text" id="cf-name" name="name" required autocomplete="name" value="<%= form.name %>" />
+          </div>
+          <div class="form-group <%= errors.includes('email') ? 'has-error' : '' %>">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" required autocomplete="email" value="<%= form.email %>" />
+          </div>
+        </div>
+
+        <div class="form-group <%= errors.includes('subject') ? 'has-error' : '' %>">
+          <label for="cf-subject">What is this about?</label>
+          <div class="select-wrap">
+            <select id="cf-subject" name="subject" required>
+              <option value="" <%= !form.subject ? 'selected' : '' %>>Choose a subject…</option>
+              <option value="general" <%= form.subject === 'general' ? 'selected' : '' %>>General enquiry</option>
+              <option value="press" <%= form.subject === 'press' ? 'selected' : '' %>>Press &amp; media</option>
+              <option value="partnerships" <%= form.subject === 'partnerships' ? 'selected' : '' %>>Partnerships &amp; funding</option>
+              <option value="volunteer" <%= form.subject === 'volunteer' ? 'selected' : '' %>>Volunteering</option>
+              <option value="other" <%= form.subject === 'other' ? 'selected' : '' %>>Something else</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group <%= errors.includes('message') ? 'has-error' : '' %>">
+          <label for="cf-message">Your message</label>
+          <textarea id="cf-message" name="message" rows="5" required placeholder="Tell us what you need — the more context, the better."><%= form.message %></textarea>
+        </div>
+
+        <div class="form-group">
+          <div class="consent-row">
+            <input type="checkbox" id="cf-consent" name="consent" required />
+            <label for="cf-consent">
+              I agree to my information being stored in line with the
+              <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="form-submit">Send message</button>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="contact-info">
+        <div class="info-block">
+          <p class="eyebrow" style="margin:0 0 .8rem;">Or reach us directly</p>
+          <h3>Where to find us</h3>
+          <address class="info-address">
+          <%= settings['contact.address1'] %><br />
+          <%= settings['contact.address2'] %><br />
+          <%= settings['contact.address3'] %>
+          </address>
+        </div>
+
+        <ul class="info-list">
+          <li>
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <span class="info-label">Email</span>
+              <a class="info-value" href="mailto:<%= settings['contact.email'] %>"><%= settings['contact.email'] %></a>
+            </div>
+          </li>
+          <li>
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <span class="info-label">Phone</span>
+              <a class="info-value" href="tel:<%= String(settings['contact.phone'] || '').replace(/[^\d+]/g, '') %>"><%= settings['contact.phone'] %></a>
+            </div>
+          </li>
+          <li>
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <span class="info-label">Office hours</span>
+              <span class="info-value"><%= settings['contact.hours'] %></span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="info-divider" aria-hidden="true"></div>
+
+        <div class="info-block">
+          <h4 class="info-subhead">Follow us</h4>
+          <div class="socials">
+            <a href="#" aria-label="Placeholder — Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.3-.04-1.3-.13-2.45-.13-2.42 0-4.08 1.48-4.08 4.2v2.34H7.5V14h2.67v8h3.33Z"/></svg></a>
+            <a href="#" aria-label="Placeholder — X / Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.2l-4.9-6.4L5.1 21H2l7.3-8.3L2.4 3h6.4l4.4 5.9L17.5 3Zm-1.1 16.1h1.7L7.7 4.8H5.9l10.5 14.3Z"/></svg></a>
+            <a href="#" aria-label="Placeholder — Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1Zm0 1.8c-3.1 0-3.5 0-4.7.07-1.1.05-1.7.24-2.1.4-.5.2-.9.4-1.2.8-.4.3-.6.7-.8 1.2-.2.4-.4 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.3.4.7.6 1.2.8.4.2 1 .4 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.3.6-.7.8-1.2.2-.4.4-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.3-.4-.7-.6-1.2-.8-.4-.2-1-.4-2.1-.4-1.2-.1-1.6-.1-4.7-.1Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm6.3-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg></a>
+            <a href="#" aria-label="Placeholder — LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 8.7H3.6V21h3.3V8.7ZM5.25 3a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM21 14.2c0-3.4-1.8-5-4.2-5-1.9 0-2.8 1.1-3.3 1.8V8.7H10.2V21h3.3v-6.5c0-1.5.6-2.5 2-2.5s1.9 1 1.9 2.5V21H21v-6.8Z"/></svg></a>
+          </div>
+        </div>
+
+        <div class="info-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.01M12 12v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <p>We reply to every message within two working days. If your note is urgent, call the office.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<%- include('partials/footer') %>

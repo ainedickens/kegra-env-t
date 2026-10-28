@@ -1,0 +1,61 @@
+<%- include('partials/shell-top', { pageHeading: 'Volunteers' }) %>
+
+<div class="admin-toolbar">
+  <form method="get" action="/admin/volunteers" class="admin-search">
+    <span class="admin-search-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+    </span>
+    <input type="search" name="q" value="<%= q %>" placeholder="Search by name, email, or message…" />
+    <select name="status" class="admin-select">
+      <option value="">All statuses</option>
+      <% validStatuses.forEach(function (s) { %>
+        <option value="<%= s %>" <%= status === s ? 'selected' : '' %>><%= s %></option>
+      <% }); %>
+    </select>
+  </form>
+  <span class="admin-toolbar-count">
+    <%= pagination.total %> application<%= pagination.total === 1 ? '' : 's' %>
+  </span>
+</div>
+
+<% if (volunteers.length === 0) { %>
+  <div class="admin-empty-state">
+    <p>No applications<%= q || status ? ' match the current filters' : '' %>.</p>
+  </div>
+<% } else { %>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Applicant</th>
+          <th>Availability</th>
+          <th>Status</th>
+          <th>Received</th>
+          <th class="admin-col-actions"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% volunteers.forEach(function (v) { %>
+          <tr>
+            <td>
+              <a href="/admin/volunteers/<%= v.id %>" class="admin-table-link">
+                <strong><%= v.name %></strong>
+                <small><%= v.email %></small>
+              </a>
+            </td>
+            <td class="admin-col-date"><%= v.availability %></td>
+            <td><span class="admin-status admin-status--<%= v.status %>"><%= v.status %></span></td>
+            <td class="admin-col-date"><%= v.created_at %></td>
+            <td class="admin-col-actions">
+              <a href="/admin/volunteers/<%= v.id %>" class="admin-btn admin-btn--ghost admin-btn--sm">Open</a>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('partials/pagination', { basePath: '/admin/volunteers', q: q, status: status }) %>
+<% } %>
+
+<%- include('partials/shell-bottom') %>

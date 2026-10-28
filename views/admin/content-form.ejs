@@ -1,0 +1,75 @@
+<%- include('partials/shell-top', {
+  pageHeading: (mode === 'new' ? 'New ' : 'Edit ') + cfg.singular.toLowerCase()
+}) %>
+
+<div class="admin-detail">
+  <div class="admin-detail-actions">
+    <a href="/admin/content/<%= entity %>" class="admin-btn admin-btn--ghost admin-btn--sm">← Back to <%= cfg.plural.toLowerCase() %></a>
+  </div>
+
+  <% if (error) { %>
+    <div class="admin-flash admin-flash--error" role="alert">
+      <span class="admin-flash-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 12v5"/></svg>
+      </span>
+      <span><%= error %></span>
+    </div>
+  <% } %>
+
+  <article class="admin-detail-card">
+    <header class="admin-detail-head">
+      <h2><%= mode === 'new' ? 'Create a new ' + cfg.singular.toLowerCase() : 'Edit ' + cfg.singular.toLowerCase() %></h2>
+    </header>
+
+    <form method="post" action="/admin/content/<%= entity %>/<%= mode === 'new' ? 'new' : (item.id + '/edit') %>" class="admin-form">
+      <% cfg.fields.forEach(function (field) { %>
+        <% var v = values[field.key]; var vStr = v == null ? '' : String(v); %>
+        <% if (field.type === 'checkbox') { %>
+          <label class="admin-checkbox-field">
+            <input type="checkbox" name="<%= field.key %>" value="1" <%= v ? 'checked' : '' %>>
+            <span><%= field.label %></span>
+          </label>
+        <% } else if (field.type === 'textarea') { %>
+          <label class="admin-field">
+            <span><%= field.label %><%= field.required ? ' *' : '' %></span>
+            <textarea name="<%= field.key %>" rows="5" <%= field.max ? 'maxlength="' + field.max + '"' : '' %> <%= field.required ? 'required' : '' %>><%= vStr %></textarea>
+          </label>
+        <% } else if (field.type === 'select') { %>
+          <label class="admin-field">
+            <span><%= field.label %><%= field.required ? ' *' : '' %></span>
+            <select name="<%= field.key %>" <%= field.required ? 'required' : '' %>>
+              <% field.options.forEach(function (opt) { %>
+                <option value="<%= opt.value %>" <%= vStr === opt.value ? 'selected' : '' %>><%= opt.label %></option>
+              <% }); %>
+            </select>
+          </label>
+        <% } else if (field.type === 'number') { %>
+          <label class="admin-field">
+            <span><%= field.label %><%= field.required ? ' *' : '' %></span>
+            <input type="number" name="<%= field.key %>" value="<%= vStr %>"
+              <%= field.min != null ? 'min="' + field.min + '"' : '' %>
+              <%= field.max != null ? 'max="' + field.max + '"' : '' %>
+              <%= field.required ? 'required' : '' %>>
+          </label>
+        <% } else { %>
+          <label class="admin-field">
+            <span><%= field.label %><%= field.required ? ' *' : '' %></span>
+            <input type="text" name="<%= field.key %>" value="<%= vStr %>"
+              <%= field.max ? 'maxlength="' + field.max + '"' : '' %>
+              <%= field.placeholder ? 'placeholder="' + field.placeholder + '"' : '' %>
+              <%= field.required ? 'required' : '' %>>
+          </label>
+        <% } %>
+      <% }); %>
+
+      <div class="admin-form-actions">
+        <button type="submit" class="admin-btn admin-btn--primary">
+          <%= mode === 'new' ? 'Create ' + cfg.singular.toLowerCase() : 'Save changes' %>
+        </button>
+        <a href="/admin/content/<%= entity %>" class="admin-btn admin-btn--ghost">Cancel</a>
+      </div>
+    </form>
+  </article>
+</div>
+
+<%- include('partials/shell-bottom') %>

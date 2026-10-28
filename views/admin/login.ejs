@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title><%= title %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/admin.css" />
+</head>
+<body class="admin-body admin-body--login">
+
+<main class="login-page">
+  <div class="login-card">
+    <a href="/" class="login-brand" aria-label="Terra Verde — back to public site">
+      <span class="login-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#faf7f0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21v-8"/>
+          <path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7Z"/>
+          <path d="M12 13c0-3.3-2.6-6-6-6 0 3.3 2.6 6 6 6Z"/>
+        </svg>
+      </span>
+      <span class="login-brand-name">
+        Terra Verde
+        <small>Admin</small>
+      </span>
+    </a>
+
+    <h1>Sign in</h1>
+    <p class="login-sub">Manage messages, applications, and subscribers.</p>
+
+    <% if (error) { %>
+      <div class="login-error" role="alert">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 12v5"/></svg>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <form action="/admin/login" method="post" class="login-form" autocomplete="on">
+      <input type="hidden" name="next" value="<%= next %>" />
+
+      <label class="login-field">
+        <span>Username</span>
+        <input type="text" name="username" required autofocus value="<%= username %>" autocomplete="username" />
+      </label>
+
+      <label class="login-field">
+        <span>Password</span>
+        <input type="password" name="password" required autocomplete="current-password" />
+      </label>
+
+      <button type="submit" class="login-submit">Sign in</button>
+    </form>
+
+    <p class="login-foot">
+      <a href="/">← Back to the public site</a>
+    </p>
+  </div>
+</main>
+
+</body>
+</html>

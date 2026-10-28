@@ -1,0 +1,12 @@
+<% if (flash && flash.text) { %>
+  <div class="admin-flash admin-flash--<%= flash.type || 'info' %>" role="status">
+    <span class="admin-flash-icon" aria-hidden="true">
+      <% if (flash.type === 'error') { %>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 12v5"/></svg>
+      <% } else { %>
+        <svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>
+      <% } %>
+    </span>
+    <span><%= flash.text %></span>
+  </div>
+<% } %>

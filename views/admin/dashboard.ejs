@@ -1,0 +1,263 @@
+<%- include('partials/shell-top', { pageHeading: 'Dashboard' }) %>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<div class="admin-stats">
+  <article class="admin-stat admin-stat--card">
+    <div class="admin-stat-top">
+      <span class="admin-stat-label">Messages</span>
+      <span class="admin-stat-icon admin-stat-icon--moss" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg>
+      </span>
+    </div>
+    <span class="admin-stat-num"><%= stats.contacts %></span>
+    <span class="admin-stat-note"><%= stats.unread %> unread</span>
+  </article>
+
+  <article class="admin-stat admin-stat--card">
+    <div class="admin-stat-top">
+      <span class="admin-stat-label">Volunteers</span>
+      <span class="admin-stat-icon admin-stat-icon--amber" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      </span>
+    </div>
+    <span class="admin-stat-num"><%= stats.volunteers %></span>
+    <span class="admin-stat-note"><%= stats.newVols %> new</span>
+  </article>
+
+  <article class="admin-stat admin-stat--card">
+    <div class="admin-stat-top">
+      <span class="admin-stat-label">Subscribers</span>
+      <span class="admin-stat-icon admin-stat-icon--leaf" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+      </span>
+    </div>
+    <span class="admin-stat-num"><%= stats.subscribers %></span>
+    <span class="admin-stat-note">Total on list</span>
+  </article>
+
+  <article class="admin-stat admin-stat--card">
+    <div class="admin-stat-top">
+      <span class="admin-stat-label">This week</span>
+      <span class="admin-stat-icon admin-stat-icon--forest" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20v-4"/><path d="M12 20V8"/><path d="M17 20v-8"/></svg>
+      </span>
+    </div>
+    <span class="admin-stat-num"><%= trend.lastWeek %></span>
+    <span class="admin-stat-note admin-stat-note--<%= trend.delta >= 0 ? 'up' : 'down' %>">
+      <%= trend.delta >= 0 ? '▲' : '▼' %> <%= Math.abs(trend.delta) %>% vs last week
+    </span>
+  </article>
+</div>
+
+<section class="admin-chart-card">
+  <header class="admin-chart-head">
+    <div>
+      <h2>Activity — last 30 days</h2>
+      <p>Submissions received per day</p>
+    </div>
+    <div class="admin-chart-legend">
+      <span><span class="dot dot--messages"></span> Messages</span>
+      <span><span class="dot dot--volunteers"></span> Volunteers</span>
+      <span><span class="dot dot--subscribers"></span> Subscribers</span>
+    </div>
+  </header>
+  <div class="admin-chart-body">
+    <canvas id="chartTimeline"></canvas>
+  </div>
+</section>
+
+<div class="admin-chart-grid">
+  <section class="admin-chart-card">
+    <header class="admin-chart-head">
+      <div>
+        <h2>Message subjects</h2>
+        <p>Distribution across categories</p>
+      </div>
+    </header>
+    <div class="admin-chart-body admin-chart-body--donut">
+      <canvas id="chartSubjects"></canvas>
+    </div>
+  </section>
+
+  <section class="admin-chart-card">
+    <header class="admin-chart-head">
+      <div>
+        <h2>Weekly pattern</h2>
+        <p>Which days bring the most messages</p>
+      </div>
+    </header>
+    <div class="admin-chart-body">
+      <canvas id="chartWeekly"></canvas>
+    </div>
+  </section>
+</div>
+
+<div class="admin-two-col">
+  <section class="admin-panel">
+    <header class="admin-panel-head">
+      <h2>Recent messages</h2>
+      <a href="/admin/messages" class="admin-link">View all →</a>
+    </header>
+    <% if (recentMessages.length === 0) { %>
+      <p class="admin-empty">No messages yet.</p>
+    <% } else { %>
+      <ul class="admin-feed">
+        <% recentMessages.forEach(function (m) { %>
+          <li>
+            <a href="/admin/messages/<%= m.id %>" class="admin-feed-row">
+              <span class="admin-feed-main">
+                <strong><%= m.name %></strong>
+                <small><%= m.subject %></small>
+              </span>
+              <span class="admin-feed-meta">
+                <% if (!m.read_at) { %><span class="admin-dot admin-dot--unread"></span><% } %>
+                <time><%= m.created_at %></time>
+              </span>
+            </a>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </section>
+
+  <section class="admin-panel">
+    <header class="admin-panel-head">
+      <h2>Recent volunteers</h2>
+      <a href="/admin/volunteers" class="admin-link">View all →</a>
+    </header>
+    <% if (recentVolunteers.length === 0) { %>
+      <p class="admin-empty">No applications yet.</p>
+    <% } else { %>
+      <ul class="admin-feed">
+        <% recentVolunteers.forEach(function (v) { %>
+          <li>
+            <a href="/admin/volunteers/<%= v.id %>" class="admin-feed-row">
+              <span class="admin-feed-main">
+                <strong><%= v.name %></strong>
+                <small><%= v.email %></small>
+              </span>
+              <span class="admin-feed-meta">
+                <span class="admin-status admin-status--<%= v.status %>"><%= v.status %></span>
+                <time><%= v.created_at %></time>
+              </span>
+            </a>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </section>
+</div>
+
+<section class="admin-panel admin-panel--actions">
+  <header class="admin-panel-head">
+    <h2>Quick actions</h2>
+  </header>
+  <div class="admin-action-grid">
+    <a href="/admin/messages" class="admin-action">
+      <span class="admin-action-icon" aria-hidden="true">💬</span>
+      <strong>Read messages</strong>
+      <small><%= stats.unread %> unread</small>
+    </a>
+    <a href="/admin/volunteers" class="admin-action">
+      <span class="admin-action-icon" aria-hidden="true">👥</span>
+      <strong>Review volunteers</strong>
+      <small><%= stats.newVols %> new</small>
+    </a>
+    <a href="/admin/subscribers.csv" class="admin-action">
+      <span class="admin-action-icon" aria-hidden="true">📥</span>
+      <strong>Export subscribers</strong>
+      <small><%= stats.subscribers %> total</small>
+    </a>
+    <a href="/admin/content/projects" class="admin-action">
+  <span class="admin-action-icon" aria-hidden="true">📁</span>
+  <strong>Manage content</strong>
+  <small>Projects, team, FAQs</small>
+</a>
+<a href="/admin/settings" class="admin-action">
+  <span class="admin-action-icon" aria-hidden="true">⚙️</span>
+  <strong>Site settings</strong>
+  <small>Edit branding</small>
+</a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var data = <%- JSON.stringify(chartData) %>;
+  var palette = {
+    moss: '#2f6b4a', leaf: '#6fae5f', amber: '#d99a4e',
+    forest: '#0e2a1c', sand: '#efe7d8', muted: '#6b7a70'
+  };
+
+  var tl = document.getElementById('chartTimeline');
+  if (tl && window.Chart) {
+    new Chart(tl, {
+      type: 'line',
+      data: {
+        labels: data.timeline.map(function (d) { return d.label; }),
+        datasets: [
+          { label: 'Messages', data: data.timeline.map(function (d) { return d.messages; }),
+            borderColor: palette.moss, backgroundColor: 'rgba(47,107,74,.1)',
+            fill: true, tension: .35, borderWidth: 2, pointRadius: 2, pointHoverRadius: 5 },
+          { label: 'Volunteers', data: data.timeline.map(function (d) { return d.volunteers; }),
+            borderColor: palette.amber, backgroundColor: 'rgba(217,154,78,.08)',
+            fill: true, tension: .35, borderWidth: 2, pointRadius: 2, pointHoverRadius: 5 },
+          { label: 'Subscribers', data: data.timeline.map(function (d) { return d.subscribers; }),
+            borderColor: palette.leaf, backgroundColor: 'rgba(111,174,95,.08)',
+            fill: true, tension: .35, borderWidth: 2, pointRadius: 2, pointHoverRadius: 5 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { intersect: false, mode: 'index' },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, color: palette.muted } },
+          y: { beginAtZero: true, grid: { color: 'rgba(18,33,26,.06)' }, ticks: { stepSize: 1, precision: 0, color: palette.muted } }
+        }
+      }
+    });
+  }
+
+  var sj = document.getElementById('chartSubjects');
+  if (sj && window.Chart && data.subjects.length) {
+    var colors = [palette.moss, palette.amber, palette.leaf, palette.forest, palette.sand];
+    new Chart(sj, {
+      type: 'doughnut',
+      data: {
+        labels: data.subjects.map(function (s) { return s.subject; }),
+        datasets: [{ data: data.subjects.map(function (s) { return s.n; }), backgroundColor: colors, borderWidth: 0, hoverOffset: 6 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '65%',
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, font: { size: 11 }, color: palette.muted, padding: 12 } } }
+      }
+    });
+  } else if (sj) {
+    sj.parentElement.innerHTML = '<p class="admin-chart-empty">No messages yet — no chart to show.</p>';
+  }
+
+  var wk = document.getElementById('chartWeekly');
+  if (wk && window.Chart) {
+    new Chart(wk, {
+      type: 'bar',
+      data: {
+        labels: data.weekly.map(function (d) { return d.day; }),
+        datasets: [{ label: 'Messages', data: data.weekly.map(function (d) { return d.count; }),
+          backgroundColor: 'rgba(47,107,74,.85)', hoverBackgroundColor: palette.moss, borderRadius: 6 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: palette.muted } },
+          y: { beginAtZero: true, grid: { color: 'rgba(18,33,26,.06)' }, ticks: { stepSize: 1, precision: 0, color: palette.muted } }
+        }
+      }
+    });
+  }
+})();
+</script>
+
+<%- include('partials/shell-bottom') %>

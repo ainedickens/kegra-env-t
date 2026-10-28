@@ -1,0 +1,260 @@
+/* ============================================================
+   TERRA VERDE — RESPONSIVE STYLESHEET
+   All breakpoint overrides, reduced-motion, and print styles.
+   Merged into one file so every page loads just two stylesheets.
+   Loaded after style.css.
+   ============================================================ */
+
+/* ============================================================
+   TABLET (≥ 640px)
+   ============================================================ */
+@media (min-width: 640px){
+  /* Global */
+  .stat-strip{ grid-template-columns:repeat(2,1fr); }
+  .pillars{ grid-template-columns:repeat(2,1fr); }
+  .project-grid{ grid-template-columns:repeat(2,1fr); }
+  .impact-grid{ grid-template-columns:repeat(4,1fr); }
+  .footer-grid{ grid-template-columns:repeat(2,1fr); }
+  .hero-actions .btn{ min-width:170px; }
+
+  /* About page */
+  .values-grid{ grid-template-columns:repeat(2,1fr); }
+  .team-grid{ grid-template-columns:repeat(3,1fr); }
+  .partners{ grid-template-columns:repeat(3,1fr); }
+  .regions{ grid-template-columns:repeat(2,1fr); }
+
+  /* What-we-do page */
+  .process-steps{ grid-template-columns:repeat(2,1fr); }
+
+  /* Ecosystems page */
+  .quick-jump{ grid-template-columns:repeat(3,1fr); }
+  .species-row{ grid-template-columns:repeat(2,1fr); }
+  .threats-grid{ grid-template-columns:repeat(2,1fr); }
+
+  /* Projects page */
+  .region-grid{ grid-template-columns:repeat(2,1fr); }
+
+    /* Get-involved page */
+  .ways-grid{ grid-template-columns:repeat(3,1fr); }
+  .partner-tiers{ grid-template-columns:repeat(3,1fr); }
+  .form-row{ grid-template-columns:1fr 1fr; gap:1rem; }
+
+    /* Privacy / legal page */
+  .rights-grid{ grid-template-columns:repeat(2,1fr); }
+
+    /* 404 page */
+  .recovery-grid{ grid-template-columns:repeat(2,1fr); }
+}
+
+/* ============================================================
+   DESKTOP (≥ 960px)
+   ============================================================ */
+@media (min-width: 960px){
+  /* Header / nav */
+  .header-inner{ min-height:82px; }
+  .nav-desktop{ display:block; }
+  .header-cta{ display:inline-flex; }
+  .nav-toggle{ display:none; }
+  .mobile-nav{ display:none; }
+  .brand-name{ font-size:1.12rem; }
+
+  /* Home page */
+  .mission-grid{ grid-template-columns:1.05fr .95fr; align-items:center; }
+  .stat-strip{ grid-template-columns:repeat(4,1fr); }
+  .pillars{ grid-template-columns:repeat(4,1fr); }
+  .project-grid{ grid-template-columns:repeat(3,1fr); }
+  .tabpanel.is-active{ grid-template-columns:.95fr 1.05fr; align-items:center; }
+  .cta-inner{ grid-template-columns:1.15fr auto; text-align:left; }
+  .cta-inner p{ margin-inline:0; }
+  .cta-actions{ justify-content:flex-end; }
+  .footer-grid{ grid-template-columns:1.5fr 1fr 1fr 1.3fr; }
+
+  /* Inner page hero */
+  .page-hero{ padding-block: 10rem 5.5rem; }
+  .page-hero--eco{ padding-block: 10rem clamp(8rem, 12vw, 11rem); }
+
+  /* About page */
+  .values-grid{ grid-template-columns:repeat(4,1fr); }
+  .team-grid{ grid-template-columns:repeat(4,1fr); }
+  .partners{ grid-template-columns:repeat(5,1fr); }
+  .regions{ grid-template-columns:repeat(3,1fr); }
+
+  /* What-we-do page */
+  .pillar-detail{ grid-template-columns:.95fr 1.05fr; }
+  .pillar-detail--reverse{ grid-template-columns:1.05fr .95fr; }
+  .pillar-detail--reverse .detail-copy{ order:2; }
+  .pillar-detail--reverse .detail-figure{ order:1; }
+  .process-steps{ grid-template-columns:repeat(5,1fr); }
+  .process-step{ flex-direction:column; align-items:flex-start; }
+
+  /* Ecosystems page */
+  .quick-jump-section{ margin-top:-6rem; }
+  .species-row{ grid-template-columns:repeat(3,1fr); }
+  .threats-grid{ grid-template-columns:repeat(4,1fr); }
+
+    /* Get-involved page */
+  .donate-grid{ grid-template-columns:1fr 1.15fr; align-items:start; gap:3rem; }
+  .volunteer-grid{ grid-template-columns:1fr 1.15fr; align-items:start; gap:3rem; }
+
+    /* Privacy / legal page */
+  .legal-layout{ grid-template-columns:240px 1fr; gap:3rem; }
+  .legal-toc{
+    position:sticky;
+    top:100px;
+    max-height:calc(100vh - 120px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+
+    /* 404 page */
+  .recovery-grid{ grid-template-columns:repeat(3,1fr); }
+
+  .rights-grid{ grid-template-columns:repeat(3,1fr); }
+  .legal-block{ scroll-margin-top:110px; }
+
+  .eco-layout{
+    grid-template-columns:260px 1fr;
+    gap:3rem;
+  }
+  .eco-rail{
+    position:sticky;
+    top:100px;
+    align-self:start;
+    overflow:visible;
+    padding-bottom:0;
+  }
+  .rail-label{ display:block; }
+  .eco-rail ul{
+    flex-direction:column;
+    gap:.5rem;
+  }
+  .rail-link{
+    flex-direction:row;
+    align-items:flex-start;
+    text-align:left;
+    min-width:0;
+    padding:1rem;
+    gap:.85rem;
+  }
+  .rail-icon{ margin-bottom:0; flex-shrink:0; }
+  .rail-link small{ display:block; }
+
+  .eco-block{
+    grid-template-columns:1.05fr .95fr;
+    grid-template-areas:
+      "head    head"
+      "art     body"
+      "art     facts"
+      "species species";
+    column-gap:2.2rem;
+    row-gap:1.4rem;
+    align-items:start;
+  }
+  .eco-header{ grid-area:head; }
+  .eco-art{ grid-area:art; }
+  .eco-body{ grid-area:body; }
+  .eco-facts{ grid-area:facts; }
+  .eco-species{ grid-area:species; }
+
+  /* Projects page */
+  .featured-project{
+    grid-template-columns:1.15fr 1fr;
+    align-items:stretch;
+  }
+  .featured-art{
+    aspect-ratio:auto;
+    min-height:100%;
+  }
+  .region-grid{ grid-template-columns:repeat(4,1fr); }
+}
+
+/* ============================================================
+   LARGE (≥ 1240px)
+   ============================================================ */
+@media (min-width: 1240px){
+  .hero-inner{ max-width:860px; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .reveal{ opacity:1; transform:none; }
+  .leaf-float{ display:none; }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print{
+  .site-header,.to-top,.scroll-cue,.leaf-float,.hero-bg{ display:none !important; }
+  .hero{ min-height:auto; color:#000; background:#fff; padding-block:2rem; }
+  body{ background:#fff; }
+}
+
+/* ============================================================
+   LARGE (≥ 1240px)
+   ============================================================ */
+@media (min-width: 1240px){
+  .hero-inner{ max-width:860px; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .reveal{ opacity:1; transform:none; }
+  .leaf-float{ display:none; }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print{
+  .site-header,.to-top,.scroll-cue,.leaf-float,.hero-bg{ display:none !important; }
+  .hero{ min-height:auto; color:#000; background:#fff; padding-block:2rem; }
+  body{ background:#fff; }
+}
+
+
+/* ============================================================
+   LARGE (≥ 1240px)
+   ============================================================ */
+@media (min-width: 1240px){
+  .hero-inner{ max-width:860px; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .reveal{ opacity:1; transform:none; }
+  .leaf-float{ display:none; }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print{
+  .site-header,.to-top,.scroll-cue,.leaf-float,.hero-bg{ display:none !important; }
+  .hero{ min-height:auto; color:#000; background:#fff; padding-block:2rem; }
+  body{ background:#fff; }
+}

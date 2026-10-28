@@ -1,0 +1,71 @@
+<%- include('partials/shell-top', { pageHeading: cfg.plural }) %>
+
+<div class="admin-toolbar">
+  <span class="admin-toolbar-count">
+    <%= items.length %> <%= items.length === 1 ? cfg.singular.toLowerCase() : cfg.plural.toLowerCase() %>
+  </span>
+  <a href="/admin/content/<%= entity %>/new" class="admin-btn admin-btn--primary admin-btn--sm">+ New <%= cfg.singular.toLowerCase() %></a>
+</div>
+
+<% if (items.length === 0) { %>
+  <div class="admin-empty-state">
+    <p>No <%= cfg.plural.toLowerCase() %> yet.</p>
+    <a href="/admin/content/<%= entity %>/new" class="admin-btn admin-btn--primary admin-btn--sm" style="margin-top:1rem;">Create the first one</a>
+  </div>
+<% } else { %>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th class="admin-col-status">Order</th>
+          <th><%= cfg.singular %></th>
+          <th>Status</th>
+          <th>Updated</th>
+          <th class="admin-col-actions"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% items.forEach(function (item, i) { %>
+          <tr>
+            <td class="admin-col-status">
+              <div class="admin-order-controls">
+                <form method="post" action="/admin/content/<%= entity %>/<%= item.id %>/move" class="admin-inline-form">
+                  <input type="hidden" name="direction" value="up">
+                  <button type="submit" class="admin-order-btn" <%= i === 0 ? 'disabled' : '' %> aria-label="Move up">▲</button>
+                </form>
+                <form method="post" action="/admin/content/<%= entity %>/<%= item.id %>/move" class="admin-inline-form">
+                  <input type="hidden" name="direction" value="down">
+                  <button type="submit" class="admin-order-btn" <%= i === items.length - 1 ? 'disabled' : '' %> aria-label="Move down">▼</button>
+                </form>
+              </div>
+            </td>
+            <td>
+              <a href="/admin/content/<%= entity %>/<%= item.id %>/edit" class="admin-table-link">
+                <strong><%= item[cfg.primaryField] %></strong>
+                <% if (cfg.subtitleField && item[cfg.subtitleField]) { %>
+                  <small><%= String(item[cfg.subtitleField]).slice(0, 100) %></small>
+                <% } %>
+              </a>
+            </td>
+            <td>
+              <form method="post" action="/admin/content/<%= entity %>/<%= item.id %>/toggle" class="admin-inline-form">
+                <button type="submit" class="admin-toggle <%= item.published ? 'admin-toggle--on' : '' %>" title="<%= item.published ? 'Published — click to hide' : 'Hidden — click to publish' %>">
+                  <%= item.published ? 'Published' : 'Hidden' %>
+                </button>
+              </form>
+            </td>
+            <td class="admin-col-date"><%= item.updated_at || item.created_at %></td>
+            <td class="admin-col-actions">
+              <a href="/admin/content/<%= entity %>/<%= item.id %>/edit" class="admin-btn admin-btn--ghost admin-btn--sm">Edit</a>
+              <form method="post" action="/admin/content/<%= entity %>/<%= item.id %>/delete" onsubmit="return confirm('Delete this <%= cfg.singular.toLowerCase() %>? This cannot be undone.');" class="admin-inline-form">
+                <button type="submit" class="admin-btn admin-btn--danger admin-btn--sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('partials/shell-bottom') %>
