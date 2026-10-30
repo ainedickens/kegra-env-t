@@ -34,15 +34,15 @@
   /* Projects page */
   .region-grid{ grid-template-columns:repeat(2,1fr); }
 
-    /* Get-involved page */
+  /* Get-involved page */
   .ways-grid{ grid-template-columns:repeat(3,1fr); }
   .partner-tiers{ grid-template-columns:repeat(3,1fr); }
   .form-row{ grid-template-columns:1fr 1fr; gap:1rem; }
 
-    /* Privacy / legal page */
+  /* Privacy / legal page */
   .rights-grid{ grid-template-columns:repeat(2,1fr); }
 
-    /* 404 page */
+  /* 404 page */
   .recovery-grid{ grid-template-columns:repeat(2,1fr); }
 }
 
@@ -69,7 +69,7 @@
   .cta-actions{ justify-content:flex-end; }
   .footer-grid{ grid-template-columns:1.5fr 1fr 1fr 1.3fr; }
 
-  /* Inner page hero */
+  /* Inner page hero (DARK GREEN PREMIUM overrides) */
   .page-hero{ padding-block: 10rem 5.5rem; }
   .page-hero--eco{ padding-block: 10rem clamp(8rem, 12vw, 11rem); }
 
@@ -92,11 +92,11 @@
   .species-row{ grid-template-columns:repeat(3,1fr); }
   .threats-grid{ grid-template-columns:repeat(4,1fr); }
 
-    /* Get-involved page */
+  /* Get-involved page */
   .donate-grid{ grid-template-columns:1fr 1.15fr; align-items:start; gap:3rem; }
   .volunteer-grid{ grid-template-columns:1fr 1.15fr; align-items:start; gap:3rem; }
 
-    /* Privacy / legal page */
+  /* Privacy / legal page */
   .legal-layout{ grid-template-columns:240px 1fr; gap:3rem; }
   .legal-toc{
     position:sticky;
@@ -106,7 +106,7 @@
     overscroll-behavior:contain;
   }
 
-    /* 404 page */
+  /* 404 page */
   .recovery-grid{ grid-template-columns:repeat(3,1fr); }
 
   .rights-grid{ grid-template-columns:repeat(3,1fr); }
@@ -167,7 +167,7 @@
   }
   .region-grid{ grid-template-columns:repeat(4,1fr); }
 
-    /* Project detail page */
+  /* Project detail page */
   .detail-layout{ grid-template-columns:1fr 320px; gap:3rem; align-items:start; }
   .detail-sidebar-inner{ position:sticky; top:100px; }
 }
@@ -203,70 +203,8 @@
 }
 
 /* ============================================================
-   LARGE (≥ 1240px)
-   ============================================================ */
-@media (min-width: 1240px){
-  .hero-inner{ max-width:860px; }
-}
-
-/* ============================================================
-   REDUCED MOTION
-   ============================================================ */
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior:auto; }
-  *,*::before,*::after{
-    animation-duration:.001ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.001ms !important;
-  }
-  .reveal{ opacity:1; transform:none; }
-  .leaf-float{ display:none; }
-}
-
-/* ============================================================
-   PRINT
-   ============================================================ */
-@media print{
-  .site-header,.to-top,.scroll-cue,.leaf-float,.hero-bg{ display:none !important; }
-  .hero{ min-height:auto; color:#000; background:#fff; padding-block:2rem; }
-  body{ background:#fff; }
-}
-
-
-/* ============================================================
-   LARGE (≥ 1240px)
-   ============================================================ */
-@media (min-width: 1240px){
-  .hero-inner{ max-width:860px; }
-}
-
-/* ============================================================
-   REDUCED MOTION
-   ============================================================ */
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior:auto; }
-  *,*::before,*::after{
-    animation-duration:.001ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.001ms !important;
-  }
-  .reveal{ opacity:1; transform:none; }
-  .leaf-float{ display:none; }
-}
-
-/* ============================================================
-   PRINT
-   ============================================================ */
-@media print{
-  .site-header,.to-top,.scroll-cue,.leaf-float,.hero-bg{ display:none !important; }
-  .hero{ min-height:auto; color:#000; background:#fff; padding-block:2rem; }
-  body{ background:#fff; }
-}
-
-/* ============================================================
    ENHANCED — responsive adjustments for new visual treatments
    ============================================================ */
-
 @media (min-width: 640px){
   .pillar{ padding:2.1rem 1.8rem 1.8rem; }
   .value-card{ padding:2rem 1.7rem; }
@@ -295,7 +233,6 @@
 /* ============================================================
    FOOTER — responsive refinements
    ============================================================ */
-
 @media (min-width: 640px){
   .footer-upper-grid{
     grid-template-columns:1.15fr 1fr;
@@ -348,7 +285,7 @@
 }
 
 /* ============================================================
-   BRIGHT INNER PAGE HERO — responsive
+   DARK GREEN PREMIUM HERO — responsive
    ============================================================ */
 @media (min-width: 960px){
   .page-hero{
