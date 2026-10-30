@@ -1493,3 +1493,223 @@ body.admin-body--login{
     padding:0 .4rem;
   }
 }
+
+/* ============================================================
+   PASSWORD INPUT TOGGLE
+   ============================================================ */
+.password-input-wrap{
+  position:relative;
+}
+.password-input-wrap input{
+  padding-right:2.8rem;
+}
+.password-toggle{
+  position:absolute;
+  top:50%;
+  right:.5rem;
+  transform:translateY(-50%);
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  border:none;
+  border-radius:6px;
+  color:var(--a-muted);
+  cursor:pointer;
+  transition:background-color .15s var(--a-ease), color .15s var(--a-ease);
+}
+.password-toggle:hover{
+  background:rgba(47,107,74,.08);
+  color:var(--a-moss);
+}
+.password-toggle svg{
+  width:16px;
+  height:16px;
+}
+
+/* ============================================================
+   LOGIN ROW (remember me + forgot link)
+   ============================================================ */
+.login-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  flex-wrap:wrap;
+  margin-top:-.2rem;
+}
+.login-checkbox{
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  font-size:.82rem;
+  color:var(--a-ink-soft);
+  cursor:pointer;
+}
+.login-checkbox input[type="checkbox"]{
+  accent-color:var(--a-moss);
+  width:16px;
+  height:16px;
+  cursor:pointer;
+}
+.login-forgot{
+  font-size:.82rem;
+  color:var(--a-moss);
+  text-decoration:none;
+  font-weight:600;
+}
+.login-forgot:hover{
+  color:var(--a-forest-800);
+  text-decoration:underline;
+}
+
+/* ============================================================
+   LOGIN FLASH + DEV NOTICE
+   ============================================================ */
+.login-flash{
+  display:flex;
+  align-items:flex-start;
+  gap:.6rem;
+  padding:.85rem 1rem;
+  margin-bottom:1.2rem;
+  border-radius:var(--a-radius-s);
+  font-size:.86rem;
+  line-height:1.5;
+  border:1px solid transparent;
+}
+.login-flash--success{
+  background:rgba(111,174,95,.12);
+  border-color:rgba(111,174,95,.3);
+  color:#2f4f1e;
+}
+.login-flash--error{
+  background:rgba(200,70,70,.09);
+  border-color:rgba(200,70,70,.3);
+  color:#7a1e1e;
+}
+.login-flash--info{
+  background:rgba(47,107,74,.08);
+  border-color:rgba(47,107,74,.22);
+  color:var(--a-forest-800);
+}
+.login-dev-notice{
+  padding:1rem;
+  margin-bottom:1.2rem;
+  background:var(--a-cream);
+  border:1px dashed rgba(47,107,74,.35);
+  border-radius:var(--a-radius-s);
+  font-size:.82rem;
+  line-height:1.5;
+  color:var(--a-ink-soft);
+}
+.login-dev-notice p{ margin:0 0 .6rem; }
+.login-dev-notice p:last-child{ margin-bottom:0; }
+.login-dev-url{
+  font-family:ui-monospace, Menlo, monospace;
+  font-size:.76rem;
+  word-break:break-all;
+}
+.login-dev-url a{
+  color:var(--a-moss);
+  text-decoration:underline;
+}
+.login-dev-hint{
+  font-size:.74rem;
+  color:var(--a-muted);
+  font-style:italic;
+}
+.login-field-hint{
+  font-size:.74rem;
+  color:var(--a-muted);
+  margin-top:.15rem;
+}
+
+/* ============================================================
+   BACKUP BUTTONS
+   ============================================================ */
+.admin-backup-actions{
+  display:flex;
+  gap:.7rem;
+  flex-wrap:wrap;
+  padding:1.3rem 1.4rem 1rem;
+}
+.admin-backup-note{
+  padding:0 1.4rem 1.4rem;
+  font-size:.84rem;
+  color:var(--a-muted);
+  line-height:1.55;
+  margin:0;
+}
+.admin-backup-note code{
+  font-size:.8rem;
+  background:var(--a-cream);
+  padding:1px 5px;
+  border-radius:3px;
+  font-family:ui-monospace, Menlo, monospace;
+}
+
+/* ============================================================
+   AUDIT LOG ACTION BADGE
+   ============================================================ */
+.admin-action-badge{
+  display:inline-block;
+  padding:.22rem .55rem;
+  font-family:ui-monospace, Menlo, monospace;
+  font-size:.72rem;
+  font-weight:600;
+  color:var(--a-forest-800);
+  background:var(--a-cream);
+  border-radius:var(--a-radius-s);
+  white-space:nowrap;
+}
+
+/* ============================================================
+   ADMIN — LOGO IN SIDEBAR
+   Light pill behind the logo so it stays legible regardless of
+   the logo's own colours against the dark sidebar background.
+   ============================================================ */
+.admin-brand-logo-wrap{
+  display:grid;
+  place-items:center;
+  padding:6px 10px;
+  background:rgba(250,247,240,.96);
+  border-radius:8px;
+  flex-shrink:0;
+  box-shadow:0 1px 3px rgba(0,0,0,.15);
+}
+.admin-brand-logo{
+  display:block;
+  height:28px;
+  width:auto;
+  max-width:110px;
+  object-fit:contain;
+}
+@media (max-width: 860px){
+  .admin-brand-logo-wrap{
+    padding:5px 8px;
+  }
+  .admin-brand-logo{
+    height:24px;
+    max-width:90px;
+  }
+}
+
+/* ============================================================
+   ADMIN — LOGO IN LOGIN / RESET CARDS
+   No pill needed — the card background is white.
+   ============================================================ */
+.login-brand-logo{
+  display:block;
+  height:56px;
+  width:auto;
+  max-width:220px;
+  object-fit:contain;
+  margin-bottom:1.6rem;
+}
+@media (max-width: 500px){
+  .login-brand-logo{
+    height:76px;
+    max-width:200px;
+  }
+}

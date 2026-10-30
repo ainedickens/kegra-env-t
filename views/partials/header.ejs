@@ -4,14 +4,9 @@
   <div class="container header-inner">
 
     <a class="brand" href="/" aria-label="Terra Verde — home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#faf7f0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 21v-8"/>
-          <path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7Z"/>
-          <path d="M12 13c0-3.3-2.6-6-6-6 0 3.3 2.6 6 6 6Z"/>
-        </svg>
-      </span>
-      <span class="brand-name">Terra Verde<span class="brand-sub">Environment &amp; Nature</span></span>
+      <a class="brand" href="/" aria-label="<%= settings['brand.name'] %> — home">
+        <img src="/images/kegra/logo.png" alt="<%= settings['brand.name'] %> logo" class="brand-logo-img">
+      </a>
     </a>
 
     <nav class="nav-desktop" aria-label="Primary">

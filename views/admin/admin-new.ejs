@@ -8,7 +8,7 @@
   <article class="admin-detail-card">
     <header class="admin-detail-head">
       <h2>Create admin user</h2>
-      <p class="admin-detail-sub">New admins have the same access as you. Share credentials securely.</p>
+      <p class="admin-detail-sub">New admins have full access. Share credentials securely.</p>
     </header>
 
     <% if (error) { %>
@@ -25,6 +25,12 @@
         <span>Username</span>
         <input type="text" name="username" required value="<%= form.username %>" autocomplete="off" pattern="[a-z0-9_.-]{3,}" />
         <small>3+ characters. Letters, numbers, dot, dash, underscore.</small>
+      </label>
+
+      <label class="admin-field">
+        <span>Email (optional)</span>
+        <input type="email" name="email" value="<%= form.email %>" autocomplete="off" />
+        <small>Used to identify the admin and receive password reset links.</small>
       </label>
 
       <label class="admin-field">

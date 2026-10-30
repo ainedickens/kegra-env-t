@@ -3,6 +3,31 @@
 const { db } = require('./database');
 
 /* ============================================================
+   SLUG HELPERS
+   ============================================================ */
+function slugify(str) {
+  return String(str || '')
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/[\s_-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+}
+
+function ensureUniqueSlug(table, base, excludeId) {
+  const stmt = db.prepare(`SELECT 1 FROM ${table} WHERE slug = ? ${excludeId ? 'AND id != ?' : ''}`);
+  let slug = base || 'item';
+  let n = 2;
+  while (excludeId ? stmt.get(slug, excludeId) : stmt.get(slug)) {
+    slug = base + '-' + n;
+    n++;
+    if (n > 1000) { slug = base + '-' + Date.now(); break; }
+  }
+  return slug;
+}
+
+/* ============================================================
    ENTITY CONFIGURATIONS
    Each entry defines table, labels, and field schema.
    ============================================================ */
@@ -15,8 +40,9 @@ const ENTITY_CONFIGS = {
     icon: 'project',
     primaryField: 'title',
     subtitleField: 'location',
-    fields: [
+        fields: [
       { key: 'title', label: 'Title', type: 'text', required: true, max: 120 },
+      { key: 'slug', label: 'URL slug', type: 'text', max: 80, placeholder: 'Leave blank to auto-generate from title' },
       { key: 'category', label: 'Category', type: 'select', required: true, options: [
         { value: 'forests', label: 'Forests' },
         { value: 'wetlands', label: 'Wetlands' },
@@ -29,12 +55,16 @@ const ENTITY_CONFIGS = {
         { value: 'completed', label: 'Completed' }
       ]},
       { key: 'location', label: 'Location', type: 'text', max: 80 },
-      { key: 'description', label: 'Description', type: 'textarea', max: 1000 },
+      { key: 'description', label: 'Short description (shown in cards)', type: 'textarea', max: 1000 },
+      { key: 'long_description', label: 'Full story (shown on project page)', type: 'textarea', max: 8000 },
       { key: 'progress', label: 'Progress (%)', type: 'number', min: 0, max: 100 },
       { key: 'progress_label', label: 'Progress label', type: 'text', max: 40, placeholder: 'e.g. Trees planted' },
       { key: 'ends_label', label: 'Timing label', type: 'text', max: 40, placeholder: 'e.g. Ends Dec 2026' },
       { key: 'published', label: 'Published', type: 'checkbox' }
-    ]
+    ],
+    slugField: 'slug',
+    slugSourceField: 'title',
+    publicPath: '/projects/'
   },
 
   team: {
@@ -154,6 +184,14 @@ function coerceFieldValue(field, rawValue) {
 function createItem(slug, data) {
   const cfg = getConfig(slug);
   if (!cfg) return null;
+
+  /* Auto-generate slug if the entity supports it */
+  if (cfg.slugField) {
+    const rawSlug = data[cfg.slugField];
+    const base = slugify(rawSlug) || slugify(data[cfg.slugSourceField]) || 'item';
+    data[cfg.slugField] = ensureUniqueSlug(cfg.table, base, null);
+  }
+
   const maxOrder = db.prepare(`SELECT COALESCE(MAX(ordering), 0) AS m FROM ${cfg.table}`).get().m;
   const columns = [];
   const placeholders = [];
@@ -173,6 +211,12 @@ function createItem(slug, data) {
 function updateItem(slug, id, data) {
   const cfg = getConfig(slug);
   if (!cfg) return false;
+
+  if (cfg.slugField) {
+    const rawSlug = data[cfg.slugField];
+    const base = slugify(rawSlug) || slugify(data[cfg.slugSourceField]) || 'item';
+    data[cfg.slugField] = ensureUniqueSlug(cfg.table, base, id);
+  }
   const sets = [];
   const params = { id };
   cfg.fields.forEach(f => {
@@ -229,8 +273,22 @@ function getProjectCounts() {
   return counts;
 }
 
+function getProjectBySlug(slug) {
+  return db.prepare('SELECT * FROM projects WHERE slug = ? AND published = 1').get(slug);
+}
+
+function getRelatedProjects(category, excludeId, limit) {
+  return db.prepare(`
+    SELECT * FROM projects
+    WHERE category = ? AND id != ? AND published = 1
+    ORDER BY ordering ASC, id ASC LIMIT ?
+  `).all(category, excludeId, limit || 3);
+}
+
 module.exports = {
   ENTITY_CONFIGS, getConfig, listSlugs,
   listItems, getItem, createItem, updateItem, deleteItem, moveItem, togglePublished,
-  getPublished, getProjectCounts
+  getPublished, getProjectCounts,
+  getProjectBySlug, getRelatedProjects,
+  slugify
 };

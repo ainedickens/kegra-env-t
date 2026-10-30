@@ -166,6 +166,10 @@
     min-height:100%;
   }
   .region-grid{ grid-template-columns:repeat(4,1fr); }
+
+    /* Project detail page */
+  .detail-layout{ grid-template-columns:1fr 320px; gap:3rem; align-items:start; }
+  .detail-sidebar-inner{ position:sticky; top:100px; }
 }
 
 /* ============================================================
@@ -257,4 +261,109 @@
   .site-header,.to-top,.scroll-cue,.leaf-float,.hero-bg{ display:none !important; }
   .hero{ min-height:auto; color:#000; background:#fff; padding-block:2rem; }
   body{ background:#fff; }
+}
+
+/* ============================================================
+   ENHANCED — responsive adjustments for new visual treatments
+   ============================================================ */
+
+@media (min-width: 640px){
+  .pillar{ padding:2.1rem 1.8rem 1.8rem; }
+  .value-card{ padding:2rem 1.7rem; }
+  .quote::before,
+  .quote::after{ width:100px; height:100px; }
+}
+
+@media (min-width: 960px){
+  .pillar{ padding:2.3rem 2rem 1.9rem; }
+  .stat{ padding:1.9rem 1.6rem 1.7rem; }
+  .display-xxl{ letter-spacing:-.035em; }
+  .section-head--center .quote::before{ left:2rem; }
+  .section-head--center .quote::after{ right:2rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .pillar:hover{ transform:none; }
+  .value-card:hover{ transform:none; }
+  .team-card:hover{ transform:none; }
+  .project-card:hover{ transform:none; }
+  .project-card:hover .project-thumb img{ transform:none; }
+  .pillar:hover .pillar-icon{ transform:none; }
+  .btn-outline::before{ display:none; }
+}
+
+/* ============================================================
+   FOOTER — responsive refinements
+   ============================================================ */
+
+@media (min-width: 640px){
+  .footer-upper-grid{
+    grid-template-columns:1.15fr 1fr;
+    gap:2.4rem 3rem;
+  }
+  .footer-newsletter-block{
+    grid-column:1 / -1;
+  }
+  .footer-nav-grid{
+    grid-template-columns:repeat(4, 1fr);
+    gap:2rem;
+  }
+  .footer-leaf--tl{ width:160px; height:160px; }
+  .footer-leaf--br{ width:200px; height:200px; }
+}
+
+@media (min-width: 960px){
+  .footer-upper-grid{
+    grid-template-columns:1.4fr 1fr 1.35fr;
+    gap:3rem;
+    align-items:flex-start;
+  }
+  .footer-newsletter-block{ grid-column:auto; }
+  .footer-upper .brand-logo-img{ height:64px; max-width:240px; }
+  .footer-leaf--tl{ width:200px; height:200px; top:1.2rem; left:1.2rem; }
+  .footer-leaf--br{ width:260px; height:260px; bottom:1.2rem; right:1.2rem; }
+}
+
+@media (max-width: 500px){
+  .footer-bottom-band .container{
+    justify-content:flex-start;
+  }
+  .footer-back-top{
+    margin-top:.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .footer-upper .socials a:hover,
+  .footer-back-top:hover{
+    transform:none;
+  }
+  .footer-nav-band .footer-col a:hover{
+    padding-left:0;
+  }
+  .footer-nav-band .footer-col a:hover::before{
+    width:0;
+    margin-right:0;
+  }
+}
+
+/* ============================================================
+   BRIGHT INNER PAGE HERO — responsive
+   ============================================================ */
+@media (min-width: 960px){
+  .page-hero{
+    padding-block:clamp(9rem, 12vw, 10rem) clamp(4rem, 6vw, 5.5rem);
+  }
+  .legal-hero,
+  .project-detail-hero{
+    padding-block:clamp(8rem, 11vw, 9.5rem) clamp(3rem, 4.5vw, 4rem);
+  }
+}
+
+@media (max-width: 640px){
+  .page-hero::before,
+  .legal-hero::before,
+  .project-detail-hero::before{
+    font-size:clamp(6rem, 26vw, 12rem);
+  }
 }

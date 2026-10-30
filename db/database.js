@@ -57,6 +57,7 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS admin_users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL UNIQUE,
+    email TEXT,
     password_hash TEXT NOT NULL,
     display_name TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -69,6 +70,35 @@ db.exec(`
     expires_at INTEGER NOT NULL
   );
   CREATE INDEX IF NOT EXISTS idx_sessions_expires ON admin_sessions(expires_at);
+
+  CREATE TABLE IF NOT EXISTS password_reset_tokens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    admin_id INTEGER NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    expires_at INTEGER NOT NULL,
+    used INTEGER NOT NULL DEFAULT 0,
+    ip TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (admin_id) REFERENCES admin_users(id) ON DELETE CASCADE
+  );
+  CREATE INDEX IF NOT EXISTS idx_reset_tokens_expires ON password_reset_tokens(expires_at);
+  CREATE INDEX IF NOT EXISTS idx_reset_tokens_admin ON password_reset_tokens(admin_id);
+
+  CREATE TABLE IF NOT EXISTS audit_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    admin_id INTEGER,
+    admin_username TEXT,
+    action TEXT NOT NULL,
+    target_type TEXT,
+    target_id TEXT,
+    metadata TEXT,
+    ip TEXT,
+    user_agent TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_audit_created_at ON audit_log(created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_audit_admin ON audit_log(admin_id);
+  CREATE INDEX IF NOT EXISTS idx_audit_action ON audit_log(action);
 
   CREATE TABLE IF NOT EXISTS site_settings (
     key TEXT PRIMARY KEY,
@@ -83,6 +113,8 @@ db.exec(`
     status TEXT NOT NULL DEFAULT 'active',
     location TEXT,
     description TEXT,
+    long_description TEXT,
+    slug TEXT,
     progress INTEGER NOT NULL DEFAULT 0,
     progress_label TEXT DEFAULT 'Progress',
     ends_label TEXT DEFAULT '',
@@ -151,6 +183,37 @@ db.exec(`
 /* ---------- Migrations ---------- */
 try { db.exec('ALTER TABLE contact_submissions ADD COLUMN read_at TEXT'); } catch (_) {}
 try { db.exec('ALTER TABLE volunteer_applications ADD COLUMN notes TEXT'); } catch (_) {}
+try { db.exec('ALTER TABLE admin_users ADD COLUMN email TEXT'); } catch (_) {}
+try { db.exec('ALTER TABLE projects ADD COLUMN slug TEXT'); } catch (_) {}
+try { db.exec('ALTER TABLE projects ADD COLUMN long_description TEXT'); } catch (_) {}
+
+/* Backfill slugs for any project that does not have one yet */
+(function backfillProjectSlugs() {
+  function slugify(str) {
+    return String(str || '')
+      .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().trim()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/[\s_-]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 80);
+  }
+  const rows = db.prepare("SELECT id, title FROM projects WHERE slug IS NULL OR slug = ''").all();
+  if (!rows.length) return;
+  const update = db.prepare('UPDATE projects SET slug = ? WHERE id = ?');
+  const exists = db.prepare('SELECT 1 FROM projects WHERE slug = ?');
+  const tx = db.transaction(() => {
+    rows.forEach(function (p) {
+      const base = slugify(p.title) || ('project-' + p.id);
+      let slug = base, n = 2;
+      while (exists.get(slug)) { slug = base + '-' + n; n++; if (n > 1000) { slug = base + '-' + Date.now(); break; } }
+      update.run(slug, p.id);
+    });
+  });
+  tx();
+})();
+
+try { db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_projects_slug ON projects(slug)'); } catch (_) {}
 
 /* ---------- Helpers ---------- */
 function seedIfEmpty(table, rows) {
@@ -200,14 +263,14 @@ seedIfEmpty('faqs', [
 ]);
 
 seedIfEmpty('projects', [
-  { title: 'Northern Forest Corridor', category: 'forests', status: 'active', location: 'Northern Highlands', description: 'Placeholder — brief description of what the project does and who it involves.', progress: 62, progress_label: 'Trees planted', ends_label: 'Ends Dec 2026' },
-  { title: 'Papyrus Wetland Recovery', category: 'wetlands', status: 'active', location: 'Lake Zone', description: 'Placeholder — brief description of the wetland recovery and community involvement.', progress: 45, progress_label: 'Area restored', ends_label: 'Ends Jun 2026' },
-  { title: 'Terraced Drylands Initiative', category: 'drylands', status: 'ongoing', location: 'Northern Drylands', description: 'Placeholder — brief description of terracing, water harvesting, and farmer partners.', progress: 88, progress_label: 'Hectares restored', ends_label: 'Ends Mar 2026' },
-  { title: 'Eastern Wildlife Corridor', category: 'wildlife', status: 'ongoing', location: 'Eastern Corridor', description: 'Placeholder — brief description of corridor mapping and species monitoring.', progress: 25, progress_label: 'Corridor mapped', ends_label: 'Ends Aug 2027' },
-  { title: 'Old Growth Protection', category: 'forests', status: 'completed', location: 'Southern Highlands', description: 'Placeholder — brief description of the completed protection agreement.', progress: 100, progress_label: 'Hectares protected', ends_label: 'Completed 2024' },
-  { title: 'Water Quality Network', category: 'wetlands', status: 'active', location: 'Lake Zone', description: 'Placeholder — brief description of the water-quality monitoring program.', progress: 30, progress_label: 'Sites monitored', ends_label: 'Ongoing' },
-  { title: 'Farmer Agroforestry Program', category: 'drylands', status: 'ongoing', location: 'Northern Drylands', description: 'Placeholder — brief description of farmer-led agroforestry and training.', progress: 55, progress_label: 'Farmers enrolled', ends_label: 'Ends Nov 2026' },
-  { title: 'Community Nursery Expansion', category: 'forests', status: 'completed', location: 'Central Highlands', description: 'Placeholder — brief description of the completed nursery build-out.', progress: 100, progress_label: 'Capacity added', ends_label: 'Completed 2024' }
+  { title: 'Northern Forest Corridor', slug: 'northern-forest-corridor', category: 'forests', status: 'active', location: 'Northern Highlands', description: 'Placeholder — brief description of what the project does and who it involves.', long_description: "Placeholder full story. This is where the client explains what the project is, why it matters, which communities are leading it, and what the first year of work has taught them.\n\nReplace this with real narrative copy — a couple of paragraphs describing the landscape, the species involved, the planting method, and the people on the ground. Don't worry about length; two to four short paragraphs is ideal.", progress: 62, progress_label: 'Trees planted', ends_label: 'Ends Dec 2026' },
+  { title: 'Papyrus Wetland Recovery', slug: 'papyrus-wetland-recovery', category: 'wetlands', status: 'active', location: 'Lake Zone', description: 'Placeholder — brief description of the wetland recovery and community involvement.', long_description: "Placeholder full story. Explain how the wetland was identified, what the community agreements look like, and how water quality is monitored.\n\nAdd photographs, quotes, or data — whatever makes the case feel real.", progress: 45, progress_label: 'Area restored', ends_label: 'Ends Jun 2026' },
+  { title: 'Terraced Drylands Initiative', slug: 'terraced-drylands-initiative', category: 'drylands', status: 'ongoing', location: 'Northern Drylands', description: 'Placeholder — brief description of terracing, water harvesting, and farmer partners.', long_description: "Placeholder full story. Describe the terracing method, the water-harvesting structures, and the farmer training that underpins the work.", progress: 88, progress_label: 'Hectares restored', ends_label: 'Ends Mar 2026' },
+  { title: 'Eastern Wildlife Corridor', slug: 'eastern-wildlife-corridor', category: 'wildlife', status: 'ongoing', location: 'Eastern Corridor', description: 'Placeholder — brief description of corridor mapping and species monitoring.', long_description: "Placeholder full story. Describe the species being monitored, the mapping process, and how coexistence with farmers is handled.", progress: 25, progress_label: 'Corridor mapped', ends_label: 'Ends Aug 2027' },
+  { title: 'Old Growth Protection', slug: 'old-growth-protection', category: 'forests', status: 'completed', location: 'Southern Highlands', description: 'Placeholder — brief description of the completed protection agreement.', long_description: "Placeholder full story. Describe the agreement, the hectares now protected, and what long-term care looks like.", progress: 100, progress_label: 'Hectares protected', ends_label: 'Completed 2024' },
+  { title: 'Water Quality Network', slug: 'water-quality-network', category: 'wetlands', status: 'active', location: 'Lake Zone', description: 'Placeholder — brief description of the water-quality monitoring program.', long_description: "Placeholder full story. Describe the monitoring sites, the parameters tested, and how results are shared publicly.", progress: 30, progress_label: 'Sites monitored', ends_label: 'Ongoing' },
+  { title: 'Farmer Agroforestry Program', slug: 'farmer-agroforestry-program', category: 'drylands', status: 'ongoing', location: 'Northern Drylands', description: 'Placeholder — brief description of farmer-led agroforestry and training.', long_description: "Placeholder full story. Describe the species mix, the training curriculum, and how farmers measure success.", progress: 55, progress_label: 'Farmers enrolled', ends_label: 'Ends Nov 2026' },
+  { title: 'Community Nursery Expansion', slug: 'community-nursery-expansion', category: 'forests', status: 'completed', location: 'Central Highlands', description: 'Placeholder — brief description of the completed nursery build-out.', long_description: "Placeholder full story. Describe the nursery capacity, the species now grown locally, and the training delivered.", progress: 100, progress_label: 'Capacity added', ends_label: 'Completed 2024' }
 ]);
 
 /* ---------- Site Settings ---------- */
@@ -375,16 +438,108 @@ function updateVolunteerStatus(id, status) {
 }
 
 /* ---------- Admin ---------- */
-const insertAdmin = db.prepare(`INSERT INTO admin_users (username, password_hash, display_name) VALUES (@username, @passwordHash, @displayName)`);
-function createAdmin({ username, passwordHash, displayName }) {
-  return insertAdmin.run({ username, passwordHash, displayName: displayName || username }).lastInsertRowid;
+const insertAdmin = db.prepare(`
+  INSERT INTO admin_users (username, email, password_hash, display_name)
+  VALUES (@username, @email, @passwordHash, @displayName)
+`);
+function createAdmin({ username, email, passwordHash, displayName }) {
+  return insertAdmin.run({
+    username,
+    email: email ? String(email).trim().toLowerCase().slice(0, 180) : null,
+    passwordHash,
+    displayName: displayName || username
+  }).lastInsertRowid;
 }
-function getAdminByUsername(u) { return db.prepare('SELECT * FROM admin_users WHERE username = ?').get(u); }
-function getAdminById(id) { return db.prepare('SELECT id, username, display_name, created_at, last_login_at FROM admin_users WHERE id = ?').get(id); }
-function listAdmins() { return db.prepare('SELECT id, username, display_name, created_at, last_login_at FROM admin_users ORDER BY created_at ASC').all(); }
-function countAdmins() { return db.prepare('SELECT COUNT(*) AS n FROM admin_users').get().n; }
-function deleteAdmin(id) { return db.prepare('DELETE FROM admin_users WHERE id = ?').run(id); }
-function updateAdminLastLogin(id) { return db.prepare("UPDATE admin_users SET last_login_at = datetime('now') WHERE id = ?").run(id); }
+function getAdminByUsername(u) {
+  return db.prepare('SELECT * FROM admin_users WHERE username = ?').get(u);
+}
+function getAdminByEmail(e) {
+  return db.prepare('SELECT * FROM admin_users WHERE email = ?').get(e);
+}
+function getAdminById(id) {
+  return db.prepare('SELECT id, username, email, display_name, created_at, last_login_at FROM admin_users WHERE id = ?').get(id);
+}
+function listAdmins() {
+  return db.prepare('SELECT id, username, email, display_name, created_at, last_login_at FROM admin_users ORDER BY created_at ASC').all();
+}
+function countAdmins() {
+  return db.prepare('SELECT COUNT(*) AS n FROM admin_users').get().n;
+}
+function deleteAdmin(id) {
+  return db.prepare('DELETE FROM admin_users WHERE id = ?').run(id);
+}
+function updateAdminLastLogin(id) {
+  return db.prepare("UPDATE admin_users SET last_login_at = datetime('now') WHERE id = ?").run(id);
+}
+function updateAdminPassword(id, passwordHash) {
+  return db.prepare('UPDATE admin_users SET password_hash = ? WHERE id = ?').run(passwordHash, id);
+}
+
+/* ---------- Password reset tokens ---------- */
+function createResetToken({ adminId, tokenHash, expiresAt, ip }) {
+  /* Invalidate any existing unused tokens for this admin */
+  db.prepare('UPDATE password_reset_tokens SET used = 1 WHERE admin_id = ? AND used = 0').run(adminId);
+  return db.prepare(`
+    INSERT INTO password_reset_tokens (admin_id, token_hash, expires_at, ip)
+    VALUES (?, ?, ?, ?)
+  `).run(adminId, tokenHash, expiresAt, ip || null).lastInsertRowid;
+}
+function getResetToken(tokenHash) {
+  return db.prepare(`
+    SELECT * FROM password_reset_tokens
+    WHERE token_hash = ? AND used = 0 AND expires_at > ?
+  `).get(tokenHash, Date.now());
+}
+function markResetTokenUsed(id) {
+  return db.prepare('UPDATE password_reset_tokens SET used = 1 WHERE id = ?').run(id);
+}
+function cleanupExpiredResetTokens() {
+  return db.prepare('DELETE FROM password_reset_tokens WHERE expires_at < ?').run(Date.now());
+}
+
+/* ---------- Audit log ---------- */
+const insertAudit = db.prepare(`
+  INSERT INTO audit_log (admin_id, admin_username, action, target_type, target_id, metadata, ip, user_agent)
+  VALUES (@adminId, @adminUsername, @action, @targetType, @targetId, @metadata, @ip, @userAgent)
+`);
+function recordAudit({ adminId, adminUsername, action, targetType, targetId, metadata, ip, userAgent }) {
+  try {
+    return insertAudit.run({
+      adminId: adminId || null,
+      adminUsername: adminUsername || null,
+      action: String(action).slice(0, 80),
+      targetType: targetType ? String(targetType).slice(0, 40) : null,
+      targetId: targetId != null ? String(targetId).slice(0, 40) : null,
+      metadata: metadata ? JSON.stringify(metadata).slice(0, 4000) : null,
+      ip: ip || null,
+      userAgent: userAgent ? String(userAgent).slice(0, 400) : null
+    }).lastInsertRowid;
+  } catch (err) {
+    console.error('Audit log write failed:', err);
+    return null;
+  }
+}
+function listAudit({ action, admin, page, perPage }) {
+  const offset = (page - 1) * perPage;
+  const clauses = [];
+  const params = [];
+  if (action) { clauses.push('action = ?'); params.push(action); }
+  if (admin)  { clauses.push('admin_username = ?'); params.push(admin); }
+  const where = clauses.length ? 'WHERE ' + clauses.join(' AND ') : '';
+  params.push(perPage, offset);
+  return db.prepare(`SELECT * FROM audit_log ${where} ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`).all(...params);
+}
+function countAudit({ action, admin }) {
+  const clauses = [];
+  const params = [];
+  if (action) { clauses.push('action = ?'); params.push(action); }
+  if (admin)  { clauses.push('admin_username = ?'); params.push(admin); }
+  const where = clauses.length ? 'WHERE ' + clauses.join(' AND ') : '';
+  return db.prepare(`SELECT COUNT(*) AS n FROM audit_log ${where}`).get(...params).n;
+}
+function listAuditActions() {
+  return db.prepare('SELECT DISTINCT action FROM audit_log ORDER BY action ASC').all().map(r => r.action);
+}
 
 /* ---------- Dashboard charts ---------- */
 function submissionsByDay(days) {
@@ -441,6 +596,8 @@ module.exports = {
   saveContactSubmission, countMessages, countUnreadMessages, countMessagesFiltered, listMessages, getMessage, markMessageRead, deleteMessage,
   saveNewsletterSubscriber, countSubscribers, countSubscribersFiltered, listSubscribers, allSubscribers, deleteSubscriber,
   saveVolunteerApplication, countVolunteers, countNewVolunteers, countVolunteersFiltered, listVolunteers, getVolunteer, updateVolunteerStatus, deleteVolunteer, VALID_STATUSES,
-  createAdmin, getAdminByUsername, getAdminById, listAdmins, countAdmins, deleteAdmin, updateAdminLastLogin,
+  createAdmin, getAdminByUsername, getAdminByEmail, getAdminById, listAdmins, countAdmins, deleteAdmin, updateAdminLastLogin, updateAdminPassword,
+  createResetToken, getResetToken, markResetTokenUsed, cleanupExpiredResetTokens,
+  recordAudit, listAudit, countAudit, listAuditActions,
   submissionsByDay, subjectBreakdown, weeklyPattern, weeklyTrend, recentMessages, recentVolunteers
 };

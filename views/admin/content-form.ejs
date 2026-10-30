@@ -5,6 +5,9 @@
 <div class="admin-detail">
   <div class="admin-detail-actions">
     <a href="/admin/content/<%= entity %>" class="admin-btn admin-btn--ghost admin-btn--sm">← Back to <%= cfg.plural.toLowerCase() %></a>
+    <% if (mode === 'edit' && cfg.publicPath && cfg.slugField && item && item[cfg.slugField]) { %>
+    <a href="<%= cfg.publicPath %><%= item[cfg.slugField] %>" target="_blank" rel="noopener" class="admin-btn admin-btn--ghost admin-btn--sm">View on site ↗</a>
+    <% } %>
   </div>
 
   <% if (error) { %>

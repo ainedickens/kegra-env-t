@@ -163,7 +163,7 @@
 
   /* ---------- Project filter ---------- */
   var filterChips  = document.querySelectorAll('.filter-chip[data-filter]');
-  var projectCards = document.querySelectorAll('[data-project-grid] .project-card');
+  var projectCards = document.querySelectorAll('[data-project-grid] [data-project-card]');
   var emptyState   = document.querySelector('.project-empty');
   var filterStatus = document.getElementById('filterStatus');
 
@@ -389,5 +389,25 @@
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    /* ---------- Hero cursor-follow glow ---------- */
+  (function () {
+    var heroes = document.querySelectorAll('.page-hero, .legal-hero, .project-detail-hero');
+    if (!heroes.length) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    heroes.forEach(function (hero) {
+      hero.addEventListener('mousemove', function (e) {
+        var rect = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        hero.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+      hero.addEventListener('mouseleave', function () {
+        hero.style.setProperty('--mx', '-100px');
+        hero.style.setProperty('--my', '-100px');
+      });
+    });
+  })();
 
 })();

@@ -1,0 +1,12 @@
+{
+  "files.associations": {
+    "*.ejs": "html"
+  },
+  "[html]": {
+    "html.validate.scripts": false,
+    "html.validate.styles": false,
+    "css.validate": false
+  },
+  "css.validate": true,
+  "css.lint.unknownAtRules": "ignore"
+}

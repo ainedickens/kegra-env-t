@@ -20,9 +20,20 @@ async function main() {
     rl.close();
     process.exit(1);
   }
-
   if (db.getAdminByUsername(username)) {
     console.error('\n  ✗ Username "' + username + '" is already taken.\n');
+    rl.close();
+    process.exit(1);
+  }
+
+  const email = (await ask('Email (optional, for password resets): ')).trim().toLowerCase();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    console.error('\n  ✗ Email is not valid.\n');
+    rl.close();
+    process.exit(1);
+  }
+  if (email && db.getAdminByEmail(email)) {
+    console.error('\n  ✗ That email is already in use.\n');
     rl.close();
     process.exit(1);
   }
@@ -48,10 +59,21 @@ async function main() {
   try {
     db.createAdmin({
       username,
+      email: email || null,
       passwordHash: hash,
       displayName: displayName || username
     });
-    console.log('\n  ✓ Admin user created: ' + username + '\n');
+    db.recordAudit({
+      adminId: null,
+      adminUsername: username,
+      action: 'admin_created',
+      targetType: 'admin',
+      targetId: null,
+      metadata: { via: 'cli' },
+      ip: 'cli',
+      userAgent: 'scripts/create-admin.js'
+    });
+    console.log('\n  ✓ Admin user created: ' + username + (email ? ' <' + email + '>' : '') + '\n');
   } catch (err) {
     console.error('\n  ✗ Could not create user:', err.message, '\n');
     rl.close();

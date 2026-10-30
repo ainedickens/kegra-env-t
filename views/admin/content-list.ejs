@@ -56,6 +56,9 @@
             </td>
             <td class="admin-col-date"><%= item.updated_at || item.created_at %></td>
             <td class="admin-col-actions">
+              <% if (cfg.publicPath && cfg.slugField && item[cfg.slugField]) { %>
+              <a href="<%= cfg.publicPath %><%= item[cfg.slugField] %>" target="_blank" rel="noopener" class="admin-btn admin-btn--ghost admin-btn--sm">View ↗</a>
+              <% } %>
               <a href="/admin/content/<%= entity %>/<%= item.id %>/edit" class="admin-btn admin-btn--ghost admin-btn--sm">Edit</a>
               <form method="post" action="/admin/content/<%= entity %>/<%= item.id %>/delete" onsubmit="return confirm('Delete this <%= cfg.singular.toLowerCase() %>? This cannot be undone.');" class="admin-inline-form">
                 <button type="submit" class="admin-btn admin-btn--danger admin-btn--sm">Delete</button>

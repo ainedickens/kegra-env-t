@@ -1,0 +1,73 @@
+<%- include('partials/shell-top', { pageHeading: 'Audit log' }) %>
+
+<div class="admin-toolbar">
+  <form method="get" action="/admin/audit-log" class="admin-search">
+    <select name="action" class="admin-select">
+      <option value="">All actions</option>
+      <% actions.forEach(function (a) { %>
+        <option value="<%= a %>" <%= filters.action === a ? 'selected' : '' %>><%= a %></option>
+      <% }); %>
+    </select>
+    <input type="text" name="admin" value="<%= filters.admin %>" placeholder="Filter by admin username…" />
+    <button type="submit" class="admin-btn admin-btn--ghost admin-btn--sm">Filter</button>
+  </form>
+  <span class="admin-toolbar-count">
+    <%= pagination.total %> event<%= pagination.total === 1 ? '' : 's' %>
+  </span>
+</div>
+
+<% if (entries.length === 0) { %>
+  <div class="admin-empty-state">
+    <p>No audit entries match the current filters.</p>
+  </div>
+<% } else { %>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Admin</th>
+          <th>Action</th>
+          <th>Target</th>
+          <th>IP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% entries.forEach(function (e) { %>
+          <tr>
+            <td class="admin-col-date"><%= e.created_at %></td>
+            <td><%= e.admin_username || '—' %></td>
+            <td><span class="admin-action-badge"><%= e.action %></span></td>
+            <td>
+              <% if (e.target_type) { %>
+                <%= e.target_type %><%= e.target_id ? ' #' + e.target_id : '' %>
+              <% } else { %>
+                —
+              <% } %>
+            </td>
+            <td class="admin-col-date"><%= e.ip || '—' %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if (pagination.totalPages > 1) { %>
+    <nav class="admin-pagination" aria-label="Pagination">
+      <% var qs = 'action=' + encodeURIComponent(filters.action) + '&admin=' + encodeURIComponent(filters.admin); %>
+      <% if (pagination.page > 1) { %>
+        <a href="/admin/audit-log?<%= qs %>&page=<%= pagination.page - 1 %>" class="admin-page-link">← Previous</a>
+      <% } else { %>
+        <span class="admin-page-link is-disabled">← Previous</span>
+      <% } %>
+      <span class="admin-page-info">Page <%= pagination.page %> of <%= pagination.totalPages %></span>
+      <% if (pagination.page < pagination.totalPages) { %>
+        <a href="/admin/audit-log?<%= qs %>&page=<%= pagination.page + 1 %>" class="admin-page-link">Next →</a>
+      <% } else { %>
+        <span class="admin-page-link is-disabled">Next →</span>
+      <% } %>
+    </nav>
+  <% } %>
+<% } %>
+
+<%- include('partials/shell-bottom') %>

@@ -1,0 +1,197 @@
+<%- include('partials/head', {
+  title: title,
+  description: description
+}) %>
+<%- include('partials/header') %>
+
+<main id="main">
+
+<%
+  var categoryLabel = (project.category || '').charAt(0).toUpperCase() + (project.category || '').slice(1);
+  var statusLabel = (project.status || '').charAt(0).toUpperCase() + (project.status || '').slice(1);
+  var heroSvg = {
+    forests: '<svg viewBox="0 0 1200 600" role="img" aria-label="Forest illustration"><defs><linearGradient id="pdSky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2f1e"/><stop offset="1" stop-color="#2f6b4a"/></linearGradient></defs><rect width="1200" height="600" fill="url(#pdSky1)"/><circle cx="950" cy="150" r="70" fill="#f3c57a" opacity="0.5"/><path d="M0 360 Q300 300 600 340 T1200 320 V600 H0Z" fill="#123a26"/><path d="M0 440 Q360 400 720 440 T1200 430 V600 H0Z" fill="#0d2c1c"/><path d="M0 520 Q400 500 800 520 T1200 510 V600 H0Z" fill="#08200f"/></svg>',
+    wetlands: '<svg viewBox="0 0 1200 600" role="img" aria-label="Wetland illustration"><rect width="1200" height="600" fill="#1c4d32"/><path d="M0 380 Q300 340 600 370 T1200 360 V600 H0Z" fill="#2f6b4a"/><path d="M0 460 Q360 440 720 460 T1200 450 V600 H0Z" fill="#3f7d59" opacity="0.85"/><ellipse cx="600" cy="540" rx="480" ry="60" fill="#255a3d" opacity="0.7"/></svg>',
+    drylands: '<svg viewBox="0 0 1200 600" role="img" aria-label="Dryland illustration"><rect width="1200" height="600" fill="#8a6a3d"/><circle cx="260" cy="160" r="90" fill="#f3c57a" opacity="0.55"/><path d="M0 380 Q300 340 600 370 T1200 360 V600 H0Z" fill="#a8824d"/><path d="M0 470 Q360 440 720 470 T1200 460 V600 H0Z" fill="#7a5c33"/></svg>',
+    wildlife: '<svg viewBox="0 0 1200 600" role="img" aria-label="Wildlife illustration"><rect width="1200" height="600" fill="#14402a"/><circle cx="950" cy="170" r="70" fill="#f3c57a" opacity="0.5"/><path d="M0 380 Q300 340 600 370 T1200 360 V600 H0Z" fill="#0f3221"/><path d="M0 470 Q360 440 720 470 T1200 460 V600 H0Z" fill="#0d2c1c"/></svg>'
+  };
+%>
+
+<section class="project-detail-hero" data-watermark="<%= settings['brand.name'] %>">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/projects">Projects</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="current" aria-current="page"><%= project.title %></span>
+    </nav>
+
+    <div class="detail-tags">
+      <span class="tag tag--category"><%= categoryLabel %></span>
+      <span class="tag tag--<%= project.status %>"><%= statusLabel %></span>
+    </div>
+
+    <h1><%= project.title %></h1>
+
+    <% if (project.location) { %>
+      <p class="detail-location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.6 8-13a8 8 0 0 0-16 0c0 5.4 8 13 8 13Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <%= project.location %>
+      </p>
+    <% } %>
+
+    <p class="detail-lede"><%= project.description %></p>
+
+    <div class="detail-progress-band">
+      <div class="detail-progress-info">
+        <span><%= project.progress_label || 'Progress' %></span>
+        <strong><%= project.progress %>%</strong>
+      </div>
+      <div class="progress-bar <%= project.progress === 100 ? 'progress-bar--complete' : '' %>">
+        <span style="width:<%= project.progress %>%"></span>
+      </div>
+      <% if (project.ends_label) { %>
+        <div class="detail-progress-meta"><span><%= project.ends_label %></span></div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="project-detail-art" aria-hidden="true">
+  <%- heroSvg[project.category] || heroSvg.forests %>
+</section>
+
+<section class="section section--cream project-detail-body">
+  <div class="container">
+    <div class="detail-layout">
+
+      <article class="detail-story reveal">
+        <p class="eyebrow">The full story</p>
+
+        <% if (project.long_description && project.long_description.trim()) { %>
+          <% project.long_description.split(/\n{2,}/).forEach(function (para) { %>
+            <% if (para.trim()) { %><p><%= para.trim() %></p><% } %>
+          <% }); %>
+        <% } else { %>
+          <p><%= project.description %></p>
+          <p class="detail-empty">The full story for this project is coming soon. In the meantime, get in touch if you'd like to know more.</p>
+        <% } %>
+
+        <div class="detail-story-cta">
+          <a class="btn btn-primary" href="/get-involved">Support this project</a>
+          <a class="btn btn-outline" href="/projects">All projects</a>
+        </div>
+      </article>
+
+      <aside class="detail-sidebar reveal" data-delay="1">
+        <div class="detail-sidebar-inner">
+          <p class="eyebrow" style="margin:0 0 .8rem;">Project details</p>
+
+          <dl class="detail-meta-list">
+            <div>
+              <dt>Category</dt>
+              <dd><%= categoryLabel %></dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd><%= statusLabel %></dd>
+            </div>
+            <% if (project.location) { %>
+              <div>
+                <dt>Location</dt>
+                <dd><%= project.location %></dd>
+              </div>
+            <% } %>
+            <div>
+              <dt>Progress</dt>
+              <dd><%= project.progress %>%</dd>
+            </div>
+            <% if (project.ends_label) { %>
+              <div>
+                <dt>Timing</dt>
+                <dd><%= project.ends_label %></dd>
+              </div>
+            <% } %>
+          </dl>
+
+          <a class="btn btn-primary detail-sidebar-cta" href="/get-involved">Donate to this project</a>
+          <a class="btn btn-outline detail-sidebar-cta" href="/contact">Ask us about it</a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<% if (related && related.length) { %>
+<section class="section section--sand related-projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">More like this</p>
+      <h2>Other <%= categoryLabel.toLowerCase() %> projects.</h2>
+    </div>
+
+    <div class="project-grid">
+      <% related.forEach(function (p, i) { %>
+        <article class="project-card reveal" <%= i > 0 ? 'data-delay="' + i + '"' : '' %> data-category="<%= p.category %>">
+          <div class="project-thumb">
+            <% var thumbSvg = {
+              forests: '<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#163d29"/><path d="M0 170 Q100 142 200 168 T400 162 V250 H0Z" fill="#0d2c1c"/></svg>',
+              wetlands: '<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#1c4d32"/><path d="M0 168 Q120 146 240 172 T400 166 V250 H0Z" fill="#2f6b4a"/><ellipse cx="200" cy="212" rx="150" ry="30" fill="#255a3d" opacity="0.75"/></svg>',
+              drylands: '<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#8a6a3d"/><path d="M0 172 Q110 148 220 174 T400 168 V250 H0Z" fill="#a8824d"/><path d="M0 206 Q130 190 260 210 T400 204 V250 H0Z" fill="#7a5c33"/></svg>',
+              wildlife: '<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#14402a"/><path d="M0 168 Q100 144 200 172 T400 164 V250 H0Z" fill="#0f3221"/><path d="M0 208 Q120 190 240 214 T400 206 V250 H0Z" fill="#0d2c1c"/></svg>'
+            }; %>
+            <%- thumbSvg[p.category] || thumbSvg.forests %>
+            <div class="tag-row tag-row--overlay">
+              <span class="tag tag--category"><%= (p.category || '').charAt(0).toUpperCase() + (p.category || '').slice(1) %></span>
+              <span class="tag tag--<%= p.status %>"><%= (p.status || '').charAt(0).toUpperCase() + (p.status || '').slice(1) %></span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3><%= p.title %></h3>
+            <p class="project-location">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.6 8-13a8 8 0 0 0-16 0c0 5.4 8 13 8 13Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <%= p.location %>
+            </p>
+            <p><%= p.description %></p>
+            <div class="project-progress">
+              <div class="progress-info">
+                <span><%= p.progress_label || 'Progress' %></span>
+                <strong><%= p.progress %>%</strong>
+              </div>
+              <div class="progress-bar <%= p.progress === 100 ? 'progress-bar--complete' : '' %>"><span style="width:<%= p.progress %>%"></span></div>
+            </div>
+            <div class="project-meta">
+              <span><%= p.ends_label || '' %></span>
+              <a class="go" href="/projects/<%= p.slug %>">View
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section cta-band">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="reveal">
+        <p class="eyebrow">Get involved</p>
+        <h2>Help this project cross the finish line.</h2>
+        <p>Every gift, every volunteer hour moves it closer to done.</p>
+      </div>
+      <div class="cta-actions reveal" data-delay="1">
+        <a class="btn btn-primary" href="/get-involved">Donate</a>
+        <a class="btn btn-ghost" href="/get-involved">Volunteer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<%- include('partials/footer') %>

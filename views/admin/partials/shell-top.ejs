@@ -15,17 +15,15 @@
 <div class="admin-shell">
 
   <aside class="admin-sidebar">
-    <a href="/admin" class="admin-sidebar-brand">
-      <span class="admin-brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#faf7f0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 21v-8"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 13c0-3.3-2.6-6-6-6 0 3.3 2.6 6 6 6Z"/>
-        </svg>
-      </span>
-      <span class="admin-sidebar-brand-name">
-        <%= (settings && settings['brand.name']) || 'Terra Verde' %>
-        <small>Admin</small>
-      </span>
-    </a>
+  <a href="/admin" class="admin-sidebar-brand">
+  <span class="admin-brand-logo-wrap">
+    <img src="/images/kegra/logo.png" alt="<%= (settings && settings['brand.name']) || 'KEGRA' %> logo" class="admin-brand-logo">
+  </span>
+  <span class="admin-sidebar-brand-name">
+    <%= (settings && settings['brand.name']) || 'KEGRA' %>
+    <small>Admin</small>
+  </span>
+  </a>
 
     <nav class="admin-sidebar-nav" aria-label="Admin sections">
       <a href="/admin" class="<%= adminSection === 'dashboard' ? 'is-active' : '' %>">
@@ -67,6 +65,10 @@
 
       <div class="admin-sidebar-divider" aria-hidden="true"></div>
 
+      <a href="/admin/audit-log" class="<%= adminSection === 'audit-log' ? 'is-active' : '' %>">
+        <span>Audit log</span>
+      </a>
+
       <a href="/admin/settings" class="<%= adminSection === 'settings' ? 'is-active' : '' %>">
         <span>Site settings</span>
       </a>
@@ -89,6 +91,7 @@
       <div class="admin-topbar-right">
         <span class="admin-user">Signed in as <strong><%= admin ? admin.displayName : '' %></strong></span>
         <form action="/admin/logout" method="post" class="admin-logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
           <button type="submit">Sign out</button>
         </form>
       </div>

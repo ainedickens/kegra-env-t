@@ -213,6 +213,26 @@
     </div>
   </section>
 
+  <section class="admin-settings-section">
+    <header class="admin-settings-head">
+      <h2>Database backup</h2>
+      <p>Download a snapshot of every table. Store it somewhere safe before making big changes.</p>
+    </header>
+    <div class="admin-backup-actions">
+      <a href="/admin/backup/sqlite" class="admin-btn admin-btn--primary">
+        Download SQLite file
+      </a>
+      <a href="/admin/backup/json" class="admin-btn admin-btn--ghost">
+        Download JSON export
+      </a>
+    </div>
+    <p class="admin-backup-note">
+      The SQLite file is the live database — you can restore it by replacing the file at
+      <code>/app/data/terra-verde.sqlite</code> (production) or <code>data/terra-verde.sqlite</code> (local).
+      The JSON export is human-readable and useful for spreadsheets or migration.
+    </p>
+  </section>
+
   <div class="admin-settings-actions">
     <button type="submit" class="admin-btn admin-btn--primary">Save settings</button>
     <a href="/" target="_blank" rel="noopener" class="admin-btn admin-btn--ghost">Preview public site ↗</a>
