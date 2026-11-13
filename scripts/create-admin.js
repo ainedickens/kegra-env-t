@@ -2,17 +2,20 @@
 
 require('dotenv').config();
 
-const path = require('path');
 const readline = require('readline');
 const bcrypt = require('bcryptjs');
 
 const db = require('../db/database');
 
 async function main() {
+  console.log('\n  Initialising database...');
+  await db.initDatabase();
+  console.log('  Database ready.\n');
+
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   const ask = (q) => new Promise((resolve) => rl.question(q, resolve));
 
-  console.log('\n  Create a new admin user for Terra Verde\n');
+  console.log('  Create a new admin user for KEGRA\n');
 
   const username = (await ask('Username (3+ chars): ')).trim().toLowerCase();
   if (username.length < 3) {
@@ -20,7 +23,7 @@ async function main() {
     rl.close();
     process.exit(1);
   }
-  if (db.getAdminByUsername(username)) {
+  if (await db.getAdminByUsername(username)) {
     console.error('\n  ✗ Username "' + username + '" is already taken.\n');
     rl.close();
     process.exit(1);
@@ -32,7 +35,7 @@ async function main() {
     rl.close();
     process.exit(1);
   }
-  if (email && db.getAdminByEmail(email)) {
+  if (email && await db.getAdminByEmail(email)) {
     console.error('\n  ✗ That email is already in use.\n');
     rl.close();
     process.exit(1);
@@ -57,13 +60,13 @@ async function main() {
   const hash = bcrypt.hashSync(password, 12);
 
   try {
-    db.createAdmin({
+    await db.createAdmin({
       username,
       email: email || null,
       passwordHash: hash,
-      displayName: displayName || username
+      displayName: displayName || username,
     });
-    db.recordAudit({
+    await db.recordAudit({
       adminId: null,
       adminUsername: username,
       action: 'admin_created',
@@ -71,7 +74,7 @@ async function main() {
       targetId: null,
       metadata: { via: 'cli' },
       ip: 'cli',
-      userAgent: 'scripts/create-admin.js'
+      userAgent: 'scripts/create-admin.js',
     });
     console.log('\n  ✓ Admin user created: ' + username + (email ? ' <' + email + '>' : '') + '\n');
   } catch (err) {

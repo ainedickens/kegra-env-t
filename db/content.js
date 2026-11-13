@@ -15,11 +15,16 @@ function slugify(str) {
     .slice(0, 80);
 }
 
-function ensureUniqueSlug(table, base, excludeId) {
-  const stmt = db.prepare(`SELECT 1 FROM ${table} WHERE slug = ? ${excludeId ? 'AND id != ?' : ''}`);
+async function ensureUniqueSlug(table, base, excludeId) {
+  const stmt = excludeId
+    ? { sql: `SELECT 1 FROM ${table} WHERE slug = ? AND id != ?`, args: [base, excludeId] }
+    : { sql: `SELECT 1 FROM ${table} WHERE slug = ?`, args: [base] };
+
   let slug = base || 'item';
   let n = 2;
-  while (excludeId ? stmt.get(slug, excludeId) : stmt.get(slug)) {
+  while (true) {
+    const check = await db.execute({ sql: stmt.sql, args: [slug].concat(stmt.args.slice(1)) });
+    if (!check.rows.length) break;
     slug = base + '-' + n;
     n++;
     if (n > 1000) { slug = base + '-' + Date.now(); break; }
@@ -29,7 +34,6 @@ function ensureUniqueSlug(table, base, excludeId) {
 
 /* ============================================================
    ENTITY CONFIGURATIONS
-   Each entry defines table, labels, and field schema.
    ============================================================ */
 const ENTITY_CONFIGS = {
 
@@ -40,7 +44,10 @@ const ENTITY_CONFIGS = {
     icon: 'project',
     primaryField: 'title',
     subtitleField: 'location',
-        fields: [
+    slugField: 'slug',
+    slugSourceField: 'title',
+    publicPath: '/projects/',
+    fields: [
       { key: 'title', label: 'Title', type: 'text', required: true, max: 120 },
       { key: 'slug', label: 'URL slug', type: 'text', max: 80, placeholder: 'Leave blank to auto-generate from title' },
       { key: 'category', label: 'Category', type: 'select', required: true, options: [
@@ -61,10 +68,7 @@ const ENTITY_CONFIGS = {
       { key: 'progress_label', label: 'Progress label', type: 'text', max: 40, placeholder: 'e.g. Trees planted' },
       { key: 'ends_label', label: 'Timing label', type: 'text', max: 40, placeholder: 'e.g. Ends Dec 2026' },
       { key: 'published', label: 'Published', type: 'checkbox' }
-    ],
-    slugField: 'slug',
-    slugSourceField: 'title',
-    publicPath: '/projects/'
+    ]
   },
 
   team: {
@@ -153,21 +157,8 @@ function listSlugs() {
 }
 
 /* ============================================================
-   CRUD
+   FIELD COERCION
    ============================================================ */
-function listItems(slug, { publishedOnly } = {}) {
-  const cfg = getConfig(slug);
-  if (!cfg) return [];
-  const where = publishedOnly ? 'WHERE published = 1' : '';
-  return db.prepare(`SELECT * FROM ${cfg.table} ${where} ORDER BY ordering ASC, id ASC`).all();
-}
-
-function getItem(slug, id) {
-  const cfg = getConfig(slug);
-  if (!cfg) return null;
-  return db.prepare(`SELECT * FROM ${cfg.table} WHERE id = ?`).get(id);
-}
-
 function coerceFieldValue(field, rawValue) {
   if (field.type === 'checkbox') return rawValue ? 1 : 0;
   if (field.type === 'number') {
@@ -181,114 +172,173 @@ function coerceFieldValue(field, rawValue) {
   return s.slice(0, field.max || 4000);
 }
 
-function createItem(slug, data) {
+/* ============================================================
+   CRUD
+   ============================================================ */
+async function listItems(slug, { publishedOnly } = {}) {
+  const cfg = getConfig(slug);
+  if (!cfg) return [];
+  const where = publishedOnly ? 'WHERE published = 1' : '';
+  const r = await db.execute(`SELECT * FROM ${cfg.table} ${where} ORDER BY ordering ASC, id ASC`);
+  return r.rows;
+}
+
+async function getItem(slug, id) {
+  const cfg = getConfig(slug);
+  if (!cfg) return null;
+  const r = await db.execute({ sql: `SELECT * FROM ${cfg.table} WHERE id = ?`, args: [id] });
+  return r.rows[0];
+}
+
+async function createItem(slug, data) {
   const cfg = getConfig(slug);
   if (!cfg) return null;
 
-  /* Auto-generate slug if the entity supports it */
   if (cfg.slugField) {
     const rawSlug = data[cfg.slugField];
     const base = slugify(rawSlug) || slugify(data[cfg.slugSourceField]) || 'item';
-    data[cfg.slugField] = ensureUniqueSlug(cfg.table, base, null);
+    data[cfg.slugField] = await ensureUniqueSlug(cfg.table, base, null);
   }
 
-  const maxOrder = db.prepare(`SELECT COALESCE(MAX(ordering), 0) AS m FROM ${cfg.table}`).get().m;
+  const maxRes = await db.execute(`SELECT COALESCE(MAX(ordering), 0) AS m FROM ${cfg.table}`);
+  const maxOrder = maxRes.rows[0].m;
+
   const columns = [];
   const placeholders = [];
-  const params = {};
+  const args = [];
   cfg.fields.forEach(f => {
     columns.push(f.key);
-    placeholders.push('@' + f.key);
-    params[f.key] = coerceFieldValue(f, data[f.key]);
+    placeholders.push('?');
+    args.push(coerceFieldValue(f, data[f.key]));
   });
   columns.push('ordering');
-  placeholders.push('@ordering');
-  params.ordering = maxOrder + 1;
-  const stmt = db.prepare(`INSERT INTO ${cfg.table} (${columns.join(', ')}) VALUES (${placeholders.join(', ')})`);
-  return stmt.run(params).lastInsertRowid;
+  placeholders.push('?');
+  args.push(maxOrder + 1);
+
+  const r = await db.execute({
+    sql: `INSERT INTO ${cfg.table} (${columns.join(', ')}) VALUES (${placeholders.join(', ')})`,
+    args,
+  });
+  return r.lastInsertRowid;
 }
 
-function updateItem(slug, id, data) {
+async function updateItem(slug, id, data) {
   const cfg = getConfig(slug);
   if (!cfg) return false;
 
   if (cfg.slugField) {
     const rawSlug = data[cfg.slugField];
     const base = slugify(rawSlug) || slugify(data[cfg.slugSourceField]) || 'item';
-    data[cfg.slugField] = ensureUniqueSlug(cfg.table, base, id);
+    data[cfg.slugField] = await ensureUniqueSlug(cfg.table, base, id);
   }
+
   const sets = [];
-  const params = { id };
+  const args = [];
   cfg.fields.forEach(f => {
-    sets.push(`${f.key} = @${f.key}`);
-    params[f.key] = coerceFieldValue(f, data[f.key]);
+    sets.push(`${f.key} = ?`);
+    args.push(coerceFieldValue(f, data[f.key]));
   });
   sets.push("updated_at = datetime('now')");
-  return db.prepare(`UPDATE ${cfg.table} SET ${sets.join(', ')} WHERE id = @id`).run(params).changes > 0;
+  args.push(id);
+
+  const r = await db.execute({
+    sql: `UPDATE ${cfg.table} SET ${sets.join(', ')} WHERE id = ?`,
+    args,
+  });
+  return r.rowsAffected > 0;
 }
 
-function deleteItem(slug, id) {
+async function deleteItem(slug, id) {
   const cfg = getConfig(slug);
   if (!cfg) return false;
-  return db.prepare(`DELETE FROM ${cfg.table} WHERE id = ?`).run(id).changes > 0;
+  const r = await db.execute({ sql: `DELETE FROM ${cfg.table} WHERE id = ?`, args: [id] });
+  return r.rowsAffected > 0;
 }
 
-function moveItem(slug, id, direction) {
+async function moveItem(slug, id, direction) {
   const cfg = getConfig(slug);
   if (!cfg || (direction !== 'up' && direction !== 'down')) return false;
-  const item = getItem(slug, id);
+
+  const item = await getItem(slug, id);
   if (!item) return false;
+
   const op = direction === 'up' ? '<' : '>';
   const order = direction === 'up' ? 'DESC' : 'ASC';
-  const neighbor = db.prepare(`
-    SELECT id, ordering FROM ${cfg.table}
-    WHERE ordering ${op} ? ORDER BY ordering ${order} LIMIT 1
-  `).get(item.ordering);
-  if (!neighbor) return false;
-  const tx = db.transaction(() => {
-    db.prepare(`UPDATE ${cfg.table} SET ordering = ? WHERE id = ?`).run(neighbor.ordering, item.id);
-    db.prepare(`UPDATE ${cfg.table} SET ordering = ? WHERE id = ?`).run(item.ordering, neighbor.id);
+  const neighborRes = await db.execute({
+    sql: `SELECT id, ordering FROM ${cfg.table} WHERE ordering ${op} ? ORDER BY ordering ${order} LIMIT 1`,
+    args: [item.ordering],
   });
-  tx();
+  const neighbor = neighborRes.rows[0];
+  if (!neighbor) return false;
+
+  await db.batch([
+    { sql: `UPDATE ${cfg.table} SET ordering = ? WHERE id = ?`, args: [neighbor.ordering, item.id] },
+    { sql: `UPDATE ${cfg.table} SET ordering = ? WHERE id = ?`, args: [item.ordering, neighbor.id] },
+  ]);
   return true;
 }
 
-function togglePublished(slug, id) {
+async function togglePublished(slug, id) {
   const cfg = getConfig(slug);
   if (!cfg) return false;
-  return db.prepare(`UPDATE ${cfg.table} SET published = 1 - published WHERE id = ?`).run(id).changes > 0;
+  const r = await db.execute({
+    sql: `UPDATE ${cfg.table} SET published = 1 - published WHERE id = ?`,
+    args: [id],
+  });
+  return r.rowsAffected > 0;
 }
 
 /* ============================================================
    PUBLIC HELPERS
    ============================================================ */
-function getPublished(slug) {
+async function getPublished(slug) {
   return listItems(slug, { publishedOnly: true });
 }
 
-function getProjectCounts() {
-  const rows = db.prepare(`SELECT category, COUNT(*) AS n FROM projects WHERE published = 1 GROUP BY category`).all();
+async function getProjectCounts() {
+  const r = await db.execute(
+    'SELECT category, COUNT(*) AS n FROM projects WHERE published = 1 GROUP BY category'
+  );
   const counts = { all: 0, forests: 0, wetlands: 0, drylands: 0, wildlife: 0 };
-  rows.forEach(r => { counts[r.category] = r.n; counts.all += r.n; });
+  r.rows.forEach(row => {
+    counts[row.category] = row.n;
+    counts.all += row.n;
+  });
   return counts;
 }
 
-function getProjectBySlug(slug) {
-  return db.prepare('SELECT * FROM projects WHERE slug = ? AND published = 1').get(slug);
+async function getProjectBySlug(slug) {
+  const r = await db.execute({
+    sql: 'SELECT * FROM projects WHERE slug = ? AND published = 1',
+    args: [slug],
+  });
+  return r.rows[0];
 }
 
-function getRelatedProjects(category, excludeId, limit) {
-  return db.prepare(`
-    SELECT * FROM projects
-    WHERE category = ? AND id != ? AND published = 1
-    ORDER BY ordering ASC, id ASC LIMIT ?
-  `).all(category, excludeId, limit || 3);
+async function getRelatedProjects(category, excludeId, limit) {
+  const r = await db.execute({
+    sql: `SELECT * FROM projects
+          WHERE category = ? AND id != ? AND published = 1
+          ORDER BY ordering ASC, id ASC LIMIT ?`,
+    args: [category, excludeId, limit || 3],
+  });
+  return r.rows;
 }
 
 module.exports = {
-  ENTITY_CONFIGS, getConfig, listSlugs,
-  listItems, getItem, createItem, updateItem, deleteItem, moveItem, togglePublished,
-  getPublished, getProjectCounts,
-  getProjectBySlug, getRelatedProjects,
-  slugify
+  ENTITY_CONFIGS,
+  getConfig,
+  listSlugs,
+  listItems,
+  getItem,
+  createItem,
+  updateItem,
+  deleteItem,
+  moveItem,
+  togglePublished,
+  getPublished,
+  getProjectCounts,
+  getProjectBySlug,
+  getRelatedProjects,
+  slugify,
 };

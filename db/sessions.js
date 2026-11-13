@@ -4,7 +4,8 @@ const { Store } = require('express-session');
 const { db } = require('./database');
 
 /**
- * A tiny SQLite-backed session store for express-session.
+ * SQLite-backed session store for express-session.
+ * Works with any @libsql/client backend: local file, Turso, or Railway volume.
  * Keeps sessions alive across server restarts.
  */
 class SQLiteStore extends Store {
@@ -22,59 +23,59 @@ class SQLiteStore extends Store {
   }
 
   get(sid, callback) {
-    try {
-      const row = db
-        .prepare('SELECT session FROM admin_sessions WHERE sid = ? AND expires_at > ?')
-        .get(sid, Date.now());
-      if (!row) return callback(null, null);
-      return callback(null, JSON.parse(row.session));
-    } catch (err) {
+    db.execute({
+      sql: 'SELECT session FROM admin_sessions WHERE sid = ? AND expires_at > ?',
+      args: [sid, Date.now()],
+    }).then(function (r) {
+      if (!r.rows.length) return callback(null, null);
+      try {
+        return callback(null, JSON.parse(r.rows[0].session));
+      } catch (err) {
+        return callback(err);
+      }
+    }).catch(function (err) {
       return callback(err);
-    }
+    });
   }
 
   set(sid, session, callback) {
-    try {
-      const expiresAt = this._expiresFromSession(session);
-      db.prepare(`
-        INSERT INTO admin_sessions (sid, session, expires_at)
-        VALUES (?, ?, ?)
-        ON CONFLICT(sid) DO UPDATE SET
-          session = excluded.session,
-          expires_at = excluded.expires_at
-      `).run(sid, JSON.stringify(session), expiresAt);
-      return callback(null);
-    } catch (err) {
-      return callback(err);
-    }
+    const expiresAt = this._expiresFromSession(session);
+    db.execute({
+      sql: `INSERT INTO admin_sessions (sid, session, expires_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT(sid) DO UPDATE SET
+              session = excluded.session,
+              expires_at = excluded.expires_at`,
+      args: [sid, JSON.stringify(session), expiresAt],
+    }).then(function () { callback(null); })
+      .catch(function (err) { callback(err); });
   }
 
   touch(sid, session, callback) {
-    try {
-      const expiresAt = this._expiresFromSession(session);
-      db.prepare('UPDATE admin_sessions SET expires_at = ? WHERE sid = ?').run(expiresAt, sid);
-      return callback(null);
-    } catch (err) {
-      return callback(err);
-    }
+    const expiresAt = this._expiresFromSession(session);
+    db.execute({
+      sql: 'UPDATE admin_sessions SET expires_at = ? WHERE sid = ?',
+      args: [expiresAt, sid],
+    }).then(function () { callback(null); })
+      .catch(function (err) { callback(err); });
   }
 
   destroy(sid, callback) {
-    try {
-      db.prepare('DELETE FROM admin_sessions WHERE sid = ?').run(sid);
-      return callback(null);
-    } catch (err) {
-      return callback(err);
-    }
+    db.execute({
+      sql: 'DELETE FROM admin_sessions WHERE sid = ?',
+      args: [sid],
+    }).then(function () { callback(null); })
+      .catch(function (err) { callback(err); });
   }
 
   /* Called on server start and periodically to purge expired sessions. */
   cleanup() {
-    try {
-      db.prepare('DELETE FROM admin_sessions WHERE expires_at <= ?').run(Date.now());
-    } catch (err) {
+    db.execute({
+      sql: 'DELETE FROM admin_sessions WHERE expires_at <= ?',
+      args: [Date.now()],
+    }).catch(function (err) {
       console.error('Session cleanup failed:', err);
-    }
+    });
   }
 }
 
