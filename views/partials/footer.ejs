@@ -89,6 +89,10 @@
               <button class="btn btn-primary" type="submit">Subscribe</button>
             </div>
             <p class="form-note" id="formNote" role="status" aria-live="polite"><%= newsletterNotice || '' %></p>
+            <div class="cta-actions reveal" data-delay="1">
+              <a class="btn btn-primary" href="/contact">Contact us</a>
+              <a class="btn btn-primary" href="/get-involved">Volunteer</a>
+            </div>
           </form>
         </div>
 
@@ -156,29 +160,19 @@
             <li><a href="/get-involved">Careers</a></li>
           </ul>
         </div>
-
+      </div>
+    </div>
+    <div class="footer-bottom-row">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <%= currentYear %> <%= settings['brand.name'] %>. All rights reserved. Developer: AINE DICKENS</p>
+        <p><a href="/admin">ADMIN</a></p>
+        <button type="button" class="footer-back-top" id="footerBackTop" aria-label="Back to top">
+          Back to top
+          <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </button>
       </div>
     </div>
   </div>
-
-  <!-- ============================================================
-       BOTTOM — deeper band with copyright + back to top
-       ============================================================ -->
-  <div class="footer-bottom-band">
-    <div class="container">
-      <p>&copy; <%= currentYear %> <%= settings['brand.name'] %>. All rights reserved. Developer: AINE DICKENS</p>
-      <ul>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/terms">Terms</a></li>
-        <li><a href="#">Photo credits</a></li>
-      </ul>
-      <button type="button" class="footer-back-top" id="footerBackTop" aria-label="Back to top">
-        Back to top
-        <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-      </button>
-    </div>
-  </div>
-
 </footer>
 
 <!-- Existing floating back-to-top button (kept) -->

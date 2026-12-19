@@ -39,7 +39,13 @@
 
 <main id="main">
 
-<section class="page-hero" id="top" data-watermark="<%= settings['brand.name'] %>">
+<section class="page-hero page-hero--projects" id="top" data-watermark="<%= settings['brand.name'] %>">
+<%
+  var _projects = (typeof projects !== 'undefined' && projects) ? projects : [];
+  var _total = _projects.length;
+  var _ongoing = _projects.filter(function(p) { return p.status === 'ongoing' || p.status === 'active'; }).length;
+  var _completed = _projects.filter(function(p) { return p.status === 'completed'; }).length;
+%>
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -53,6 +59,20 @@
       slope stabilisation along the Fort Portal road to the 42 wetlands rehabilitated
       across Western Uganda.
     </p>
+    <div class="hero-ledger" aria-label="Project statistics">
+      <div class="hero-ledger-item">
+        <span class="hero-ledger-num"><%= _total %></span>
+        <span class="hero-ledger-label">Projects</span>
+      </div>
+      <div class="hero-ledger-item">
+        <span class="hero-ledger-num"><%= _ongoing %></span>
+        <span class="hero-ledger-label">Ongoing</span>
+      </div>
+      <div class="hero-ledger-item">
+        <span class="hero-ledger-num"><%= _completed %></span>
+        <span class="hero-ledger-label">Completed</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -236,22 +256,6 @@
           <span><strong>42</strong> wetlands conserved</span>
         </div>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="section cta-band" id="get-involved">
-  <div class="container">
-    <div class="cta-inner">
-      <div class="reveal">
-        <p class="eyebrow">Get involved</p>
-        <h2>Pick a project. Help it cross the finish line.</h2>
-        <p>Every assignment moves further with funders, volunteers, and partners who share the vision.</p>
-      </div>
-      <div class="cta-actions reveal" data-delay="1">
-        <a class="btn btn-primary" href="/get-involved">Donate</a>
-        <a class="btn btn-ghost" href="/get-involved">Volunteer</a>
-      </div>
     </div>
   </div>
 </section>

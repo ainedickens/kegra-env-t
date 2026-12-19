@@ -5,6 +5,13 @@
 
 <section class="hero" id="top">
 <div class="hero-bg" aria-hidden="true">
+  <div class="hero-slides">
+    <img class="hero-slide is-active" src="/images/kegra/slide-savannah.jpg" alt="" fetchpriority="high">
+    <img class="hero-slide" src="/images/kegra/SLIDE2.jpg" alt="" loading="lazy">
+    <img class="hero-slide" src="/images/kegra/slide-planting.jpg" alt="" loading="lazy">
+    <img class="hero-slide" src="/images/kegra/SLIDE4.jpg" alt="" loading="lazy">
+    <img class="hero-slide" src="/images/kegra/logo.png" alt="" loading="lazy">
+  </div>
   <svg class="hero-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
     <defs>
       <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -159,7 +166,9 @@
   </svg>
 </div>
 
-<section class="section impact-band">
+<section class="section impact-band impact-band--photo"
+         style="--band-photo:url('/images/kegra/SLIDE3c.jpg')">
+
   <div class="container">
     <div class="section-head section-head--center reveal" style="position:relative;">
       <p class="eyebrow">Our impact</p>
@@ -175,7 +184,7 @@
   </div>
 </section>
 
-<section class="section section--cream" id="ecosystems">
+<section class="section section--cream section--logo-bg" id="ecosystems"></section>
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">Explore</p>
@@ -352,42 +361,31 @@
         </div>
       </article>
     </div>
-    <div class="section-foot reveal">
+        <div class="section-foot reveal">
       <a class="btn btn-dark" href="/projects">See all projects</a>
     </div>
   </div>
 </section>
 
-<section class="section quote-section">
+<section class="section section--cream home-field-media" id="field-media">
   <div class="container">
-    <% if (testimonial) { %>
-  <figure class="quote reveal">
-    <span class="mark" aria-hidden="true">&ldquo;</span>
-    <blockquote><%= testimonial.quote %></blockquote>
-    <figcaption>
-      <span class="avatar" aria-hidden="true"><%= testimonial.author_initials || 'PN' %></span>
-      <span>
-        <%= testimonial.author_name %>
-        <% if (testimonial.author_role) { %><span class="role"><%= testimonial.author_role %></span><% } %>
-      </span>
-    </figcaption>
-  </figure>
-<% } %>
-  </div>
-</section>
-
-<section class="section cta-band" id="get-involved">
-  <div class="container">
-    <div class="cta-inner">
+    <div class="two-col-side">
       <div class="reveal">
-        <p class="eyebrow eyebrow--badge">Get involved</p>
-        <h2>Every tree starts with someone deciding to plant it.</h2>
-        <p>Placeholder — a short closing invitation to volunteer, donate, or partner with the client.</p>
+        <p class="eyebrow eyebrow--badge">From the field</p>
+        <h2 class="heading-underline">Restoration, week by week.</h2>
+        <p>Four frames from the landscapes we work in — planting, tending, protecting, and watching the green return.</p>
       </div>
-      <div class="cta-actions reveal" data-delay="1">
-        <a class="btn btn-primary" href="/get-involved">Donate</a>
-        <a class="btn btn-ghost" href="/get-involved">Volunteer</a>
-      </div>
+      <aside class="side-media side-media--slideshow side-media--sticky reveal" data-delay="1">
+        <div class="side-media-inner">
+          <div class="side-media-slides">
+            <img class="side-slide is-active" src="/images/kegra/slide-planting.jpg" alt="Hands planting a sapling">
+            <img class="side-slide" src="/images/kegra/slide-farmers.jpg" alt="Farmers tending crops under a tree" loading="lazy">
+            <img class="side-slide" src="/images/kegra/slide-forest.jpg" alt="Forest canopy in Bwindi" loading="lazy">
+            <img class="side-slide" src="/images/kegra/slide-savannah.jpg" alt="Uganda savannah with distant hills" loading="lazy">
+          </div>
+        </div>
+        <p class="side-media-caption">Field notes · Western Uganda</p>
+      </aside>
     </div>
   </div>
 </section>

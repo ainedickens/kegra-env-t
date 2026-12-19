@@ -6,23 +6,73 @@
 
 <main id="main">
 
-<section class="page-hero" id="top" data-watermark="<%= settings['brand.name'] %>">
+<section class="page-hero page-hero--get-involved" id="top" data-watermark="<%= settings['brand.name'] %>">
   <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <span class="current" aria-current="page">Get involved</span>
-    </nav>
-    <p class="eyebrow" style="margin-top:1rem;">Get involved</p>
-    <h1>Three ways to help. All of them matter.</h1>
-    <p class="lede">
-      Placeholder introduction — a short paragraph inviting visitors to give, volunteer, or partner,
-      and explaining why each path strengthens the work. Replace with real copy.
-    </p>
+    <div class="hero-copy">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="current" aria-current="page">Get involved</span>
+      </nav>
+      <p class="eyebrow" style="margin-top:1rem;">Get involved</p>
+      <h1>Three ways to help. All of them matter.</h1>
+      <p class="lede">
+        Placeholder introduction — a short paragraph inviting visitors to give, volunteer, or partner,
+        and explaining why each path strengthens the work. Replace with real copy.
+      </p>
+    </div>
+
+    <aside class="hero-action-card" aria-label="Ways to get involved">
+      <p class="hero-action-label">Choose how you help</p>
+      <ul class="hero-action-list">
+        <li>
+          <a class="hero-action-link" href="#donate">
+            <span class="hero-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+            <span class="hero-action-text">
+              <strong>Donate</strong>
+              <small>Fund seedlings and training</small>
+            </span>
+            <span class="hero-action-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="hero-action-link" href="#volunteer">
+            <span class="hero-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11v6"/><path d="M19 14h6"/></svg>
+            </span>
+            <span class="hero-action-text">
+              <strong>Volunteer</strong>
+              <small>Give your time in the field</small>
+            </span>
+            <span class="hero-action-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="hero-action-link" href="#partner">
+            <span class="hero-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </span>
+            <span class="hero-action-text">
+              <strong>Partner</strong>
+              <small>Collaborate on a programme</small>
+            </span>
+            <span class="hero-action-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </aside>
   </div>
 </section>
 
-<section class="page-hero" id="top" data-watermark="<%= settings['brand.name'] %>">
+<section >
   <div class="container">
     <div class="section-head section-head--center reveal">
       <p class="eyebrow">Choose your path</p>
@@ -132,7 +182,7 @@
         </ul>
 
         <p style="font-size:.88rem;color:var(--ink-soft);margin-top:1.5rem;">
-          All gifts are in USD. Placeholder — registration and tax-deductible details go here.
+          All gifts. Placeholder — registration and tax-deductible details go here.
         </p>
       </div>
 
@@ -146,6 +196,26 @@
             <input type="radio" name="donation-freq" value="monthly">
             <span class="freq-label">Monthly</span>
           </label>
+          <label class="freq-option">
+            <input type="radio" name="donation-freq" value="annual">
+            <span class="freq-label">Annual</span>
+          </label>
+        </div>
+
+        <div class="currency-row">
+          <label for="donateCurrency" class="currency-label">Currency</label>
+          <div class="select-wrap select-wrap--compact">
+            <select id="donateCurrency" name="donate-currency">
+              <option value="USD" selected>USD — US Dollar ($)</option>
+              <option value="UGX">UGX — Ugandan Shilling</option>
+              <option value="EUR">EUR — Euro (€)</option>
+              <option value="GBP">GBP — British Pound (£)</option>
+              <option value="KES">KES — Kenyan Shilling</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </div>
         </div>
 
         <fieldset class="amount-fieldset">
@@ -425,23 +495,7 @@
       </div>
     </details>
   <% }); %>
-</div>
-  </div>
-</section>
-
-<section class="section cta-band" id="cta">
-  <div class="container">
-    <div class="cta-inner">
-      <div class="reveal">
-        <p class="eyebrow">You're here — that's the first step</p>
-        <h2>Whichever way you choose, it starts today.</h2>
-        <p>Placeholder — a short closing line.</p>
-      </div>
-      <div class="cta-actions reveal" data-delay="1">
-        <a class="btn btn-primary" href="#donate">Donate</a>
-        <a class="btn btn-ghost" href="#volunteer">Volunteer</a>
-      </div>
-    </div>
+ </div>
   </div>
 </section>
 

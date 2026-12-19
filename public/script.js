@@ -1,9 +1,3 @@
-/* ============================================================
-   TERRA VERDE — SITE BEHAVIOUR
-   Loaded with `defer`. Every handler is guarded by an element
-   existence check, so it's safe on every page.
-   ============================================================ */
-
 (function () {
   'use strict';
 
@@ -258,43 +252,131 @@
     });
   }
 
-  /* ---------- Donation widget ---------- */
-  var donateAmountRadios = document.querySelectorAll('input[name="donation-amount"]');
-  var donateFreqRadios   = document.querySelectorAll('input[name="donation-freq"]');
-  var customAmountInput  = document.getElementById('customAmount');
-  var impactPreviewEl    = document.getElementById('impactPreview');
-  var donateBtnText      = document.querySelector('.donate-btn-text');
-  var donateBtn          = document.getElementById('donateBtn');
+  /* ---------- Donation widget (multi-currency + annual) ---------- */
+  (function () {
+    var donateAmountRadios = document.querySelectorAll('input[name="donation-amount"]');
+    var donateFreqRadios   = document.querySelectorAll('input[name="donation-freq"]');
+    var customAmountInput  = document.getElementById('customAmount');
+    var impactPreviewEl    = document.getElementById('impactPreview');
+    var donateBtnText      = document.querySelector('.donate-btn-text');
+    var donateBtn          = document.getElementById('donateBtn');
+    var currencySelect     = document.getElementById('donateCurrency');
 
-  if (impactPreviewEl && (donateAmountRadios.length || customAmountInput)) {
-    var updateImpact = function () {
-      var selected = document.querySelector('input[name="donation-amount"]:checked');
-      var amount = 0;
-      if (customAmountInput && customAmountInput.value) {
-        amount = parseFloat(customAmountInput.value) || 0;
-      } else if (selected) {
-        amount = parseFloat(selected.value) || 0;
+    if (!impactPreviewEl || (!donateAmountRadios.length && !customAmountInput)) return;
+
+    /* Approximate exchange rates (1 USD = X). Update here when rates drift. */
+    var RATES = { USD: 1, UGX: 3700, EUR: 0.92, GBP: 0.79, KES: 129 };
+    var SYMBOLS = { USD: '$', UGX: 'UGX ', EUR: '€', GBP: '£', KES: 'KES ' };
+    var TREES_PER_USD = 3;
+    var previousCurrency = 'USD';
+
+    function getCurrency() {
+      return currencySelect ? currencySelect.value : 'USD';
+    }
+    function toUSD(amount, currency) {
+      return amount / (RATES[currency] || 1);
+    }
+    function fromUSD(amountUSD, currency) {
+      return amountUSD * (RATES[currency] || 1);
+    }
+
+    /* Compact format for the small preset cards — keeps them narrow */
+    function formatCompact(amount, currency) {
+      var rounded = Math.round(amount);
+      if (currency === 'UGX' || currency === 'KES') {
+        if (rounded >= 1000000) return (rounded / 1000000).toFixed(2).replace(/\.?0+$/, '') + 'M';
+        if (rounded >= 100000) return Math.round(rounded / 1000) + 'k';
+        if (rounded >= 1000) return (rounded / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
       }
+      if (currency === 'USD') return '$' + rounded.toLocaleString('en-US');
+      if (currency === 'EUR') return '€' + rounded.toLocaleString('en-US');
+      if (currency === 'GBP') return '£' + rounded.toLocaleString('en-US');
+      return rounded.toLocaleString('en-US');
+    }
+
+    /* Full format for the impact preview and button */
+    function formatFull(amount, currency) {
+      var symbol = SYMBOLS[currency] || (currency + ' ');
+      var rounded = Math.round(amount);
+      return symbol + rounded.toLocaleString('en-US');
+    }
+
+    /* Update preset card labels + custom prefix when currency changes */
+    function refreshPresets() {
+      var currency = getCurrency();
+      donateAmountRadios.forEach(function (radio) {
+        /* Store the canonical USD value once, on first run */
+        if (!radio.dataset.usd) {
+          radio.dataset.usd = radio.value;
+        }
+        var usdVal = parseFloat(radio.dataset.usd) || 0;
+        var newVal = Math.round(fromUSD(usdVal, currency));
+        radio.value = newVal;
+        var card = radio.closest('.amount-card');
+        if (card) {
+          var valueEl = card.querySelector('.amount-value');
+          if (valueEl) valueEl.textContent = formatCompact(newVal, currency);
+          /* Tree count text stays the same — it is currency-independent */
+        }
+      });
+      var prefixEl = document.querySelector('.custom-prefix');
+      if (prefixEl) prefixEl.textContent = SYMBOLS[currency] || currency;
+    }
+
+    function getAmountUSD() {
+      var currency = getCurrency();
+      if (customAmountInput && customAmountInput.value) {
+        return toUSD(parseFloat(customAmountInput.value) || 0, currency);
+      }
+      var selected = document.querySelector('input[name="donation-amount"]:checked');
+      if (selected) {
+        return parseFloat(selected.dataset.usd || selected.value) || 0;
+      }
+      return 0;
+    }
+
+    function getAmountDisplay() {
+      if (customAmountInput && customAmountInput.value) {
+        return parseFloat(customAmountInput.value) || 0;
+      }
+      var selected = document.querySelector('input[name="donation-amount"]:checked');
+      if (selected) return parseFloat(selected.value) || 0;
+      return 0;
+    }
+
+    function updateImpact() {
+      var currency = getCurrency();
       var freqEl = document.querySelector('input[name="donation-freq"]:checked');
       var freq = freqEl ? freqEl.value : 'once';
-      var trees = Math.round(amount * 3);
-      var freqPhrase = freq === 'monthly' ? 'every month' : 'as a one-time gift';
 
-      if (amount <= 0) {
+      var amountUSD = getAmountUSD();
+      var displayAmount = getAmountDisplay();
+
+      if (amountUSD <= 0) {
         impactPreviewEl.innerHTML = 'Choose an amount to see your impact.';
         if (donateBtnText) donateBtnText.textContent = 'Donate now';
-      } else {
-        impactPreviewEl.innerHTML =
-          'Your <strong>$' + amount + '</strong> ' + freqPhrase +
-          ' will plant approximately <strong>' + trees.toLocaleString('en-US') +
-          ' native trees</strong>.';
-        if (donateBtnText) {
-          donateBtnText.textContent = freq === 'monthly'
-            ? 'Give $' + amount + ' monthly'
-            : 'Donate $' + amount;
-        }
+        return;
       }
-    };
+
+      var trees = Math.round(amountUSD * TREES_PER_USD);
+      var freqPhrase;
+      if (freq === 'monthly') freqPhrase = 'every month';
+      else if (freq === 'annual') freqPhrase = 'every year';
+      else freqPhrase = 'as a one-time gift';
+
+      var displayStr = formatFull(displayAmount, currency);
+
+      impactPreviewEl.innerHTML =
+        'Your <strong>' + displayStr + '</strong> ' + freqPhrase +
+        ' will plant approximately <strong>' + trees.toLocaleString('en-US') +
+        ' native trees</strong>.';
+
+      if (donateBtnText) {
+        if (freq === 'monthly') donateBtnText.textContent = 'Give ' + displayStr + ' monthly';
+        else if (freq === 'annual') donateBtnText.textContent = 'Give ' + displayStr + ' annually';
+        else donateBtnText.textContent = 'Donate ' + displayStr;
+      }
+    }
 
     donateAmountRadios.forEach(function (radio) {
       radio.addEventListener('change', function () {
@@ -316,15 +398,31 @@
       radio.addEventListener('change', updateImpact);
     });
 
-    if (donateBtn) {
-      donateBtn.addEventListener('click', function () {
-        impactPreviewEl.innerHTML =
-          '<strong>Placeholder</strong> — payment integration is coming in Phase 4. No charge will be made.';
+    if (currencySelect) {
+      currencySelect.addEventListener('change', function () {
+        var newCurrency = getCurrency();
+        /* If a custom amount is typed, convert it to the new currency */
+        if (customAmountInput && customAmountInput.value) {
+          var oldVal = parseFloat(customAmountInput.value) || 0;
+          var usdVal = toUSD(oldVal, previousCurrency);
+          customAmountInput.value = Math.round(fromUSD(usdVal, newCurrency));
+        }
+        previousCurrency = newCurrency;
+        refreshPresets();
+        updateImpact();
       });
     }
 
+    if (donateBtn) {
+      donateBtn.addEventListener('click', function () {
+        impactPreviewEl.innerHTML =
+          '<strong>Sorry</strong> — payment integration is coming soon. For now, kindly get in touch with our Offices.';
+      });
+    }
+
+    refreshPresets();
     updateImpact();
-  }
+  })();
 
   /* ---------- Contact quick-route pre-fill ---------- */
   var routeCards    = document.querySelectorAll('.route-card[data-route]');
@@ -406,6 +504,118 @@
       hero.addEventListener('mouseleave', function () {
         hero.style.setProperty('--mx', '-100px');
         hero.style.setProperty('--my', '-100px');
+      });
+    });
+  })();
+
+    /* ---------- Hero slideshow (additive, isolated) ---------- */
+  (function () {
+    var slides = Array.prototype.slice.call(
+      document.querySelectorAll('.hero-bg .hero-slide')
+    );
+    if (slides.length < 2) return;
+
+    var bg = slides[0].closest('.hero-bg');
+    if (!bg) return;
+
+    bg.classList.add('has-slides');
+
+    if (reduceMotion) return;
+
+    var current = 0;
+    var timer = null;
+    var delay = 3500;
+
+    function show(next) {
+      slides[current].classList.remove('is-active');
+      current = (next + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+    }
+
+    function start() {
+      if (timer !== null) return;
+      timer = window.setInterval(function () {
+        show(current + 1);
+      }, delay);
+    }
+
+    function stop() {
+      if (timer === null) return;
+      window.clearInterval(timer);
+      timer = null;
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    if (!document.hidden) start();
+  })();
+
+  /* ---------- Side-media slideshow (additive, isolated) ---------- */
+  (function () {
+    var slides = Array.prototype.slice.call(
+      document.querySelectorAll('.side-media--slideshow .side-slide')
+    );
+    if (slides.length < 2) return;
+    if (reduceMotion) return;
+
+    var current = 0;
+    var timer = null;
+    var delay = 5500;
+
+    function show(next) {
+      slides[current].classList.remove('is-active');
+      current = (next + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+    }
+    function start() {
+      if (timer !== null) return;
+      timer = window.setInterval(function () { show(current + 1); }, delay);
+    }
+    function stop() {
+      if (timer === null) return;
+      window.clearInterval(timer);
+      timer = null;
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+    if (!document.hidden) start();
+  })();
+
+  /* ---------- What We Do — index ↔ dial hover link ---------- */
+  (function () {
+    var indexItems = document.querySelectorAll('.hero-index li');
+    var nodes = document.querySelectorAll('.dial-node');
+    if (!indexItems.length || !nodes.length) return;
+
+    function setActive(pillar) {
+      indexItems.forEach(function (li, i) {
+        li.classList.toggle('is-active', String(i + 1) === pillar);
+      });
+      nodes.forEach(function (node) {
+        node.classList.toggle('is-active', node.getAttribute('data-pillar') === pillar);
+      });
+    }
+    function clearActive() {
+      indexItems.forEach(function (li) { li.classList.remove('is-active'); });
+      nodes.forEach(function (node) { node.classList.remove('is-active'); });
+    }
+
+    indexItems.forEach(function (li, i) {
+      li.addEventListener('mouseenter', function () { setActive(String(i + 1)); });
+      li.addEventListener('mouseleave', clearActive);
+    });
+
+    nodes.forEach(function (node) {
+      var pillar = node.getAttribute('data-pillar');
+      node.addEventListener('mouseenter', function () { setActive(pillar); });
+      node.addEventListener('mouseleave', clearActive);
+      node.addEventListener('click', function () {
+        var target = document.getElementById('pillars');
+        if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
       });
     });
   })();

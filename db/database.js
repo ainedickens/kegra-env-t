@@ -109,6 +109,7 @@ const SCHEMA_STATEMENTS = [
     role TEXT,
     bio TEXT,
     avatar_initials TEXT,
+    photo TEXT DEFAULT NULL,
     ordering INTEGER NOT NULL DEFAULT 0,
     published INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -196,6 +197,7 @@ const MIGRATION_STATEMENTS = [
   'ALTER TABLE projects ADD COLUMN slug TEXT',
   'ALTER TABLE projects ADD COLUMN long_description TEXT',
   'ALTER TABLE admin_users ADD COLUMN email TEXT',
+  'ALTER TABLE team_members ADD COLUMN photo TEXT',
 ];
 
 /* ============================================================

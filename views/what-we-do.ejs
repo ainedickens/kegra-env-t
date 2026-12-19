@@ -16,7 +16,7 @@
 
 <main id="main">
 
-<section class="page-hero" id="top" data-watermark="<%= settings['brand.name'] %>">
+<section class="page-hero page-hero--what-we-do" id="top" data-watermark="<%= settings['brand.name'] %>">
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -30,6 +30,90 @@
       through four service pillars that reinforce one another — from seedling propagation
       to financial literacy, from wetland rehabilitation to farmer entrepreneurship.
     </p>
+    <ul class="hero-index" aria-label="Service pillars">
+      <li>
+        <a href="#pillars">
+          <span class="hero-index-num">01</span>
+          <span class="hero-index-label">Environment Conservation</span>
+          <span class="hero-index-arrow" aria-hidden="true">&#8594;</span>
+        </a>
+      </li>
+      <li>
+        <a href="#pillars">
+          <span class="hero-index-num">02</span>
+          <span class="hero-index-label">Food Security &amp; Systems</span>
+          <span class="hero-index-arrow" aria-hidden="true">&#8594;</span>
+        </a>
+      </li>
+      <li>
+        <a href="#pillars">
+          <span class="hero-index-num">03</span>
+          <span class="hero-index-label">Financial Inclusion</span>
+          <span class="hero-index-arrow" aria-hidden="true">&#8594;</span>
+        </a>
+      </li>
+      <li>
+        <a href="#pillars">
+          <span class="hero-index-num">04</span>
+          <span class="hero-index-label">Wealth Creation</span>
+          <span class="hero-index-arrow" aria-hidden="true">&#8594;</span>
+        </a>
+      </li>
+    </ul>
+    <div class="hero-dial" aria-hidden="true">
+      <svg viewBox="0 0 400 400" class="dial-svg">
+        <!-- Decorative dashed ring, slow rotation -->
+        <circle class="dial-arc" cx="200" cy="200" r="180"
+                fill="none" stroke="#d99a4e" stroke-width="1"
+                stroke-dasharray="3 9" opacity="0.35"/>
+
+        <!-- Connecting ring through node centres -->
+        <circle cx="200" cy="200" r="155"
+                fill="none" stroke="#d99a4e" stroke-width="1.5" opacity="0.4"/>
+
+        <!-- Centre emblem — four dots joined by a cross -->
+        <g class="dial-center" transform="translate(200,200)">
+          <circle r="34" fill="#0e2a1c" stroke="#d99a4e" stroke-width="1.5"/>
+          <line x1="0" y1="0" x2="0" y2="-14" stroke="#d99a4e" stroke-width="1" opacity="0.55"/>
+          <line x1="0" y1="0" x2="14" y2="0" stroke="#d99a4e" stroke-width="1" opacity="0.55"/>
+          <line x1="0" y1="0" x2="0" y2="14" stroke="#d99a4e" stroke-width="1" opacity="0.55"/>
+          <line x1="0" y1="0" x2="-14" y2="0" stroke="#d99a4e" stroke-width="1" opacity="0.55"/>
+          <circle cx="0" cy="-14" r="3" fill="#d99a4e"/>
+          <circle cx="14" cy="0" r="3" fill="#d99a4e"/>
+          <circle cx="0" cy="14" r="3" fill="#d99a4e"/>
+          <circle cx="-14" cy="0" r="3" fill="#d99a4e"/>
+          <circle r="3" fill="#d99a4e"/>
+        </g>
+
+        <!-- Node 01 -->
+        <g class="dial-node" data-pillar="1">
+          <circle cx="90" cy="90" r="34" fill="#0e2a1c" stroke="#d99a4e" stroke-width="2"/>
+          <text x="90" y="96" text-anchor="middle" class="dial-node-num">01</text>
+          <text x="90" y="142" text-anchor="middle" class="dial-node-label">CONSERVATION</text>
+        </g>
+
+        <!-- Node 02 -->
+        <g class="dial-node" data-pillar="2">
+          <circle cx="310" cy="90" r="34" fill="#0e2a1c" stroke="#d99a4e" stroke-width="2"/>
+          <text x="310" y="96" text-anchor="middle" class="dial-node-num">02</text>
+          <text x="310" y="142" text-anchor="middle" class="dial-node-label">FOOD SYSTEMS</text>
+        </g>
+
+        <!-- Node 03 -->
+        <g class="dial-node" data-pillar="3">
+          <circle cx="310" cy="310" r="34" fill="#0e2a1c" stroke="#d99a4e" stroke-width="2"/>
+          <text x="310" y="316" text-anchor="middle" class="dial-node-num">03</text>
+          <text x="310" y="362" text-anchor="middle" class="dial-node-label">FINANCE</text>
+        </g>
+
+        <!-- Node 04 -->
+        <g class="dial-node" data-pillar="4">
+          <circle cx="90" cy="310" r="34" fill="#0e2a1c" stroke="#d99a4e" stroke-width="2"/>
+          <text x="90" y="316" text-anchor="middle" class="dial-node-num">04</text>
+          <text x="90" y="362" text-anchor="middle" class="dial-node-label">WEALTH</text>
+        </g>
+      </svg>
+    </div>
   </div>
 </section>
 
@@ -183,6 +267,24 @@
   </div>
 </section>
 
+<section class="section section--cream" id="field-hands">
+  <div class="container">
+    <div class="two-col-side">
+      <div class="reveal">
+        <p class="eyebrow eyebrow--badge">In the field</p>
+        <h2 class="heading-underline">The work happens by hand.</h2>
+        <p>Every method KEGRA recommends is tested in the field first — in our own nurseries, on partner farms, and alongside the farmers we serve. We do not recommend what we have not done.</p>
+      </div>
+      <aside class="side-media side-media--image side-media--sticky reveal" data-delay="1">
+        <div class="side-media-inner">
+          <img src="/images/kegra/whatwedo-hands.jpg" alt="Farmer's hands planting in soil" loading="lazy">
+        </div>
+        <p class="side-media-caption">Field planting · Permaculture trial</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <section class="section section--forest" id="process">
   <div class="container">
     <div class="section-head reveal">
@@ -228,22 +330,6 @@
         </div>
       </li>
     </ol>
-  </div>
-</section>
-
-<section class="section cta-band" id="get-involved">
-  <div class="container">
-    <div class="cta-inner">
-      <div class="reveal">
-        <p class="eyebrow">Get involved</p>
-        <h2>Ready to work together?</h2>
-        <p>Whether you're a farmer, funder, school, or partner organisation — KEGRA would like to hear from you.</p>
-      </div>
-      <div class="cta-actions reveal" data-delay="1">
-        <a class="btn btn-primary" href="/contact">Contact us</a>
-        <a class="btn btn-ghost" href="/get-involved">Get involved</a>
-      </div>
-    </div>
   </div>
 </section>
 

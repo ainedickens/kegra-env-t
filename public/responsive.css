@@ -1,49 +1,43 @@
 /* ============================================================
-   TERRA VERDE — RESPONSIVE STYLESHEET
-   All breakpoint overrides, reduced-motion, and print styles.
-   Merged into one file so every page loads just two stylesheets.
-   Loaded after style.css.
-   ============================================================ */
-
-/* ============================================================
    TABLET (≥ 640px)
    ============================================================ */
 @media (min-width: 640px){
-  /* Global */
-  .stat-strip{ grid-template-columns:repeat(2,1fr); }
-  .pillars{ grid-template-columns:repeat(2,1fr); }
-  .project-grid{ grid-template-columns:repeat(2,1fr); }
-  .impact-grid{ grid-template-columns:repeat(4,1fr); }
-  .footer-grid{ grid-template-columns:repeat(2,1fr); }
-  .hero-actions .btn{ min-width:170px; }
+  /* Grids — grouped by shared column count */
+  .stat-strip,
+  .pillars,
+  .project-grid,
+  .footer-grid,
+  .values-grid,
+  .regions,
+  .process-steps,
+  .species-row,
+  .threats-grid,
+  .region-grid,
+  .rights-grid,
+  .recovery-grid{ grid-template-columns:repeat(2,1fr); }
 
-  /* About page */
-  .values-grid{ grid-template-columns:repeat(2,1fr); }
-  .team-grid{ grid-template-columns:repeat(3,1fr); }
-  .partners{ grid-template-columns:repeat(3,1fr); }
-  .regions{ grid-template-columns:repeat(2,1fr); }
-
-  /* What-we-do page */
-  .process-steps{ grid-template-columns:repeat(2,1fr); }
-
-  /* Ecosystems page */
-  .quick-jump{ grid-template-columns:repeat(3,1fr); }
-  .species-row{ grid-template-columns:repeat(2,1fr); }
-  .threats-grid{ grid-template-columns:repeat(2,1fr); }
-
-  /* Projects page */
-  .region-grid{ grid-template-columns:repeat(2,1fr); }
-
-  /* Get-involved page */
-  .ways-grid{ grid-template-columns:repeat(3,1fr); }
+  .team-grid,
+  .partners,
+  .quick-jump,
+  .ways-grid,
   .partner-tiers{ grid-template-columns:repeat(3,1fr); }
+
+  .impact-grid{ grid-template-columns:repeat(4,1fr); }
   .form-row{ grid-template-columns:1fr 1fr; gap:1rem; }
 
-  /* Privacy / legal page */
-  .rights-grid{ grid-template-columns:repeat(2,1fr); }
+  /* Components */
+  .hero-actions .btn{ min-width:170px; }
+  .pillar{ padding:2.1rem 1.8rem 1.8rem; }
+  .value-card{ padding:2rem 1.7rem; }
+  .quote::before,
+  .quote::after{ width:100px; height:100px; }
 
-  /* 404 page */
-  .recovery-grid{ grid-template-columns:repeat(2,1fr); }
+  /* Footer */
+  .footer-upper-grid{ grid-template-columns:1.15fr 1fr; gap:2.4rem 3rem; }
+  .footer-newsletter-block{ grid-column:1 / -1; }
+  .footer-nav-grid{ grid-template-columns:repeat(4, 1fr); gap:2rem; }
+  .footer-leaf--tl{ width:160px; height:160px; }
+  .footer-leaf--br{ width:200px; height:200px; }
 }
 
 /* ============================================================
@@ -58,39 +52,45 @@
   .mobile-nav{ display:none; }
   .brand-name{ font-size:1.12rem; }
 
+  /* Grids — grouped by shared column count */
+  .stat-strip,
+  .pillars,
+  .values-grid,
+  .team-grid,
+  .threats-grid,
+  .region-grid{ grid-template-columns:repeat(4,1fr); }
+
+  .project-grid,
+  .regions,
+  .species-row,
+  .recovery-grid,
+  .rights-grid{ grid-template-columns:repeat(3,1fr); }
+
+  .partners,
+  .process-steps{ grid-template-columns:repeat(5,1fr); }
+
+  .footer-grid{ grid-template-columns:1.5fr 1fr 1fr 1.3fr; }
+
   /* Home page */
   .mission-grid{ grid-template-columns:1.05fr .95fr; align-items:center; }
-  .stat-strip{ grid-template-columns:repeat(4,1fr); }
-  .pillars{ grid-template-columns:repeat(4,1fr); }
-  .project-grid{ grid-template-columns:repeat(3,1fr); }
   .tabpanel.is-active{ grid-template-columns:.95fr 1.05fr; align-items:center; }
   .cta-inner{ grid-template-columns:1.15fr auto; text-align:left; }
   .cta-inner p{ margin-inline:0; }
   .cta-actions{ justify-content:flex-end; }
-  .footer-grid{ grid-template-columns:1.5fr 1fr 1fr 1.3fr; }
 
   /* Inner page hero (DARK GREEN PREMIUM overrides) */
   .page-hero{ padding-block: 10rem 5.5rem; }
   .page-hero--eco{ padding-block: 10rem clamp(8rem, 12vw, 11rem); }
-
-  /* About page */
-  .values-grid{ grid-template-columns:repeat(4,1fr); }
-  .team-grid{ grid-template-columns:repeat(4,1fr); }
-  .partners{ grid-template-columns:repeat(5,1fr); }
-  .regions{ grid-template-columns:repeat(3,1fr); }
 
   /* What-we-do page */
   .pillar-detail{ grid-template-columns:.95fr 1.05fr; }
   .pillar-detail--reverse{ grid-template-columns:1.05fr .95fr; }
   .pillar-detail--reverse .detail-copy{ order:2; }
   .pillar-detail--reverse .detail-figure{ order:1; }
-  .process-steps{ grid-template-columns:repeat(5,1fr); }
   .process-step{ flex-direction:column; align-items:flex-start; }
 
   /* Ecosystems page */
   .quick-jump-section{ margin-top:-6rem; }
-  .species-row{ grid-template-columns:repeat(3,1fr); }
-  .threats-grid{ grid-template-columns:repeat(4,1fr); }
 
   /* Get-involved page */
   .donate-grid{ grid-template-columns:1fr 1.15fr; align-items:start; gap:3rem; }
@@ -105,17 +105,10 @@
     overflow-y:auto;
     overscroll-behavior:contain;
   }
-
-  /* 404 page */
-  .recovery-grid{ grid-template-columns:repeat(3,1fr); }
-
-  .rights-grid{ grid-template-columns:repeat(3,1fr); }
   .legal-block{ scroll-margin-top:110px; }
 
-  .eco-layout{
-    grid-template-columns:260px 1fr;
-    gap:3rem;
-  }
+  /* Ecosystems layout */
+  .eco-layout{ grid-template-columns:260px 1fr; gap:3rem; }
   .eco-rail{
     position:sticky;
     top:100px;
@@ -124,10 +117,7 @@
     padding-bottom:0;
   }
   .rail-label{ display:block; }
-  .eco-rail ul{
-    flex-direction:column;
-    gap:.5rem;
-  }
+  .eco-rail ul{ flex-direction:column; gap:.5rem; }
   .rail-link{
     flex-direction:row;
     align-items:flex-start;
@@ -157,19 +147,31 @@
   .eco-species{ grid-area:species; }
 
   /* Projects page */
-  .featured-project{
-    grid-template-columns:1.15fr 1fr;
-    align-items:stretch;
-  }
-  .featured-art{
-    aspect-ratio:auto;
-    min-height:100%;
-  }
-  .region-grid{ grid-template-columns:repeat(4,1fr); }
+  .featured-project{ grid-template-columns:1.15fr 1fr; align-items:stretch; }
+  .featured-art{ aspect-ratio:auto; min-height:100%; }
 
   /* Project detail page */
   .detail-layout{ grid-template-columns:1fr 320px; gap:3rem; align-items:start; }
   .detail-sidebar-inner{ position:sticky; top:100px; }
+
+  /* Enhanced visual treatments */
+  .pillar{ padding:2.3rem 2rem 1.9rem; }
+  .stat{ padding:1.9rem 1.6rem 1.7rem; }
+  .display-xxl{ letter-spacing:-.035em; }
+  .section-head--center .quote::before{ left:2rem; }
+  .section-head--center .quote::after{ right:2rem; }
+
+  /* Footer */
+  .footer-upper-grid{ grid-template-columns:1.4fr 1fr 1.35fr; gap:3rem; align-items:flex-start; }
+  .footer-newsletter-block{ grid-column:auto; }
+  .footer-upper .brand-logo-img{ height:64px; max-width:240px; }
+  .footer-leaf--tl{ width:200px; height:200px; top:1.2rem; left:1.2rem; }
+  .footer-leaf--br{ width:260px; height:260px; bottom:1.2rem; right:1.2rem; }
+
+  /* Dark green premium hero — final overrides (must stay last) */
+  .page-hero{ padding-block:clamp(9rem, 12vw, 10rem) clamp(4rem, 6vw, 5.5rem); }
+  .legal-hero,
+  .project-detail-hero{ padding-block:clamp(8rem, 11vw, 9.5rem) clamp(3rem, 4.5vw, 4rem); }
 }
 
 /* ============================================================
@@ -177,6 +179,20 @@
    ============================================================ */
 @media (min-width: 1240px){
   .hero-inner{ max-width:860px; }
+}
+
+/* ============================================================
+   SMALL SCREENS
+   ============================================================ */
+@media (max-width: 640px){
+  .page-hero::before,
+  .legal-hero::before,
+  .project-detail-hero::before{ font-size:clamp(6rem, 26vw, 12rem); }
+}
+
+@media (max-width: 500px){
+  .footer-bottom-band .container{ justify-content:flex-start; }
+  .footer-back-top{ margin-top:.4rem; }
 }
 
 /* ============================================================
@@ -191,6 +207,17 @@
   }
   .reveal{ opacity:1; transform:none; }
   .leaf-float{ display:none; }
+  .pillar:hover,
+  .value-card:hover,
+  .team-card:hover,
+  .project-card:hover,
+  .project-card:hover .project-thumb img,
+  .pillar:hover .pillar-icon,
+  .footer-upper .socials a:hover,
+  .footer-back-top:hover{ transform:none; }
+  .btn-outline::before{ display:none; }
+  .footer-nav-band .footer-col a:hover{ padding-left:0; }
+  .footer-nav-band .footer-col a:hover::before{ width:0; margin-right:0; }
 }
 
 /* ============================================================
@@ -200,107 +227,4 @@
   .site-header,.to-top,.scroll-cue,.leaf-float,.hero-bg{ display:none !important; }
   .hero{ min-height:auto; color:#000; background:#fff; padding-block:2rem; }
   body{ background:#fff; }
-}
-
-/* ============================================================
-   ENHANCED — responsive adjustments for new visual treatments
-   ============================================================ */
-@media (min-width: 640px){
-  .pillar{ padding:2.1rem 1.8rem 1.8rem; }
-  .value-card{ padding:2rem 1.7rem; }
-  .quote::before,
-  .quote::after{ width:100px; height:100px; }
-}
-
-@media (min-width: 960px){
-  .pillar{ padding:2.3rem 2rem 1.9rem; }
-  .stat{ padding:1.9rem 1.6rem 1.7rem; }
-  .display-xxl{ letter-spacing:-.035em; }
-  .section-head--center .quote::before{ left:2rem; }
-  .section-head--center .quote::after{ right:2rem; }
-}
-
-@media (prefers-reduced-motion: reduce){
-  .pillar:hover{ transform:none; }
-  .value-card:hover{ transform:none; }
-  .team-card:hover{ transform:none; }
-  .project-card:hover{ transform:none; }
-  .project-card:hover .project-thumb img{ transform:none; }
-  .pillar:hover .pillar-icon{ transform:none; }
-  .btn-outline::before{ display:none; }
-}
-
-/* ============================================================
-   FOOTER — responsive refinements
-   ============================================================ */
-@media (min-width: 640px){
-  .footer-upper-grid{
-    grid-template-columns:1.15fr 1fr;
-    gap:2.4rem 3rem;
-  }
-  .footer-newsletter-block{
-    grid-column:1 / -1;
-  }
-  .footer-nav-grid{
-    grid-template-columns:repeat(4, 1fr);
-    gap:2rem;
-  }
-  .footer-leaf--tl{ width:160px; height:160px; }
-  .footer-leaf--br{ width:200px; height:200px; }
-}
-
-@media (min-width: 960px){
-  .footer-upper-grid{
-    grid-template-columns:1.4fr 1fr 1.35fr;
-    gap:3rem;
-    align-items:flex-start;
-  }
-  .footer-newsletter-block{ grid-column:auto; }
-  .footer-upper .brand-logo-img{ height:64px; max-width:240px; }
-  .footer-leaf--tl{ width:200px; height:200px; top:1.2rem; left:1.2rem; }
-  .footer-leaf--br{ width:260px; height:260px; bottom:1.2rem; right:1.2rem; }
-}
-
-@media (max-width: 500px){
-  .footer-bottom-band .container{
-    justify-content:flex-start;
-  }
-  .footer-back-top{
-    margin-top:.4rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce){
-  .footer-upper .socials a:hover,
-  .footer-back-top:hover{
-    transform:none;
-  }
-  .footer-nav-band .footer-col a:hover{
-    padding-left:0;
-  }
-  .footer-nav-band .footer-col a:hover::before{
-    width:0;
-    margin-right:0;
-  }
-}
-
-/* ============================================================
-   DARK GREEN PREMIUM HERO — responsive
-   ============================================================ */
-@media (min-width: 960px){
-  .page-hero{
-    padding-block:clamp(9rem, 12vw, 10rem) clamp(4rem, 6vw, 5.5rem);
-  }
-  .legal-hero,
-  .project-detail-hero{
-    padding-block:clamp(8rem, 11vw, 9.5rem) clamp(3rem, 4.5vw, 4rem);
-  }
-}
-
-@media (max-width: 640px){
-  .page-hero::before,
-  .legal-hero::before,
-  .project-detail-hero::before{
-    font-size:clamp(6rem, 26vw, 12rem);
-  }
 }

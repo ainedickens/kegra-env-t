@@ -6,7 +6,8 @@
 
 <main id="main">
 
-<section class="page-hero" id="top" data-watermark="<%= settings['brand.name'] %>">
+<section class="page-hero page-hero--about"
+         data-watermark="<%= settings['brand.name'] %>">
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -20,6 +21,20 @@
       working alongside rural households in Bushenyi and across Western Uganda. We walk the talk —
       we live green.
     </p>
+    <div class="hero-plate" aria-label="At a glance">
+      <div class="hero-plate-item">
+        <span class="hero-plate-label">Origin</span>
+        <span class="hero-plate-value">Bushenyi · 2012</span>
+      </div>
+      <div class="hero-plate-item">
+        <span class="hero-plate-label">Scope</span>
+        <span class="hero-plate-value">Western Uganda</span>
+      </div>
+      <div class="hero-plate-item">
+        <span class="hero-plate-label">Mandate</span>
+        <span class="hero-plate-value">Collective participation</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -76,6 +91,11 @@
   </div>
 </section>
 
+<figure class="about-figure reveal">
+  <img src="/images/kegra/aboutimg1a.jpg" alt="Community gathering in rural Uganda">
+  <figcaption>Community meeting and Sweet Potato leaves in Western Uganda</figcaption>
+</figure>
+
 <section class="section section--parchment" id="values">
   <div class="container">
     <div class="section-head section-head--center reveal">
@@ -131,7 +151,13 @@
     <div class="team-grid">
       <% team.forEach(function (m, i) { %>
         <article class="team-card reveal" <%= i > 0 ? 'data-delay="' + Math.min(i, 3) + '"' : '' %>>
-          <span class="team-avatar" aria-hidden="true"><%= m.avatar_initials || 'PN' %></span>
+          <% if (m.photo && String(m.photo).trim() !== '') { %>
+            <span class="team-avatar team-avatar--photo" aria-hidden="true">
+              <img src="<%= m.photo %>" alt="" loading="lazy">
+            </span>
+          <% } else { %>
+            <span class="team-avatar" aria-hidden="true"><%= m.avatar_initials || 'PN' %></span>
+          <% } %>
           <h3><%= m.name %></h3>
           <p class="role"><%= m.role %></p>
           <p><%= m.bio %></p>
@@ -141,7 +167,8 @@
   </div>
 </section>
 
-<section class="section section--forest" id="where">
+<section class="section section--forest section--photo" id="where"
+         style="--section-photo:url('/images/kegra/slide-savannah.jpg')">
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">Where we work</p>
